@@ -24,11 +24,11 @@ main{flex:1;overflow-y:auto;padding:16px}
 .panel{display:none;max-width:560px;margin:0 auto}
 .panel.on{display:block;animation:pin .3s ease}
 @keyframes pin{from{opacity:0;transform:translateY(10px)}}
-nav{position:relative;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);border-top:1px solid var(--line)}
+nav{position:relative;display:grid;grid-template-columns:repeat(6,1fr);background:var(--bg);border-top:1px solid var(--line)}
 nav button{background:none;border:0;color:var(--mut);padding:8px 0 7px;font:500 11px Onest,sans-serif;cursor:pointer;transition:color .2s}
 nav button span{display:block;font-size:19px;transition:transform .25s}
 nav button.on{color:var(--tx)}nav button.on span{transform:translateY(-2px) scale(1.15)}
-#ind{position:absolute;top:0;left:0;width:20%;height:3px;transition:transform .3s cubic-bezier(.5,1.4,.5,1)}
+#ind{position:absolute;top:0;left:0;width:16.6667%;height:3px;transition:transform .3s cubic-bezier(.5,1.4,.5,1)}
 #ind::after{content:"";display:block;width:40%;height:100%;margin:0 auto;background:var(--cy);border-radius:0 0 3px 3px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
 h2{font-size:14px;margin:18px 0 10px;color:var(--mut)}
@@ -148,12 +148,47 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .pbar{height:6px;background:var(--bg2);border-radius:9px;overflow:hidden;margin:10px 0 4px}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--gold));transition:width .4s}
 .rleg small{color:var(--mut);font-size:11px}
 .warn{margin-top:6px;padding:6px 10px;border-radius:8px;background:#ff718c22;color:var(--red);font-size:12px;animation:snap .3s}.okc{margin-top:6px;color:var(--grn);font-size:12px}
+
+.modes button{font-size:11px;padding:8px 2px}.modes button.avbtn{border-color:#0af;color:#0af}
+#avito{position:fixed;inset:0;background:#fff;color:#111;z-index:45;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+#avito.on{display:flex;animation:up .3s}body.avon::before{background:#fff}
+.avh{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #e5e7eb}
+.avb{border:0;background:#f1f3f5;color:#111;border-radius:10px;width:36px;height:36px;font-size:18px;cursor:pointer}
+.avlogo{display:flex;align-items:center;gap:3px;font:700 20px Unbounded,Onest,sans-serif;color:#111}.avlogo i{width:10px;height:10px;border-radius:50%}
+.avlogo i:nth-child(1){background:#04e061}.avlogo i:nth-child(2){background:#0af}.avlogo i:nth-child(3){background:#965eeb}.avlogo i:nth-child(4){background:#ff4053}.avlogo span{margin-left:4px}
+.avbal{margin-left:auto;font-weight:700;display:flex;align-items:center;gap:4px}
+.avtabs{display:flex;gap:8px;padding:10px 12px;overflow-x:auto;border-bottom:1px solid #eef0f2;flex:none}
+.avtabs button{flex:none;border:1px solid #d9dde2;background:#fff;color:#111;border-radius:99px;padding:7px 14px;font:500 13px Onest,sans-serif;cursor:pointer}
+.avtabs button.on{background:#0af;color:#fff;border-color:#0af}
+.avg{flex:1;overflow-y:auto;padding:12px 12px calc(20px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;align-content:start;background:#fff}
+.avc{display:flex;flex-direction:column;gap:3px;animation:pin .3s}
+.avp{position:relative;aspect-ratio:1;border-radius:12px;background:linear-gradient(135deg,#eef6ff,#f4f0ff);display:grid;place-items:center;overflow:hidden}
+.avp .ic{width:64%;height:64%}
+.avd{position:absolute;top:8px;left:8px;background:#ff4053;color:#fff;border-radius:6px;padding:2px 7px;font:700 12px Onest,sans-serif}
+.avk{position:absolute;bottom:8px;left:8px;background:#111;color:#fff;border-radius:6px;padding:2px 7px;font:500 11px Onest,sans-serif}
+.avpr{display:flex;align-items:center;gap:4px;font:700 17px Onest,sans-serif;color:#111}
+.avc s{color:#8a8f98;font-size:13px}.avt{font-weight:500;font-size:14px;line-height:1.25;color:#0a0a0a}.avsub{color:#6b7280;font-size:12px;line-height:1.25}.avs{color:#8a8f98;font-size:12px}.avx{color:#ff4053;font-size:12px}
+.avbuy{border:0;border-radius:10px;background:#0af;color:#fff;font-weight:700;padding:9px;cursor:pointer;margin-top:4px;font-family:inherit;transition:transform .12s}.avbuy:active{transform:scale(.96)}.avbuy:disabled{background:#cfd4da}
+.avempty{grid-column:1/-1;text-align:center;color:#8a8f98;padding:40px 10px}
+.rp .rph{display:flex;gap:12px;align-items:center;margin-bottom:8px}.rp .rph .ic{width:70px;height:70px}.rp .rph b{display:block}.rp small{color:var(--mut)}
+.rbar{height:8px;flex:1;background:#00000040;border-radius:9px;overflow:hidden;min-width:70px}.rbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--gold));transform-origin:left;animation:grow linear forwards}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* winter atmosphere */
+body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.34;
+background-image:radial-gradient(2px 2px at 18px 26px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 74px 118px,#fff 98%,transparent),radial-gradient(2px 2px at 142px 62px,#d9e8ff 98%,transparent),radial-gradient(1px 1px at 205px 168px,#fff 98%,transparent);
+background-size:230px 210px;animation:snowfall 13s linear infinite}
+@keyframes snowfall{from{background-position:0 -210px}to{background-position:35px 210px}}
+header h1{position:relative}header h1 i{position:relative}
+header h1 i::before{content:"";position:absolute;width:15px;height:8px;right:-2px;top:-7px;background:#f4f4f7;border-radius:8px 8px 3px 3px;transform:rotate(22deg);box-shadow:0 -5px 0 -1px #d94d5b}
+header h1 i::after{content:"";position:absolute;width:5px;height:5px;right:-6px;top:-10px;background:#d94d5b;border-radius:50%}
+main,nav,header,.modes{position:relative;z-index:8}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".5" stop-color="#d9ad4b"/><stop offset="1" stop-color="#c88a12"/></linearGradient></defs></svg>
 <header><h1>PC<i>grader</i></h1><div class="bal"><span class="num" id="coins">0</span> <span id="hc"></span><small id="ps"></small></div></header>
-<div class="modes"><button data-mode="pc">💻 ПК</button><button data-mode="ph">📱 Смартфоны</button><button data-mode="con">🎮 Консоли</button></div>
+<div class="modes"><button data-mode="pc">💻 ПК</button><button data-mode="ph">📱 Телефоны</button><button data-mode="con">🎮 Консоли</button></div>
 <main>
 <section class="panel on" id="p-click">
   <div class="stage"><button class="coin" id="coin" aria-label="Клик"></button></div>
@@ -172,8 +207,9 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 <button data-tab="con"><span>🛠️</span>Конструктор</button>
 <button data-tab="upg"><span>⬆️</span>Апгрейдер</button>
 <button data-tab="inv"><span>📦</span>Инвентарь</button>
-<button data-tab="sell"><span>💸</span>Продажа</button></nav>
+<button data-tab="sell"><span>💸</span>Продажа</button><button data-av class="avbtn"><span>🏷️</span>Авито</button></nav>
 <div id="sheet"><div class="sh"><h3 id="sht"></h3><div id="shb"></div><button class="btn" data-close style="width:100%;margin-top:6px">Закрыть</button></div></div>
+<div id="avito"><div class="avh"><button class="avb" data-avx aria-label="Назад">←</button><div class="avlogo"><i></i><i></i><i></i><i></i><span>Авито</span></div><div class="avbal"><span id="avbal"></span></div></div><div class="avtabs" id="avtabs"></div><div class="avg" id="avl"></div></div>
 <div id="toast"></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -183,9 +219,9 @@ const COIN=(s=16)=>`<svg class="cn" width="${s}" height="${s}" viewBox="0 0 40 4
 const BIG=`<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="97" fill="url(#gold)" stroke="#a8740c" stroke-width="3"/><circle cx="100" cy="100" r="92" fill="none" stroke="#fff6" stroke-width="3" stroke-dasharray="3 3"/><circle cx="100" cy="100" r="76" fill="none" stroke="#a8740c" stroke-width="4"/><text x="100" y="112" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="58" fill="#7a4e00">PC</text><text x="100" y="146" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="24" letter-spacing="4" fill="#7a4e00">COIN</text><path d="M40 70A70 70 0 0 1 100 30" stroke="#fff9" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`;
 const m=n=>fmt(n)+' '+COIN();
 const CATS=[
-{k:'cpu',n:'Процессор',it:[['Celeron G6900',90],['Core i3-12100',210],['Ryzen 5 5600',480],['Core i7-13700K',1100],['Ryzen 9 7950X',2400]]},
+{k:'cpu',n:'Процессор',it:[['Core i3-12100F / Ryzen 5 5500',90],['Core i5-12400F / Ryzen 5 5600',210],['Ryzen 7 7800X3D / Core i5-14600K',480],['Ryzen 7 9800X3D / Core Ultra 7 265K',1100],['Ryzen 9 9950X / Core Ultra 9 285K',2400]]},
 {k:'mb',n:'Материнская плата',it:[['H610 mATX',70],['B450 ATX',160],['B550 Gaming',340],['Z690 Pro',720],['X670E Extreme',1500]]},
-{k:'gpu',n:'Видеокарта',it:[['GT 1030',120],['GTX 1650',290],['RTX 3060',720],['RTX 4070',1800],['RTX 4090',4600]]},
+{k:'gpu',n:'Видеокарта',it:[['GTX 1650 / RX 6400',120],['RTX 3060 / RX 6600',290],['RTX 4060 Ti / RX 7700 XT',720],['RTX 5070 / RX 9070 XT',1800],['RTX 5090 / RTX 5080',4600]]},
 {k:'ram',n:'Оперативная память',it:[['4 ГБ DDR4',40],['8 ГБ DDR4',90],['16 ГБ DDR4',180],['32 ГБ DDR5',380],['64 ГБ DDR5',800]]},
 {k:'ssd',n:'Накопитель',it:[['HDD 500 ГБ',35],['SSD 256 ГБ',80],['NVMe 512 ГБ',150],['NVMe 1 ТБ',300],['NVMe 2 ТБ Gen4',620]]},
 {k:'psu',n:'Блок питания',it:[['350 Вт',45],['450 Вт',90],['650 Вт',170],['850 Вт',340],['1200 Вт Platinum',700]]},
@@ -195,16 +231,11 @@ const CATS=[
  {k:'monitor',n:'Монитор',it:[['HD 60 Гц',180],['Full HD 75 Гц',360],['Full HD 144 Гц',720],['2K 165 Гц',1450],['4K 240 Гц OLED',3200]]},
  {k:'audio',n:'Звук',it:[['Обычные колонки',55],['Гарнитура',130],['Игровая гарнитура 7.1',280],['Студийные наушники',560],['Премиум аудиосистема',1100]]},
  {k:'periph',n:'Периферия',it:[['Офисный набор',65],['Игровая клавиатура',150],['Механика + мышь',320],['Wireless комплект',650],['Премиум комплект',1250]]}];
-CATS.push(
-{k:'hdd',opt:1,n:'Доп. накопитель',it:[['HDD 1 ТБ',45],['HDD 2 ТБ',70],['SSD SATA 1 ТБ',130],['NVMe 2 ТБ',280],['NVMe 4 ТБ',560]]},
-{k:'wifi',opt:1,n:'Wi‑Fi адаптер',it:[['USB Wi‑Fi',25],['Wi‑Fi 5 PCIe',55],['Wi‑Fi 6',110],['Wi‑Fi 6E + BT',200],['Wi‑Fi 7',380]]},
-{k:'rgb',opt:1,n:'RGB-подсветка',it:[['Светодиодная лента',30],['RGB контроллер',75],['ARGB ленты ×3',150],['Умная подсветка',290],['Razer Chroma',520]]},
-{k:'ups',opt:1,n:'ИБП',it:[['ИБП 600 ВА',90],['ИБП 800 ВА',170],['ИБП 1000 ВА',320],['Онлайн ИБП 1500 ВА',640],['Rack ИБП 3000 ВА',1300]]},
-{k:'cam',opt:1,n:'Веб-камера',it:[['720p',30],['1080p',70],['1080p 60 fps',140],['2K со стабилизацией',260],['4K Pro',480]]});
+CATS.push({k:'rgb',opt:1,n:'RGB-подсветка',it:[['Светодиодная лента',30],['RGB контроллер',75],['ARGB ленты ×3',150],['Умная подсветка',290],['Razer Chroma',520]]});
 CATS.forEach(c=>c.it.forEach(x=>x[1]=Math.ceil(x[1]*1.15*1.9)));
 const CAT=Object.fromEntries(CATS.map(c=>[c.k,c]));
 const CLS=['Офисный','Домашний','Игровой','Профи','Монстр'];
-function ic(k,t,s){const c=`var(--t${t})`,d='#100d18',Y='#d9ad4b';const P={
+function ic(k,t,s){if(k.startsWith('dev:'))return devIcon(k.slice(4),s);const c=`var(--t${t})`,d='#100d18',Y='#d9ad4b';const P={
 cpu:`<rect x="9" y="9" width="22" height="22" rx="3" fill="${c}"/><rect x="15" y="15" width="10" height="10" rx="1" fill="${d}"/><path d="M14 4v5M20 4v5M26 4v5M14 31v5M20 31v5M26 31v5M4 14h5M4 20h5M4 26h5M31 14h5M31 20h5M31 26h5" stroke="${c}" stroke-width="2"/>`,
 gpu:`<rect x="3" y="10" width="34" height="18" rx="2" fill="${c}"/><circle cx="14" cy="19" r="6" fill="${d}"/><circle cx="27" cy="19" r="6" fill="${d}"/><path d="M14 15v8M10 19h8M27 15v8M23 19h8" stroke="${c}" stroke-width="1.5"/><rect x="5" y="28" width="14" height="3" fill="${Y}"/>`,
 ram:`<rect x="3" y="11" width="34" height="14" rx="1.5" fill="${c}"/><rect x="7" y="14" width="6" height="8" fill="${d}"/><rect x="16" y="14" width="6" height="8" fill="${d}"/><rect x="25" y="14" width="6" height="8" fill="${d}"/><path d="M5 29h30" stroke="${Y}" stroke-width="3" stroke-dasharray="2 1.5"/>`,
@@ -214,6 +245,11 @@ mb:`<rect x="5" y="5" width="30" height="30" rx="2" fill="${c}"/><rect x="10" y=
 cool:`<circle cx="20" cy="20" r="16" fill="${c}"/><g fill="${d}"><ellipse cx="20" cy="11" rx="3.5" ry="6"/><ellipse cx="29" cy="20" rx="6" ry="3.5"/><ellipse cx="20" cy="29" rx="3.5" ry="6"/><ellipse cx="11" cy="20" rx="6" ry="3.5"/></g><circle cx="20" cy="20" r="3" fill="${c}"/>`,
 case:`<rect x="9" y="3" width="22" height="34" rx="3" fill="${c}"/><rect x="13" y="8" width="14" height="18" rx="1" fill="${d}"/><circle cx="20" cy="31" r="2" fill="${d}"/>`};
 const extra={
+sound:`<rect x="5" y="10" width="30" height="20" rx="3" fill="${c}"/><circle cx="14" cy="20" r="5" fill="${d}"/><rect x="22" y="14" width="10" height="3" fill="${d}"/><rect x="22" y="21" width="10" height="3" fill="${d}"/><rect x="8" y="30" width="24" height="3" fill="${Y}"/>`,
+cap:`<rect x="4" y="10" width="32" height="20" rx="4" fill="${c}"/><circle cx="20" cy="20" r="6" fill="${d}"/><circle cx="20" cy="20" r="2.5" fill="${c}"/><circle cx="31" cy="14" r="1.5" fill="${Y}"/>`,
+mic:`<rect x="14" y="3" width="12" height="20" rx="6" fill="${c}"/><path d="M9 18a11 11 0 0 0 22 0M20 29v7M13 36h14" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+chair:`<rect x="12" y="3" width="16" height="18" rx="5" fill="${c}"/><rect x="9" y="21" width="22" height="7" rx="3" fill="${c}"/><path d="M20 28v6M10 36h20" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`,
+rtr:`<rect x="4" y="22" width="32" height="10" rx="3" fill="${c}"/><path d="M10 22L6 8M30 22l4-14" stroke="${c}" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="27" r="1.6" fill="${d}"/><circle cx="18" cy="27" r="1.6" fill="${d}"/>`,
 hdd:`<rect x="5" y="8" width="30" height="24" rx="3" fill="${c}"/><circle cx="20" cy="20" r="7" fill="${d}"/><circle cx="20" cy="20" r="2" fill="${c}"/>`,
 wifi:`<path d="M5 15a21 21 0 0 1 30 0M10 21a14 14 0 0 1 20 0M15 27a7 7 0 0 1 10 0" stroke="${c}" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="20" cy="33" r="2.5" fill="${c}"/>`,
 rgb:`<rect x="4" y="16" width="32" height="8" rx="4" fill="${c}"/><circle cx="10" cy="20" r="2" fill="${d}"/><circle cx="20" cy="20" r="2" fill="${d}"/><circle cx="30" cy="20" r="2" fill="${d}"/>`,
@@ -233,12 +269,13 @@ fan:`<circle cx="20" cy="20" r="15" fill="${c}"/><circle cx="20" cy="20" r="4" f
 const rar=p=>p<150?0:p<500?1:p<1500?2:p<4000?3:4;
 const GP=s=>s.split(';').map(x=>{const a=x.split(',');return{n:a[0],p:+a[1],b:a[2],i:a[3]}});
 const SECS=[
-{k:'ph',m:'ph',n:'Смартфоны',ic:'phone',it:GP(`Redmi 13C,180,Xiaomi;Poco C65,210,Xiaomi;Realme C67,260,Realme;Vivo Y36,310,Vivo;Samsung Galaxy A15,340,Samsung;Infinix Note 40,390,Infinix;Redmi Note 13,430,Xiaomi;Honor X8b,470,Honor;Poco X6 Pro,720,Xiaomi;Vivo V30,820,Vivo;Samsung Galaxy A55,900,Samsung;iPhone SE 3,1100,Apple;Xiaomi 14T,1500,Xiaomi;iPhone 13,1700,Apple;Vivo X100,1900,Vivo;Nothing Phone 2,2000,Nothing;OnePlus 12,2100,OnePlus;iPhone 14,2200,Apple;Google Pixel 9,2300,Google;iPhone 15,3000,Apple;Honor Magic 6 Pro,3400,Honor;Samsung Galaxy S24,3600,Samsung;iPhone 16,3800,Apple;iPhone 15 Pro,4200,Apple;Galaxy Z Flip 6,4600,Samsung;Vivo X200 Pro,4800,Vivo;Xiaomi 15 Ultra,5000,Xiaomi;iPhone 16 Pro,5200,Apple;Galaxy S24 Ultra,5600,Samsung;iPhone 16 Pro Max,6200,Apple;Galaxy Z Fold 6,7400,Samsung`)},
+{k:'ph',m:'ph',n:'Смартфоны',ic:'phone',it:GP(`Redmi 13C,180,Xiaomi;Poco C65,210,Xiaomi;Realme C67,260,Realme;Vivo Y36,310,Vivo;Samsung Galaxy A15,340,Samsung;Infinix Note 40,390,Infinix;Redmi Note 13,430,Xiaomi;Honor X8b,470,Honor;Poco X6 Pro,720,Xiaomi;Vivo V30,820,Vivo;Samsung Galaxy A55,900,Samsung;iPhone SE 3,1100,Apple;Xiaomi 14T,1500,Xiaomi;iPhone 13,1700,Apple;Vivo X100,1900,Vivo;Nothing Phone 2,2000,Nothing;OnePlus 12,2100,OnePlus;iPhone 14,2200,Apple;Google Pixel 9,2300,Google;iPhone 15,3000,Apple;Honor Magic 6 Pro,3400,Honor;Samsung Galaxy S24,3600,Samsung;iPhone 16,3800,Apple;iPhone 15 Pro,4200,Apple;Galaxy Z Flip 6,4600,Samsung;Vivo X200 Pro,4800,Vivo;Xiaomi 15 Ultra,5000,Xiaomi;iPhone 16 Pro,5200,Apple;Galaxy S24 Ultra,5600,Samsung;iPhone 16 Pro Max,6200,Apple;Galaxy Z Fold 6,7400,Samsung;Google Pixel 9 Pro,5100,Google;Google Pixel 10 Pro,5900,Google;Samsung Galaxy S25,5200,Samsung;Samsung Galaxy S25 Ultra,6900,Samsung;Samsung Galaxy Z Flip 7,5700,Samsung;Xiaomi 15,4700,Xiaomi;Xiaomi 15T Pro,4400,Xiaomi;OnePlus 13,5400,OnePlus;Honor Magic 7 Pro,5300,Honor;Honor Magic 8 Pro,7000,Honor;Vivo X200 Ultra,6500,Vivo;Vivo X300 Pro,6700,Vivo;iPhone 17,5600,Apple;iPhone 17 Pro,7200,Apple;iPhone 17 Pro Max,7900,Apple;Nothing Phone 3,4300,Nothing`)},
 {k:'pacc',m:'ph',n:'Чехлы и аксессуары',ic:'pcase',it:GP(`Защитное стекло,20,Универсальный,pcase;Кабель USB-C,18,Универсальный,plug;Силиконовый чехол,25,Универсальный,pcase;Прозрачный чехол iPhone,40,Apple,pcase;Проводные наушники,40,Универсальный,buds;Чехол-книжка Samsung,55,Samsung,pcase;Зарядка 20 Вт,60,Универсальный,plug;Чехол Xiaomi Premium,70,Xiaomi,pcase;Power bank 10000,90,Универсальный,plug;Xiaomi Band 9,130,Xiaomi,watch;Чехол MagSafe,140,Apple,pcase;Зарядка 65 Вт GaN,140,Универсальный,plug;TWS Xiaomi Buds,160,Xiaomi,buds;Беспроводная MagSafe,160,Apple,plug;Power bank 20000 PD,180,Универсальный,plug;Galaxy Buds 3,380,Samsung,buds;AirPods Pro 2,520,Apple,buds;Galaxy Watch 7,780,Samsung,watch;Apple Watch Series 10,1300,Apple,watch;AirPods Max,1400,Apple,buds`)},
 {k:'con',m:'con',n:'Консоли',ic:'cons',it:GP(`Xbox One S,1000,Xbox;PlayStation 4 Slim,1300,PlayStation;Switch Lite,1500,Nintendo,hand;Xbox Series S,2000,Xbox;Nintendo Switch OLED,2600,Nintendo,hand;Meta Quest 3,3000,Meta;PS5 Slim Digital,3200,PlayStation;Steam Deck OLED,3600,Valve,hand;PS5 Slim,3800,PlayStation;Xbox Series X,3900,Xbox;ROG Ally X,4200,ASUS,hand;Nintendo Switch 2,4600,Nintendo,hand;PS5 Pro,5600,PlayStation`)},
 {k:'game',m:'con',n:'Игры',ic:'disc',it:GP(`Minecraft,120,Мульти;Grand Theft Auto V,120,Мульти;Mortal Kombat 11,140,Мульти;Halo Infinite,160,Xbox;Red Dead Redemption 2,200,Мульти;The Last of Us Part II,220,PlayStation;Resident Evil 4,230,Мульти;Cyberpunk 2077,240,Мульти;Forza Horizon 5,260,Xbox;Gran Turismo 7,280,PlayStation;Pokemon Scarlet,280,Nintendo;Elden Ring,290,Мульти;Street Fighter 6,300,Мульти;Hogwarts Legacy,300,Мульти;Super Mario Odyssey,300,Nintendo;Call of Duty MW3,310,Мульти;Mortal Kombat 1,330,Мульти;Astro Bot,330,PlayStation;God of War Ragnarök,340,PlayStation;Tekken 8,340,Мульти;Mario Kart 8 Deluxe,350,Nintendo;Baldur’s Gate 3,350,Мульти;EA FC 25,360,Мульти;Spider-Man 2,380,PlayStation;Black Myth Wukong,400,Мульти;Zelda Tears of the Kingdom,420,Nintendo;GTA 6,620,Мульти;GTA 6 Collector Edition,1200,Мульти`)},
 {k:'cacc',m:'con',n:'Геймпады и аксессуары',ic:'pad',it:GP(`Зарядная станция,70,Универсальный,plug;Xbox Wireless Controller,260,Xbox,pad;DualSense,280,PlayStation,pad;Joy-Con пара,330,Nintendo,pad;Гарнитура Pulse 3D,360,PlayStation,buds;Карта памяти 1 ТБ,420,Универсальный,hdd;DualSense Edge,520,PlayStation,pad`)}];
 const GS=Object.fromEntries(SECS.map(s=>[s.k,s]));
+GS.ph.it.forEach(x=>x.i='dev:'+x.n);GS.con.it.forEach(x=>x.i='dev:'+x.n);
 const GB=[
 {e:'👧',n:'Школьница Катя',q:'Хочу айфон, как у всех подружек!',m:'ph',s:['ph'],br:'Apple',lo:[1000,2600],pm:[1,1.25]},
 {e:'👷',n:'Дядя Вова',q:'Мне самсунг. Экран побольше, шрифт покрупнее.',m:'ph',s:['ph'],br:'Samsung',lo:[300,1800],pm:[.95,1.15]},
@@ -264,10 +301,19 @@ const GB=[
 {e:'🎧',n:'Киберспортсменка Аня',q:'Нужен геймпад и аксессуары к консоли.',m:'con',s:['cacc'],lo:[70,500],pm:[1,1.25]},
 {e:'🎁',n:'Дядя Коля',q:'Племяннику на день рождения, любую игру подешевле.',m:'con',s:['game'],lo:[100,250],pm:[.95,1.1]},
 {e:'📦',n:'Оптовик Шамиль',q:'Беру флагманы партиями для сети салонов.',m:'ph',s:['ph'],lo:[2500,5500],pm:[1.3,1.6]},
-{e:'🏬',n:'Сеть GameLand',q:'Закупаем консоли и хиты для всех магазинов сети.',m:'con',s:['con','game'],lo:[300,3500],pm:[1.3,1.6]}];
+{e:'🏬',n:'Сеть GameLand',q:'Закупаем консоли и хиты для всех магазинов сети.',m:'con',s:['con','game'],lo:[300,3500],pm:[1.3,1.6]},
+{e:'📸',n:'Мобильный фотограф',q:'Ищу камерофон с хорошим зумом и ночной съёмкой.',m:'ph',s:['ph'],br:'Google',lo:[3500,7000],pm:[1.12,1.38]},
+{e:'🧑‍💻',n:'Разработчик Илья',q:'Нужен быстрый Android-флагман с большим объёмом памяти.',m:'ph',s:['ph'],br:'OnePlus',lo:[3000,6500],pm:[1.08,1.32]},
+{e:'💎',n:'Коллекционер флагманов',q:'Собираю самые свежие топовые смартфоны.',m:'ph',s:['ph'],lo:[5000,7900],pm:[1.2,1.5]},
+{e:'🎬',n:'Видеограф Марина',q:'Снимаю ролики на телефон — важны стабилизация и видео.',m:'ph',s:['ph'],br:'Apple',lo:[4200,7900],pm:[1.12,1.4]},
+{e:'🔋',n:'Путешественник',q:'Хочу смартфон с мощной батареей и быстрой зарядкой.',m:'ph',s:['ph'],br:'Xiaomi',lo:[1200,5200],pm:[1.02,1.28]},
+{e:'🛍️',n:'Владелец магазина',q:'Возьму несколько популярных моделей для витрины.',m:'ph',s:['ph'],lo:[1500,6500],pm:[1.22,1.48]},
+{e:'🕹️',n:'Мобильный геймер',q:'Нужен мощный смартфон, чтобы игры шли на максималках.',m:'ph',s:['ph'],lo:[2500,7000],pm:[1.1,1.36]},
+{e:'🧑‍🎓',n:'Студент Никита',q:'Ищу сбалансированный телефон без переплаты за бренд.',m:'ph',s:['ph'],lo:[400,3000],pm:[.98,1.2]},
+{e:'🤵',n:'Бизнесмен Виктор',q:'Только премиум: статусный корпус и топовые характеристики.',m:'ph',s:['ph'],lo:[4500,7900],pm:[1.18,1.5]}];
 const MK=[['Расклейки по подъездам','Бабушки · низкие требования',1,0,'👵'],['Знакомые','Школьники',2,3500,'🧑‍🎓'],['Авито','Геймеры и майнеры',3,18000,'📱'],['WB и Ozon','Высокие требования',4,65000,'🛍️'],['Поставщик с завода','Скидка 15% на все закупки и заказы от корпораций',5,100000,'🏭']];
 const marketHTML=()=>'<h2>Карточки товара и площадки</h2><div class="card"><p style="margin:0 0 8px;color:var(--mut);font-size:12px">Площадки общие для ПК, смартфонов и консолей: купили охват в одном режиме, он работает во всех. Чем выше уровень, тем больше и разнообразнее покупатели.</p><div class="market">'+MK.map(x=>`<div class="card"><b>${x[4]} ${x[0]}</b><small style="display:block;color:var(--mut)">${x[1]}</small><button class="btn sm" data-market="${x[2]}" data-price="${x[3]}" ${S.marketLevel>=x[2]?'disabled':''}>${S.marketLevel>=x[2]?'Куплено':x[3]===0?'Открыто':m(x[3])}</button></div>`).join('')+'</div></div>';
-const GLV=[2,2,1,4,3,2,3,1,2,1,3,3,2,2,1,3,4,3,2,1,3,2,1,5,5];GB.forEach((b,i)=>b.lv=GLV[i]);
+const GLV=[2,2,1,4,3,2,3,1,2,1,3,3,2,2,1,3,4,3,2,1,3,2,1,5,5,3,3,4,3,2,4,2,3,4];GB.forEach((b,i)=>b.lv=GLV[i]);
 function newGOffer(md){const pool=GB.map((b,i)=>i).filter(i=>GB[i].m===md&&GB[i].lv<=S.marketLevel),bi=pool[rnd(pool.length)],b=GB[bi];
   return{id:S.nid++,b:bi,mode:md,sec:b.s[rnd(b.s.length)],lo:Math.round((b.lo[0]+rnd(b.lo[1]-b.lo[0]+1))/10)*10,m:rr(...b.pm),exp:Date.now()+(75+rnd(66))*1000}}
 function gElig(o){const b=GB[o.b],s=GS[o.sec],L=[];
@@ -275,7 +321,7 @@ function gElig(o){const b=GB[o.b],s=GS[o.sec],L=[];
     if(n>0&&x.p>=o.lo&&(!b.br||[b.br,'Мульти','Универсальный'].includes(x.b))&&(!b.nm||b.nm.some(z=>x.n.includes(z))))L.push({v:Math.round(x.p*o.m),n:x.n+' ×'+n,s:s.k,i,x})});
   return L}
 const HUES={Apple:215,Samsung:228,Xiaomi:18,Vivo:248,Honor:185,Realme:50,Infinix:150,Nothing:0,OnePlus:350,Google:140,PlayStation:222,Xbox:125,Nintendo:355,Valve:200,ASUS:330,Meta:205,'Универсальный':270,'Мульти':285};
-const CH={cpu:20,mb:150,gpu:130,ram:280,ssd:200,psu:45,cool:190,case:250,fan:170,monitor:215,audio:320,periph:300,hdd:60,wifi:200,rgb:310,ups:40,cam:0};
+const CH={sound:340,cap:5,mic:90,chair:30,rtr:175,cpu:20,mb:150,gpu:130,ram:280,ssd:200,psu:45,cool:190,case:250,fan:170,monitor:215,audio:320,periph:300,hdd:60,wifi:200,rgb:310,ups:40,cam:0};
 const hsh=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
 function thumb(svg,name,hue){const h=hsh(name),hh=(hue+(h>>3)%36-18+360)%360;
   const P=['repeating-linear-gradient(45deg,#ffffff16 0 3px,transparent 3px 8px)','radial-gradient(#ffffff26 1.2px,transparent 1.6px) 0 0/8px 8px','linear-gradient(#ffffff14 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,#ffffff14 1px,transparent 1px) 0 0/8px 8px','repeating-linear-gradient(90deg,#ffffff12 0 2px,transparent 2px 6px)','radial-gradient(circle at 30% 20%,#ffffff3a,transparent 58%)','repeating-linear-gradient(-30deg,#ffffff14 0 2px,transparent 2px 5px)'];
@@ -295,6 +341,13 @@ const bad=(k,i)=>{const T=toT(CATS.map(c=>S.slots[c.k]));T[k]=i;return compat(T)
 const buyP=v=>Math.ceil(v*(S.marketLevel>=5?.85:1));
 let LP=null;
 const SH={
+sound:'<rect x="10" y="306" width="36" height="24" rx="3" fill="#1d2b4a" stroke="currentColor" stroke-width="2"/><rect class="dt" x="14" y="326" width="28" height="3" fill="#f5b942"/>',
+cap:'<rect x="58" y="306" width="36" height="24" rx="4" fill="#15171c" stroke="currentColor" stroke-width="2"/><circle class="dt" cx="76" cy="318" r="6" fill="currentColor"/>',
+mic:'<rect x="114" y="304" width="12" height="20" rx="6" fill="#14161c" stroke="currentColor" stroke-width="2"/><path d="M110 316a10 10 0 0 0 20 0M120 326v6" stroke="currentColor" stroke-width="2" fill="none"/>',
+pad:'<path d="M158 310h28l5 14a4 4 0 0 1-8 2l-3-5h-16l-3 5a4 4 0 0 1-8-2z" fill="#14161c" stroke="currentColor" stroke-width="2"/>',
+chair:'<rect x="212" y="304" width="18" height="16" rx="4" fill="#14161c" stroke="currentColor" stroke-width="2"/><rect x="210" y="320" width="22" height="6" rx="3" fill="currentColor"/><path d="M221 326v6M213 332h16" stroke="currentColor" stroke-width="2"/>',
+rtr:'<rect x="252" y="316" width="36" height="12" rx="3" fill="#15171c" stroke="currentColor" stroke-width="2"/><path d="M260 316l-4-12M280 316l4-12" stroke="currentColor" stroke-width="2"/>',
+
 case:'<rect x="10" y="8" width="180" height="284" rx="14" fill="#171326" stroke="currentColor" stroke-width="3"/>',
 rgb:'<rect x="15" y="30" width="5" height="250" rx="2.5" fill="currentColor"/>',
 mb:'<rect x="26" y="26" width="104" height="132" rx="4" fill="#20443c" stroke="currentColor" stroke-width="2"/><rect class="dt" x="34" y="146" width="88" height="5" fill="#0d1a17"/><path class="dt" d="M34 110h14l8 8h20M34 126h30M100 112v26" stroke="#3f8a76" stroke-width="1.5" fill="none"/>',
@@ -318,64 +371,130 @@ function rigHTML(){
   const tier=k=>T[k]!=null?T[k]:Math.max(0,S.stock[k].reduce((a,n,i)=>n>0?i:a,-1));
   const svg=Object.keys(SH).map(k=>{const s=st(k),c=s===2&&bk.has(k)?'var(--red)':s?`var(--t${tier(k)})`:'#8a7aa3';return `<g class="pt s${s}${k===lp&&s===2?' nw':''}" style="color:${c}">${SH[k]}</g>`}).join('');
   const need=CATS.filter(c=>!c.opt),done=need.filter(c=>T[c.k]!=null).length;
-  return `<div class="rig"><svg viewBox="0 0 300 300">${svg}${T.case!=null?'':'<text x="100" y="156" text-anchor="middle" class="rt">Поставьте корпус</text>'}<text x="245" y="12" text-anchor="middle" class="rt">Периферия</text></svg>
+  return `<div class="rig"><svg viewBox="0 0 300 340">${svg}${T.case!=null?'':'<text x="100" y="156" text-anchor="middle" class="rt">Поставьте корпус</text>'}<text x="245" y="12" text-anchor="middle" class="rt">Периферия</text></svg>
   <div class="rleg"><div class="pbar"><i style="width:${done/need.length*100}%"></i></div><small>Установлено ${done} из ${need.length} основных деталей. Пунктир: куплено, ждёт установки. Бледный контур: ещё не куплено.</small>
   ${iss.map(x=>`<div class="warn">⚠ ${x.t}</div>`).join('')||(Object.keys(T).length>1?'<div class="okc">✓ Установленные детали совместимы</div>':'')}</div></div>`}
 const LN=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#101216" stroke="${c||'#c9c5bd'}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${r*.42}" fill="#24406b"/><circle cx="${x-r*.25}" cy="${y-r*.25}" r="${r*.14}" fill="#fff" opacity=".7"/>`;
 const TX=(x,y,s,c,t,w)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Onest,sans-serif" font-size="${s}" font-weight="${w||700}" fill="${c}">${t}</text>`;
-const EXT={
-iph15p:`<rect x="50" y="8" width="120" height="284" rx="28" fill="#8e8b86" stroke="#c6c2ba" stroke-width="3"/><rect x="58" y="16" width="64" height="64" rx="16" fill="#77746f" stroke="#aaa69f" stroke-width="2"/>${LN(76,34,11)}${LN(76,64,11)}${LN(105,49,11)}<circle cx="106" cy="27" r="4" fill="#f4e7b2"/><circle cx="106" cy="71" r="3" fill="#2a2a2e"/><rect x="47" y="70" width="3" height="24" rx="1.5" fill="#aaa69f"/>${TX(110,180,13,'#dcd8d0','iPhone 15 Pro')}`,
-iph16:`<rect x="50" y="8" width="120" height="284" rx="28" fill="#74a29d" stroke="#a9ccc8" stroke-width="3"/><rect x="58" y="16" width="40" height="72" rx="20" fill="#5f8a86" stroke="#8fb5b1" stroke-width="2"/>${LN(78,38,11,'#b8d6d2')}${LN(78,66,11,'#b8d6d2')}<circle cx="112" cy="26" r="4" fill="#f4e7b2"/>${TX(110,180,13,'#e4f1ef','iPhone 16')}`,
-s24u:`<rect x="50" y="8" width="120" height="284" rx="12" fill="#5c5f66" stroke="#9aa0aa" stroke-width="3"/>${LN(70,34,9,'#aeb3bb')}${LN(70,60,9,'#aeb3bb')}${LN(70,86,9,'#aeb3bb')}${LN(70,112,9,'#aeb3bb')}<circle cx="96" cy="30" r="3.5" fill="#f4e7b2"/><circle cx="96" cy="42" r="2.5" fill="#222"/>${TX(110,200,11,'#cfd3da','Galaxy S24 Ultra')}${TX(110,270,9,'#aeb3bb','SAMSUNG',500)}`,
-x14t:`<rect x="50" y="8" width="120" height="284" rx="26" fill="#2c2f36" stroke="#555a66" stroke-width="3"/><rect x="56" y="16" width="78" height="78" rx="22" fill="#15171b" stroke="#4a4f5a" stroke-width="2.5"/>${LN(80,42,15,'#8a8f9a')}${LN(80,78,10,'#8a8f9a')}${LN(114,52,10,'#8a8f9a')}<circle cx="114" cy="82" r="5" fill="#d1252a"/><circle cx="120" cy="28" r="3.5" fill="#f4e7b2"/>${TX(110,200,13,'#cfd3da','Xiaomi 14T')}${TX(110,216,8,'#aab0ba','LEICA',500)}`,
-vx100:`<rect x="50" y="8" width="120" height="284" rx="30" fill="#3d5c93" stroke="#7f9bc9" stroke-width="3"/><circle cx="102" cy="66" r="42" fill="#14161b" stroke="#9db4d8" stroke-width="3"/>${LN(86,50,11,'#8fa7c9')}${LN(86,84,11,'#8fa7c9')}${LN(118,66,11,'#8fa7c9')}${TX(102,116,8,'#aab8d4','ZEISS',500)}${TX(110,190,13,'#dfe8f7','vivo X100')}`,
-pix9:`<rect x="50" y="8" width="120" height="284" rx="28" fill="#c8b0ba" stroke="#e6d4db" stroke-width="3"/><rect x="56" y="40" width="108" height="44" rx="22" fill="#1a1c21" stroke="#4c4f58" stroke-width="2"/>${LN(82,62,13,'#8a8e98')}${LN(116,62,13,'#8a8e98')}<circle cx="144" cy="56" r="4" fill="#f4e7b2"/>${TX(110,200,13,'#5d4a52','Pixel 9')}`,
-ps5:`<path d="M100 10C72 22 58 60 58 120V190C58 250 72 282 100 292Z" fill="#f3f5f9" stroke="#cdd3e0" stroke-width="2"/><path d="M120 10C148 22 162 60 162 120V190C162 250 148 282 120 292Z" fill="#f3f5f9" stroke="#cdd3e0" stroke-width="2"/><rect x="100" y="8" width="20" height="286" rx="9" fill="#12141a"/><rect x="104" y="262" width="12" height="3" rx="1.5" fill="#3d8bff"/><rect x="104" y="36" width="12" height="2" fill="#3d8bff" opacity=".6"/><text transform="translate(114,190) rotate(-90)" font-family="Onest,sans-serif" font-size="12" font-weight="700" fill="#fff">PS5</text>`,
-xsx:`<rect x="58" y="22" width="104" height="270" rx="5" fill="#17191c" stroke="#3a3e44" stroke-width="2"/><path d="M58 22L72 8H148L162 22Z" fill="#0f1012" stroke="#3a3e44" stroke-width="2"/><ellipse cx="110" cy="15" rx="30" ry="5" fill="#2fd05a" opacity=".85"/><circle cx="136" cy="52" r="7" fill="#0b0c0e" stroke="#7a7e84" stroke-width="2"/><circle cx="136" cy="52" r="3" fill="#7bd96a"/><rect x="72" y="48" width="44" height="4" rx="2" fill="#000"/>${TX(110,170,14,'#7bd96a','XBOX')}`,
-nsw:`<rect x="6" y="92" width="34" height="116" rx="16" fill="#0ab9e6"/><rect x="180" y="92" width="34" height="116" rx="16" fill="#ff4554"/><rect x="38" y="94" width="144" height="112" rx="6" fill="#1a1b20"/><rect x="44" y="100" width="132" height="100" rx="3" fill="#0b1a33"/><rect x="52" y="112" width="30" height="30" rx="4" fill="#e60012"/><rect x="88" y="112" width="30" height="30" rx="4" fill="#00a2ff"/><rect x="124" y="112" width="30" height="30" rx="4" fill="#ffd400"/><rect x="52" y="152" width="102" height="6" rx="3" fill="#ffffff55"/><circle cx="23" cy="122" r="8" fill="#14161c"/><circle cx="23" cy="164" r="3" fill="#14161c"/><circle cx="23" cy="180" r="3" fill="#14161c"/><circle cx="15" cy="172" r="3" fill="#14161c"/><circle cx="31" cy="172" r="3" fill="#14161c"/><circle cx="197" cy="116" r="3" fill="#14161c"/><circle cx="197" cy="132" r="3" fill="#14161c"/><circle cx="189" cy="124" r="3" fill="#14161c"/><circle cx="205" cy="124" r="3" fill="#14161c"/><circle cx="197" cy="172" r="8" fill="#14161c"/>${TX(110,232,10,'#c9c5d6','Nintendo Switch OLED')}`,
-deck:`<rect x="6" y="96" width="208" height="112" rx="34" fill="#252932" stroke="#3b404b" stroke-width="2"/><rect x="52" y="102" width="116" height="100" rx="6" fill="#06080d" stroke="#3b404b"/><rect x="58" y="108" width="104" height="88" rx="3" fill="#10213f"/><rect x="66" y="120" width="40" height="26" rx="3" fill="#2a64c9"/><rect x="112" y="120" width="40" height="26" rx="3" fill="#6fa8ff"/><rect x="66" y="154" width="86" height="6" rx="3" fill="#ffffff44"/><circle cx="27" cy="128" r="11" fill="#12141a" stroke="#4a505c" stroke-width="2"/><rect x="19" y="164" width="16" height="6" rx="2" fill="#12141a"/><rect x="24" y="159" width="6" height="16" rx="2" fill="#12141a"/><circle cx="193" cy="118" r="4" fill="#5fa8ff"/><circle cx="193" cy="138" r="4" fill="#ffd25a"/><circle cx="183" cy="128" r="4" fill="#ff6b6b"/><circle cx="203" cy="128" r="4" fill="#6be08a"/><circle cx="193" cy="168" r="11" fill="#12141a" stroke="#4a505c" stroke-width="2"/>${TX(110,232,10,'#c9c5d6','STEAM DECK OLED')}`};
-const TM={
-ph:{lab:['Рама','Экран','Чип','Память','АКБ','Камера'],w:[.12,.16,.26,.12,.1,.24],op:[.12,.3,.9,.9,.9,.9],R:[[50,8,120,284,24],[58,16,104,268,18],[118,24,42,22,5],[118,50,42,22,5],[62,86,98,118,8],[62,24,48,48,12]]},
-cp:{lab:['Корпус','APU','GDDR6','SSD','Привод','Охлаждение'],w:[.12,.34,.12,.14,.14,.14],op:[.12,.9,.9,.9,.9,.9],R:[[50,8,120,284,10],[62,22,96,52,6],[62,84,46,34,5],[112,84,46,34,5],[62,128,96,64,6],[110,240,36,0,0]]},
-cl:{lab:['Корпус','APU','RAM','Хранилище','АКБ','Экран'],w:[.18,.28,.1,.12,.12,.2],op:[.12,.9,.9,.9,.9,.6],R:[[6,92,208,116,26],[16,102,56,30,5],[76,102,56,30,5],[136,102,70,30,5],[16,138,90,60,6],[112,138,94,60,6]]}};
-const BP=[
-{id:'iph15p',m:'ph',item:'iPhone 15 Pro',t:'ph',parts:['Титановая рама + стекло Ceramic Shield','6,1″ Super Retina XDR OLED, 120 Гц','Apple A17 Pro, 3 нм','8 ГБ RAM + 256 ГБ NVMe','Li-Ion 3274 мА·ч','48 Мп + 12 Мп ультраширик + 12 Мп телефото 3×']},
-{id:'iph16',m:'ph',item:'iPhone 16',t:'ph',parts:['Алюминиевая рама + стекло Ceramic Shield','6,1″ Super Retina XDR OLED, 60 Гц','Apple A18, 3 нм','8 ГБ RAM + 128 ГБ NVMe','Li-Ion 3561 мА·ч','48 Мп Fusion + 12 Мп ультраширик']},
-{id:'s24u',m:'ph',item:'Galaxy S24 Ultra',t:'ph',parts:['Титановая рама + Gorilla Armor','6,8″ Dynamic AMOLED 2X, 120 Гц','Snapdragon 8 Gen 3 for Galaxy','12 ГБ RAM + 256 ГБ UFS 4.0','Li-Ion 5000 мА·ч','200 Мп + 12 Мп + 10 Мп (3×) + 50 Мп (5×)']},
-{id:'x14t',m:'ph',item:'Xiaomi 14T',t:'ph',parts:['Алюминиевая рама + стекло','6,67″ AMOLED, 144 Гц','MediaTek Dimensity 8300-Ultra','12 ГБ RAM + 256 ГБ UFS 4.0','Li-Po 5000 мА·ч','Leica: 50 Мп + 50 Мп (2×) + 12 Мп']},
-{id:'vx100',m:'ph',item:'Vivo X100',t:'ph',parts:['Алюминиевая рама + стекло','6,78″ AMOLED, 120 Гц','MediaTek Dimensity 9300','12 ГБ RAM + 256 ГБ UFS 4.0','Li-Po 5000 мА·ч','ZEISS: 50 Мп + 64 Мп перископ + 50 Мп']},
-{id:'pix9',m:'ph',item:'Google Pixel 9',t:'ph',parts:['Алюминиевая рама + Gorilla Glass Victus 2','6,3″ Actua OLED, 120 Гц','Google Tensor G4','12 ГБ RAM + 128 ГБ UFS 3.1','Li-Ion 4700 мА·ч','50 Мп + 48 Мп ультраширик']},
-{id:'ps5',m:'con',item:'PS5 Slim',t:'cp',parts:['Белые панели + чёрное ядро','AMD Zen 2 (8 ядер) + RDNA 2, 10,28 ТФлопс','16 ГБ GDDR6','SSD 1 ТБ NVMe','Привод Ultra HD Blu-ray','Вентилятор 120 мм + жидкий металл']},
-{id:'xsx',m:'con',item:'Xbox Series X',t:'cp',parts:['Чёрный корпус с зелёной вентиляцией','AMD Zen 2 (8 ядер) + RDNA 2, 12 ТФлопс','16 ГБ GDDR6','SSD 1 ТБ NVMe','Привод 4K Ultra HD Blu-ray','Вентилятор 130 мм']},
-{id:'nsw',m:'con',item:'Nintendo Switch OLED',t:'cl',parts:['Корпус + Joy-Con','NVIDIA Tegra X1 (custom)','4 ГБ LPDDR4','64 ГБ eMMC','Li-Ion 4310 мА·ч','7″ OLED']},
-{id:'deck',m:'con',item:'Steam Deck OLED',t:'cl',parts:['Корпус со стиками и трекпадами','AMD Zen 2 (4 ядра) + RDNA 2 (8 CU)','16 ГБ LPDDR5','SSD 512 ГБ NVMe','Li-Ion 50 Вт·ч','7,4″ HDR OLED, 90 Гц']}];
-const BPK={Рама:'case',Корпус:'case',Экран:'monitor',Чип:'cpu',APU:'cpu',Память:'ram',GDDR6:'ram',RAM:'ram',SSD:'ssd',Хранилище:'ssd',АКБ:'ups',Камера:'cam',Привод:'disc',Охлаждение:'cool'};
-const bpEx=b=>{if(b.id==='iph15p')return 'iph15p';return b.id};
-const bpDev=b=>GS[b.m==='ph'?'ph':'con'].it.find(x=>x.n===b.item);
-const bpPrice=(b,i)=>Math.round(bpDev(b).p*.72*TM[b.t].w[i]);
-let LPB=null;
-function bpHTML(){
-  const list=BP.filter(b=>b.m===S.mode),si=Math.min(S.bp.sel[S.mode]||0,list.length-1),b=list[si],bi=BP.indexOf(b),t=TM[b.t],
-    pl=S.bp.pl[b.id]||[0,0,0,0,0,0],own=i=>(S.bp.st[b.id+':'+i]||0)>0,done=pl.every(Boolean),n=pl.filter(Boolean).length,lp=LPB;LPB=null;
-  let svg='';
-  if(done)svg=`<g class="pt s2 nw" style="color:var(--t3)">${EXT[b.id]}</g>`;
-  else{t.R.forEach((r,i)=>{const s=pl[i]?2:own(i)?1:0,c=s?`var(--t${rar(bpPrice(b,i))})`:'#8a7aa3',op=t.op[i];
-    const sh=b.t==='cp'&&i===5?`<circle cx="${r[0]}" cy="${r[1]}" r="${r[2]}" fill="currentColor" fill-opacity="${op}"/>`:`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="${r[4]}" fill="currentColor" fill-opacity="${op}" stroke="currentColor" stroke-width="2"/>`;
-    const cx=b.t==='cp'&&i===5?r[0]:r[0]+r[2]/2,cy=i===0?r[1]+r[3]-8:(b.t==='ph'&&i===1)?r[1]+r[3]-10:b.t==='cp'&&i===5?r[1]+3:r[1]+r[3]/2+3;
-    svg+=`<g class="pt s${s}${i===lp&&s===2?' nw':''}" style="color:${c}">${sh}</g>`+TX(cx,cy,8,s===2&&op>.5?'var(--bg)':'var(--mut)',t.lab[i],600)});
-    if(b.t==='ph'&&pl[1]===0&&false)svg+=''}
-  let h=`<h2>Конструктор устройств</h2><div class="fil">${list.map((x,i)=>`<button data-bpsel="${i}" class="${i===si?'on':''}">${x.item}</button>`).join('')}</div>
-  <div class="card rig"><svg viewBox="0 0 220 300">${svg}</svg><div class="rleg"><div class="pbar"><i style="width:${n/6*100}%"></i></div><small>${done?'Всё установлено. Нажмите «Собрать».':'Установлено '+n+' из 6. Пунктир: куплено, ждёт установки. Бледный контур: ещё не куплено.'}</small></div>`;
-  h+=b.parts.map((nm0,i)=>{const pr=buyP(bpPrice(b,i)),r=rar(bpPrice(b,i)),k=BPK[t.lab[i]];
-    const act=pl[i]?'<span class="okc">✓ установлено</span>':own(i)?`<button class="btn sm" data-bpins="${bi}:${i}">Вставить</button>`:`<button class="btn sm" data-bpbuy="${bi}:${i}" data-price="${pr}">${m(pr)}</button>`;
-    return `<div class="row t${r}">${thumb(ic(k,r),nm0,250)}<span class="nm">${t.lab[i]}<small style="display:block;color:var(--mut)">${nm0}</small></span>${act}</div>`}).join('');
-  h+=`<button class="btn go" style="margin-top:10px" data-bpbuild="${bi}" ${done?'':'disabled'}>Собрать ${b.item}</button></div>`;
-  return h}
+const lumHex=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
+const dots=(x,y,c,r,g,k)=>{let s='';for(let i=0;i<c*r;i++)s+=`<circle cx="${x+i%c*g}" cy="${y+Math.floor(i/c)*g}" r="${k}" fill="#00000066"/>`;return s};
+/* phones: [body, rim, camera layout, brand, corner] */
+const PH={
+'Redmi 13C':['#2a6f6a','#58a39d','sq2','Redmi',22],'Poco C65':['#1d1f25','#4a4e58','sq2','POCO',22],'Realme C67':['#3d7a4f','#78b58b','circ30','realme',24],
+'Vivo Y36':['#5b3aa8','#9a7fdc','pill','vivo',24],'Samsung Galaxy A15':['#2b3a67','#6a7cb8','col3','SAMSUNG',20],'Infinix Note 40':['#1f2b38','#55697f','sq3','Infinix',22],
+'Redmi Note 13':['#2e5e66','#6ba2ac','sq3','Redmi Note 13',22],'Honor X8b':['#c9ccd2','#eef0f4','sq2','HONOR',22],'Poco X6 Pro':['#e7c336','#fbe38a','sq3','POCO',22],
+'Vivo V30':['#5aa7a3','#9cd6d2','ovl','vivo V30',26],'Samsung Galaxy A55':['#6b7bd1','#aab4ee','col3','SAMSUNG',18],'iPhone SE 3':['#1b1b1f','#6a6a72','home','',26],
+'Xiaomi 14T':['#3a3d45','#7b808c','sq3','Xiaomi 14T',24],'iPhone 13':['#a9c1d8','#d7e4f0','dia','iPhone',28],'Vivo X100':['#3d5c93','#7f9bc9','circ42','vivo X100',28],
+'Nothing Phone 2':['#dfe2e6','#ffffff','nothing','NOTHING',26],'OnePlus 12':['#2f6b52','#79b79d','circ46','ONEPLUS',26],'iPhone 14':['#b8aed2','#ddd6ec','dia','iPhone',28],
+'Google Pixel 9':['#c8b0ba','#e6d4db','bar','Pixel 9',28],'iPhone 15':['#e8c7c4','#f6e2e0','dia','iPhone',28],'Honor Magic 6 Pro':['#2c5a4d','#6aa392','circ44','MAGIC6 Pro',28],
+'Samsung Galaxy S24':['#7a7d85','#b6b9c0','col3','SAMSUNG',16],'iPhone 16':['#74a29d','#a9ccc8','pill','iPhone 16',28],'iPhone 15 Pro':['#8e8b86','#c6c2ba','tri','iPhone 15 Pro',28],
+'Galaxy Z Flip 6':['#6f86d6','#a8b8ee','flip','SAMSUNG',26],'Vivo X200 Pro':['#1d2027','#5a606c','circ44','vivo X200 Pro',28],'Xiaomi 15 Ultra':['#1b1d21','#9aa0aa','circ48','Xiaomi 15 Ultra',24],
+'iPhone 16 Pro':['#b9a99a','#e0d4c8','tri','iPhone 16 Pro',28],'Galaxy S24 Ultra':['#5c5f66','#9aa0aa','col4','Galaxy S24 Ultra',12],'iPhone 16 Pro Max':['#3d3f42','#7a7d82','tri','iPhone 16 Pro Max',28],
+'Galaxy Z Fold 6':['#2b3350','#6a7599','fold','SAMSUNG',14],
+'Google Pixel 9 Pro':['#4c5058','#aeb5bd','bar','Pixel 9 Pro',28],'Google Pixel 10 Pro':['#343a43','#9ca8b5','bar','Pixel 10 Pro',28],
+'Samsung Galaxy S25':['#647a91','#aab9c8','col3','SAMSUNG',18],'Samsung Galaxy S25 Ultra':['#343a42','#8b929c','col4','S25 Ultra',12],
+'Samsung Galaxy Z Flip 7':['#657bbd','#a9b9ee','flip','SAMSUNG',26],'Xiaomi 15':['#323b48','#8798aa','sq3','Xiaomi 15',24],
+'Xiaomi 15T Pro':['#293d43','#84a8a4','sq3','Xiaomi 15T Pro',24],'OnePlus 13':['#31594b','#7bb39a','circ46','ONEPLUS 13',26],
+'Honor Magic 7 Pro':['#354c59','#92b2bf','circ44','MAGIC7 Pro',28],'Honor Magic 8 Pro':['#4b4659','#b0a5c5','circ48','MAGIC8 Pro',24],
+'Vivo X200 Ultra':['#242a34','#929eae','circ48','vivo X200 Ultra',24],'Vivo X300 Pro':['#29313a','#9ba7b6','circ48','vivo X300 Pro',24],
+'iPhone 17':['#8eaaa5','#c6d9d4','tri','iPhone 17',28],'iPhone 17 Pro':['#a99d8d','#ddd1c2','tri','iPhone 17 Pro',28],
+'iPhone 17 Pro Max':['#41464d','#9299a1','tri','iPhone 17 Pro Max',28],'Nothing Phone 3':['#e0e2e4','#ffffff','nothing','NOTHING 3',26]};
+function phoneIn(n){const[b,r,l,br,q]=PH[n],tc=lumHex(b)<.5?'#e8e8ee':'#2a2a30',f=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.6" fill="#f4e7b2"/>`;
+  const isl=(x,y,w,h,k)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${k}" fill="#000" fill-opacity=".38" stroke="${r}" stroke-width="2"/>`;
+  const body=(x,y,w,h,k)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${k}" fill="${b}" stroke="${r}" stroke-width="3"/>`;
+  const sd=`<rect x="47" y="72" width="3" height="22" rx="1.5" fill="${r}"/><rect x="170" y="98" width="3" height="36" rx="1.5" fill="${r}"/>`;
+  let s='';
+  if(l==='home')return body(50,8,120,284,q)+'<rect x="58" y="42" width="104" height="196" rx="3" fill="#0b1a33"/><rect x="96" y="22" width="28" height="4" rx="2" fill="#3a3a42"/><circle cx="110" cy="265" r="13" fill="none" stroke="#8a8a94" stroke-width="2.5"/>'+sd;
+  if(l==='flip')return body(50,78,120,146,q)+`<rect x="58" y="86" width="46" height="40" rx="12" fill="#0b0e14"/>${LN(128,100,10,r)}${LN(128,126,10,r)}<rect x="50" y="150" width="120" height="3" fill="#000" opacity=".3"/>`+TX(110,196,12,tc,br);
+  if(l==='fold')return body(58,8,104,284,q)+LN(78,34,9,r)+LN(78,60,9,r)+LN(78,86,9,r)+f(102,30)+TX(110,200,12,tc,br);
+  if(l==='nothing')return body(50,8,120,284,q)+isl(58,18,46,72,22)+LN(81,42,12,'#9aa0aa')+LN(81,72,12,'#9aa0aa')+`<circle cx="110" cy="172" r="38" fill="none" stroke="#bfc4cc" stroke-width="3"/><path d="M64 238h44M64 250h62M130 238h24M70 262h80" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`+f(140,30)+TX(110,208,12,'#6b7078',br)+sd;
+  s=body(50,8,120,284,q)+sd;
+  const L={tri:()=>isl(58,16,64,64,16)+LN(76,34,11,r)+LN(76,64,11,r)+LN(105,49,11,r)+f(106,27)+'<circle cx="106" cy="71" r="3" fill="#222"/>',
+   dia:()=>isl(58,16,58,58,16)+LN(74,32,11,r)+LN(100,58,11,r)+f(100,30),
+   pill:()=>isl(58,16,40,72,20)+LN(78,38,11,r)+LN(78,66,11,r)+f(112,26),
+   col3:()=>LN(70,34,9,r)+LN(70,60,9,r)+LN(70,86,9,r)+f(96,30),
+   col4:()=>LN(70,34,9,r)+LN(70,60,9,r)+LN(70,86,9,r)+LN(70,112,9,r)+f(96,30)+f(96,44),
+   sq2:()=>isl(56,16,56,60,14)+LN(72,34,10,r)+LN(72,60,10,r)+f(98,28),
+   sq3:()=>isl(56,16,76,76,20)+LN(76,38,13,r)+LN(76,74,9,r)+LN(110,52,9,r)+f(118,28),
+   ovl:()=>isl(58,16,52,84,26)+LN(84,40,9,r)+LN(84,64,9,r)+LN(84,86,7,r)+f(124,30),
+   bar:()=>isl(56,40,108,44,22)+LN(82,62,13,r)+LN(116,62,13,r)+f(144,56)};
+  if(l.startsWith('circ')){const R=+l.slice(4),cx=102,cy=8+R+8;s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#000" fill-opacity=".4" stroke="${r}" stroke-width="3"/>`+LN(cx-R*.38,cy-R*.36,R*.27,r)+LN(cx-R*.38,cy+R*.4,R*.27,r)+LN(cx+R*.34,cy,R*.27,r)+(R>=48?LN(cx+R*.34,cy-R*.55,R*.16,r):'')+f(cx+R*.5,cy-R*.7)}
+  else s+=L[l]();
+  return s+TX(110,200,12,tc,br)}
+/* consoles */
+const CV={'Xbox One S':'0 96 220 108','PlayStation 4 Slim':'0 96 220 108','Switch Lite':'0 80 220 140','Xbox Series S':'40 10 140 280','Nintendo Switch OLED':'0 80 220 150','Meta Quest 3':'0 80 220 140','PS5 Slim Digital':'40 0 140 300','Steam Deck OLED':'0 80 220 150','PS5 Slim':'40 0 140 300','Xbox Series X':'40 0 140 300','ROG Ally X':'0 80 220 150','Nintendo Switch 2':'0 70 220 170','PS5 Pro':'40 0 140 300'};
+function ps5In(v){return `<path d="M100 10C72 22 58 60 58 120V190C58 250 72 282 100 292Z" fill="#f3f5f9" stroke="#cdd3e0" stroke-width="2"/><path d="M120 10C148 22 162 60 162 120V190C162 250 148 282 120 292Z" fill="#f3f5f9" stroke="#cdd3e0" stroke-width="2"/><rect x="${v==='pro'?96:100}" y="8" width="${v==='pro'?28:20}" height="286" rx="9" fill="#12141a"/>`+(v==='pro'?'<path d="M100 60h20M100 70h20M100 80h20" stroke="#3a3f4c" stroke-width="2"/>':'')+(v==='slim'?'<rect x="104" y="64" width="12" height="3" rx="1.5" fill="#444a56"/>':'')+`<rect x="104" y="262" width="12" height="3" rx="1.5" fill="#3d8bff"/><text transform="translate(114,190) rotate(-90)" font-family="Onest,sans-serif" font-size="12" font-weight="700" fill="#fff">${v==='pro'?'PS5 Pro':'PS5'}</text>`}
+const handIn=(b,rim,scr,acc,txt)=>`<rect x="6" y="96" width="208" height="112" rx="34" fill="${b}" stroke="${rim}" stroke-width="2"/><rect x="52" y="102" width="116" height="100" rx="6" fill="#06080d" stroke="${rim}"/><rect x="58" y="108" width="104" height="88" rx="3" fill="${scr}"/><rect x="66" y="120" width="40" height="26" rx="3" fill="${acc}"/><rect x="112" y="120" width="40" height="26" rx="3" fill="#ffffff55"/><circle cx="27" cy="128" r="11" fill="#12141a" stroke="#4a505c" stroke-width="2"/><rect x="19" y="164" width="16" height="6" rx="2" fill="#12141a"/><rect x="24" y="159" width="6" height="16" rx="2" fill="#12141a"/><circle cx="193" cy="118" r="4" fill="#5fa8ff"/><circle cx="193" cy="138" r="4" fill="#ffd25a"/><circle cx="183" cy="128" r="4" fill="#ff6b6b"/><circle cx="203" cy="128" r="4" fill="#6be08a"/><circle cx="193" cy="168" r="11" fill="#12141a" stroke="#4a505c" stroke-width="2"/>`+TX(110,226,10,'#c9c5d6',txt);
+const joyIn=(l,rr,bw,txt)=>`<rect x="6" y="${92-bw}" width="34" height="${116+bw*2}" rx="16" fill="${l}"/><rect x="180" y="${92-bw}" width="34" height="${116+bw*2}" rx="16" fill="${rr}"/><rect x="38" y="${94-bw}" width="144" height="${112+bw*2}" rx="6" fill="#1a1b20"/><rect x="44" y="${100-bw}" width="132" height="${100+bw*2}" rx="3" fill="#0b1a33"/><rect x="52" y="112" width="30" height="30" rx="4" fill="#e60012"/><rect x="88" y="112" width="30" height="30" rx="4" fill="#00a2ff"/><rect x="124" y="112" width="30" height="30" rx="4" fill="#ffd400"/><rect x="52" y="152" width="102" height="6" rx="3" fill="#ffffff55"/><circle cx="23" cy="122" r="8" fill="#14161c"/><circle cx="23" cy="164" r="3" fill="#14161c"/><circle cx="23" cy="180" r="3" fill="#14161c"/><circle cx="15" cy="172" r="3" fill="#14161c"/><circle cx="31" cy="172" r="3" fill="#14161c"/><circle cx="197" cy="116" r="3" fill="#14161c"/><circle cx="197" cy="132" r="3" fill="#14161c"/><circle cx="189" cy="124" r="3" fill="#14161c"/><circle cx="205" cy="124" r="3" fill="#14161c"/><circle cx="197" cy="172" r="8" fill="#14161c"/>`+TX(110,232+bw,10,'#c9c5d6',txt);
+const CI={
+'Xbox One S':()=>`<rect x="14" y="116" width="192" height="68" rx="6" fill="#eceef1" stroke="#c9ced6" stroke-width="2"/><rect x="118" y="124" width="80" height="52" rx="3" fill="#d7dbe2"/>${dots(126,132,7,4,11,2.4)}<circle cx="34" cy="150" r="7" fill="#fff" stroke="#9aa0aa" stroke-width="2"/><rect x="52" y="146" width="56" height="4" rx="2" fill="#7a808a"/>${TX(80,172,9,'#7a808a','XBOX ONE S')}`,
+'PlayStation 4 Slim':()=>`<path d="M14 182V134L42 116H206V182Z" fill="#17191f" stroke="#343842" stroke-width="2"/><path d="M42 116L14 134" stroke="#343842" stroke-width="2"/><rect x="58" y="150" width="124" height="3" fill="#2a2e38"/><rect x="170" y="130" width="22" height="4" rx="2" fill="#3a3f4c"/>${TX(110,172,10,'#8a90a0','PlayStation 4')}`,
+'Switch Lite':()=>handIn('#3cc2c9','#7fe0e5','#0b1a33','#e60012','Nintendo Switch Lite'),
+'Xbox Series S':()=>`<rect x="62" y="30" width="96" height="240" rx="5" fill="#f1f2f4" stroke="#c9ced6" stroke-width="2"/><circle cx="110" cy="84" r="32" fill="#0d0e10"/>${dots(92,66,5,5,9,2)}<circle cx="132" cy="236" r="6" fill="#fff" stroke="#9aa0aa" stroke-width="2"/>${TX(100,200,11,'#8a909a','XBOX')}`,
+'Nintendo Switch OLED':()=>joyIn('#0ab9e6','#ff4554',0,'Nintendo Switch OLED'),
+'Meta Quest 3':()=>`<rect x="14" y="96" width="192" height="110" rx="46" fill="#f3f4f6" stroke="#cfd3da" stroke-width="2"/><rect x="30" y="108" width="160" height="86" rx="30" fill="#14161b"/><rect x="62" y="124" width="18" height="56" rx="9" fill="#0b0c10" stroke="#3a3f4c" stroke-width="2"/><rect x="140" y="124" width="18" height="56" rx="9" fill="#0b0c10" stroke="#3a3f4c" stroke-width="2"/><circle cx="71" cy="140" r="5" fill="#24406b"/><circle cx="149" cy="140" r="5" fill="#24406b"/><circle cx="110" cy="152" r="5" fill="#3a3f4c"/>${TX(110,228,10,'#c9c5d6','Meta Quest 3')}`,
+'PS5 Slim Digital':()=>ps5In('dig'),'PS5 Slim':()=>ps5In('slim'),'PS5 Pro':()=>ps5In('pro'),
+'Steam Deck OLED':()=>handIn('#252932','#3b404b','#10213f','#2a64c9','STEAM DECK OLED'),
+'Xbox Series X':()=>`<rect x="58" y="22" width="104" height="270" rx="5" fill="#17191c" stroke="#3a3e44" stroke-width="2"/><path d="M58 22L72 8H148L162 22Z" fill="#0f1012" stroke="#3a3e44" stroke-width="2"/><ellipse cx="110" cy="15" rx="30" ry="5" fill="#2fd05a" opacity=".85"/><circle cx="136" cy="52" r="7" fill="#0b0c0e" stroke="#7a7e84" stroke-width="2"/><circle cx="136" cy="52" r="3" fill="#7bd96a"/><rect x="72" y="48" width="44" height="4" rx="2" fill="#000"/>${TX(110,170,14,'#7bd96a','XBOX')}`,
+'ROG Ally X':()=>`<rect x="6" y="96" width="208" height="112" rx="30" fill="#16171b" stroke="#c9253a" stroke-width="2"/><path d="M6 150H44M176 150h38" stroke="#c9253a" stroke-width="2"/><rect x="52" y="102" width="116" height="100" rx="5" fill="#06080d" stroke="#3b404b"/><rect x="58" y="108" width="104" height="88" rx="3" fill="#2b1018"/><rect x="66" y="120" width="40" height="26" rx="3" fill="#c9253a"/><rect x="112" y="120" width="40" height="26" rx="3" fill="#ffffff44"/><circle cx="27" cy="128" r="11" fill="#0d0e12" stroke="#4a505c" stroke-width="2"/><rect x="19" y="164" width="16" height="6" rx="2" fill="#0d0e12"/><rect x="24" y="159" width="6" height="16" rx="2" fill="#0d0e12"/><circle cx="193" cy="118" r="4" fill="#5fa8ff"/><circle cx="193" cy="138" r="4" fill="#ffd25a"/><circle cx="183" cy="128" r="4" fill="#ff6b6b"/><circle cx="203" cy="128" r="4" fill="#6be08a"/><circle cx="193" cy="168" r="11" fill="#0d0e12" stroke="#4a505c" stroke-width="2"/>${TX(110,226,11,'#e8404f','ROG ALLY X')}`,
+'Nintendo Switch 2':()=>joyIn('#2b2b31','#2b2b31',10,'Nintendo Switch 2')};
+function devIcon(n,s,ex){const ph=PH[n],vb=ph?'44 2 132 296':CV[n];if(!ph&&!CI[n])return `<svg class="ic${s?' s':''}" viewBox="0 0 40 40"></svg>`;return `<svg class="ic${s?' s':''}" viewBox="${vb}">${ph?phoneIn(n):CI[n]()}${ex||''}</svg>`}
+const CRACK='<path d="M84 40L104 92 92 130 126 176 112 230M104 92L146 112M92 130L64 150M126 176L152 196" stroke="#fff" stroke-width="2.5" fill="none" opacity=".85"/><path d="M86 42L106 94 94 132 128 178" stroke="#00000066" stroke-width="1" fill="none"/>';
+/* repair */
+const FLT={ph:[['scr','Разбит экран',.14,3,95],['bat','Не держит заряд: замена батареи',.06,3,97],['port','Сломан разъём зарядки',.05,3,92],['cam','Разбита камера',.09,4,92],['water','Залит жидкостью: чистка платы',.15,5,72],['board','Не включается: ремонт платы',.18,6,75]],
+ con:[['heat','Перегрев: термопаста и кулер',.07,3,95],['disc','Не читает диски: замена привода',.1,4,90],['stick','Дрейф стика',.04,3,96],['hdmi','Сломан HDMI-порт',.09,4,86],['psu','Не включается: блок питания',.12,4,90],['board','Артефакты: реболл платы',.2,6,70]]};
+const HAND=new Set(['Switch Lite','Nintendo Switch OLED','Nintendo Switch 2','Steam Deck OLED','ROG Ally X','Meta Quest 3']);
+const fdefs=(sec,x)=>{const a=FLT[sec].slice();if(sec==='con'&&HAND.has(x.n)){a[1]=['scr','Разбит экран',.12,4,92];a[3]=['hdmi','Сломан разъём зарядки',.06,3,92]}return a};
+const RUN={};
+function repairHTML(){
+  const mine=S.rep.filter(r=>r.sec===S.mode);let h='<h2>Мастерская</h2>';
+  if(!mine.length)return h+`<div class="empty">Нет устройств в ремонте. Купите сломанный ${S.mode==='ph'?'телефон':'консоль'} на Авито со скидкой, почините и продайте.<br><br><button class="btn" data-av>Открыть Авито</button></div>`;
+  return h+mine.map(r=>{const x=GS[r.sec].it[r.i],defs=fdefs(r.sec,x),crack=r.f.some(f=>!f.d&&f.id==='scr');
+    return `<div class="card rp"><div class="rph">${devIcon(x.n,0,crack?CRACK:'')}<div><b>${x.n}</b><small>Цена в рабочем состоянии: ${m(x.p)}</small></div></div>`+r.f.map(f=>{
+      const d=defs.find(z=>z[0]===f.id),cost=Math.round(x.p*d[2]),key=r.id+':'+f.id,run=RUN[key];
+      const act=f.d?'<span class="okc">✓ починено</span>':run?`<div class="rbar"><i style="animation-duration:${d[3]}s;animation-delay:-${Math.max(0,d[3]-(run-Date.now())/1000).toFixed(2)}s"></i></div>`:`<button class="btn sm" data-rfix="${key}" data-price="${cost}">🔧 ${m(cost)}</button>`;
+      return `<div class="row"><span class="nm" style="color:var(--tx)">${d[1]}<small style="display:block">шанс ${d[4]}% · ${d[3]} с</small></span>${act}</div>`}).join('')+'</div>'}).join('')}
+function rfin(rid,fid){const r=S.rep.find(x=>x.id===rid);if(!r)return;const x=GS[r.sec].it[r.i],d=fdefs(r.sec,x).find(z=>z[0]===fid),f=r.f.find(z=>z.id===fid);delete RUN[rid+':'+fid];
+  if(Math.random()*100<d[4]){f.d=1;toast('Починено: '+d[1])}else toast('Не вышло: '+d[1]+'. Попробуйте ещё раз',1);
+  if(r.f.every(z=>z.d)){S.rep=S.rep.filter(z=>z.id!==rid);const g=S.goods[r.sec]=S.goods[r.sec]||{};g[r.i]=(g[r.i]||0)+1;toast('Восстановлено: '+x.n+' — на складе!')}
+  save();if(tab==='con'&&S.mode!=='pc')renderCon()}
+/* Avito */
+const AV={tab:'all'};let AVL=[];
+const SELL=[['👨‍🔧','Сергей М.'],['👩','Ирина К.'],['🧔','Артём, срочно'],['👴','Михалыч'],['🧑‍🎓','Дима Студент'],['👩‍💼','Ольга, магазин'],['🧑‍💻','Пётр, айтишник'],['🏪','ТехноОпт'],['🤵','Игорь П.'],['👧','Настя']];
+function newListing(){const sl=SELL[rnd(SELL.length)],r=Math.random(),L={id:S.nid++,s:sl,rt:(4+Math.random()).toFixed(1),exp:Date.now()+(50+rnd(70))*1000};
+  if(r<.5){const c=CATS[rnd(CATS.length)],t=Math.min(4,Math.floor(Math.pow(Math.random(),1.6)*5));Object.assign(L,{k:'part',c:c.k,t,base:c.it[t][1],d:rr(.1,.4)})}
+  else if(r<.7){const s=SECS[rnd(SECS.length)],i=rnd(s.it.length);Object.assign(L,{k:'good',sec:s.k,i,base:s.it[i].p,d:rr(.05,.35)})}
+  else if(r<.8){const b=rnd(4),t=CATS.map(c=>c.opt?(Math.random()<.4?Math.max(0,Math.min(4,b+rnd(3)-1)):-1):Math.max(0,Math.min(4,b+rnd(3)-1)));Object.assign(L,{k:'pc',t,base:pcVal(t),d:rr(.1,.35)})}
+  else{const sec=Math.random()<.55?'ph':'con',s=GS[sec],i=rnd(s.it.length),x=s.it[i],defs=fdefs(sec,x).map(z=>z[0]),n=1+rnd(3),f=[];while(f.length<n){const z=defs[rnd(defs.length)];if(!f.includes(z))f.push(z)}Object.assign(L,{k:'broken',sec,i,f,base:x.p,d:rr(.4,.65)})}
+  L.price=Math.round(L.base*(1-L.d));return L}
+function avInfo(l){
+  if(l.k==='part')return{t:CAT[l.c].it[l.t][0],s:CAT[l.c].n+(spec(l.c,l.t)?' · '+spec(l.c,l.t):''),ph:ic(l.c,l.t)};
+  if(l.k==='good'){const s=GS[l.sec],x=s.it[l.i];return{t:x.n,s:s.n+' · '+x.b,ph:ic(x.i||s.ic,rar(x.p))}}
+  if(l.k==='pc'){const n=l.t.filter(x=>x>=0).length;return{t:CLS[pcCls(l.t)]+' ПК, готовый',s:n+' деталей · '+nm('cpu',l.t[0])+', '+nm('gpu',l.t[CATS.findIndex(c=>c.k==='gpu')]),ph:ic('case',pcCls(l.t))}}
+  const x=GS[l.sec].it[l.i],defs=fdefs(l.sec,x),est=l.f.reduce((a,id)=>a+Math.round(x.p*defs.find(z=>z[0]===id)[2]),0);
+  return{t:x.n+' · не работает',s:l.f.map(id=>defs.find(z=>z[0]===id)[1].split(':')[0]).join(', ')+'. Ремонт около '+fmt(est),ph:devIcon(x.n,0,l.f.includes('scr')?CRACK:'')}}
+function renderAv(){
+  const T=[['all','Все'],['parts','Детали ПК'],['pcs','Готовые ПК'],['ph','Телефоны'],['con','Консоли'],['brk','Сломанные']];
+  $('#avtabs').innerHTML=T.map(x=>`<button data-avtab="${x[0]}" class="${AV.tab===x[0]?'on':''}">${x[1]}</button>`).join('');
+  const f=l=>AV.tab==='all'||(AV.tab==='parts'&&l.k==='part')||(AV.tab==='pcs'&&l.k==='pc')||(AV.tab==='brk'&&l.k==='broken')||(AV.tab==='ph'&&l.k==='good'&&GS[l.sec].m==='ph')||(AV.tab==='con'&&l.k==='good'&&GS[l.sec].m==='con');
+  $('#avl').innerHTML=AVL.filter(f).sort((a,b)=>b.d-a.d).map(l=>{const i=avInfo(l);
+    return `<div class="avc"><div class="avp">${i.ph}<span class="avd">−${Math.round(l.d*100)}%</span>${l.k==='broken'?'<span class="avk">Требует ремонта</span>':''}</div><div class="avpr">${fmt(l.price)} ${COIN(16)}</div><s>${fmt(l.base)}</s><div class="avt">${i.t}</div><div class="avsub">${i.s}</div><div class="avs">${l.s[0]} ${l.s[1]} · ★ ${l.rt}</div><div class="avx" data-exp="${l.exp}">Осталось ${Math.max(0,Math.round((l.exp-Date.now())/1000))} с</div><button class="avbuy" data-avbuy="${l.id}" data-price="${l.price}">Купить</button></div>`}).join('')||'<div class="avempty">Пока пусто. Боты скоро выложат новое.</div>';
+  afford()}
+function avBuy(id){const l=AVL.find(x=>x.id===id);if(!l)return toast('Уже купили до вас',1);if(S.c<l.price)return;S.c-=l.price;
+  if(l.k==='part')S.stock[l.c][l.t]++;
+  else if(l.k==='good'){const g=S.goods[l.sec]=S.goods[l.sec]||{};g[l.i]=(g[l.i]||0)+1}
+  else if(l.k==='pc')S.pcs.push({id:S.nid++,t:l.t.slice()});
+  else S.rep.push({id:S.nid++,sec:l.sec,i:l.i,f:l.f.map(z=>({id:z,d:0}))});
+  const nmm=avInfo(l).t;AVL=AVL.filter(x=>x.id!==id);toast(l.k==='broken'?'Куплено: '+nmm+'. Отвезли в мастерскую':'Куплено: '+nmm);afford();save();renderAv()}
+function avTick(){const now=Date.now(),n0=AVL.length;let ch=false;
+  AVL=AVL.filter(l=>l.exp>now&&Math.random()>.012);if(AVL.length!==n0)ch=true;
+  if(AVL.length<5||(AVL.length<12&&Math.random()<.3)){AVL.push(newListing());ch=true}
+  if($('#avito').classList.contains('on')){if(ch)renderAv();else $$('[data-exp]').forEach(e=>{e.textContent='Осталось '+Math.max(0,Math.round((+e.dataset.exp-now)/1000))+' с'})}}
 const fresh=()=>({c:0,cl:0,mi:0,stock:Object.fromEntries(CATS.map(c=>[c.k,[0,0,0,0,0]])),pcs:[],slots:{},offers:[],nid:1,marketLevel:1,mode:'pc',goods:{},og:[]});
 let S=fresh();
 try{const r=localStorage.getItem('pcgrader2');if(r)S=Object.assign(fresh(),JSON.parse(r))}catch(e){}
 CATS.forEach(c=>{if(!S.stock[c.k])S.stock[c.k]=[0,0,0,0,0];while(S.stock[c.k].length<5)S.stock[c.k].push(0)});
-S.offers=[];S.og=[];S.goods=S.goods||{};S.bp=S.bp||{sel:{},st:{},pl:{}};S.pcs.forEach(p=>{while(p.t.length<CATS.length)p.t.push(-1)});
+S.offers=[];S.og=[];S.goods=S.goods||{};S.rep=S.rep||[];S.pcs.forEach(p=>{while(p.t.length<CATS.length)p.t.push(-1)});
 const save=()=>{try{localStorage.setItem('pcgrader2',JSON.stringify(S))}catch(e){}};
 const power=()=>1+S.cl,pps=()=>S.mi;
 const costCl=()=>Math.ceil(60*Math.pow(1.7,S.cl)),costMi=()=>Math.ceil(250*Math.pow(1.8,S.mi));
@@ -391,7 +510,7 @@ const OP=new Set();
 function toast(x,bad){const d=document.createElement('div');d.className='toast'+(bad?' bad':'');d.textContent=x;$('#toast').appendChild(d);setTimeout(()=>d.remove(),2400)}
 function addCoins(n){S.c+=n;const e=$('#coins');e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump');afford()}
 function afford(){
-  $('#coins').textContent=fmt(S.c);$('#hc').innerHTML=COIN(20);
+  $('#coins').textContent=fmt(S.c);$('#hc').innerHTML=COIN(20);$('#avbal').innerHTML=fmt(S.c)+' '+COIN(18);
   $('#u1').dataset.price=costCl();$('#u2').dataset.price=costMi();
   $('#u1').innerHTML=m(costCl());$('#u2').innerHTML=m(costMi());
   $('#l1').textContent='ур. '+S.cl;$('#l2').textContent='ур. '+S.mi;
@@ -413,7 +532,7 @@ const closeSheet=()=>$('#sheet').classList.remove('on');
 document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.d){d.open?OP.add(d.dataset.d):OP.delete(d.dataset.d)}},true);
 document.addEventListener('click',e=>{
   if(e.target.id==='sheet')return closeSheet();
-  const t=e.target.closest('[data-tab],[data-up],[data-b],[data-slot],[data-sell],[data-market],[data-mode],[data-bpsel],[data-bpbuy],[data-bpins],[data-bpbuild],[data-gb],[data-gsell],[data-usel],[data-utgt],[data-umult],[data-uch],[data-ugo],[data-ufil],[data-si],[data-us],[data-upc],[data-close],#build');if(!t)return;
+  const t=e.target.closest('[data-tab],[data-up],[data-b],[data-slot],[data-sell],[data-market],[data-av],[data-avx],[data-avtab],[data-avbuy],[data-rfix],[data-mode],[data-gb],[data-gsell],[data-usel],[data-utgt],[data-umult],[data-uch],[data-ugo],[data-ufil],[data-si],[data-us],[data-upc],[data-close],#build');if(!t)return;
   const D=t.dataset;
   if(D.close!==undefined)return closeSheet();
   if(D.tab)return go(D.tab);
@@ -426,10 +545,11 @@ document.addEventListener('click',e=>{
     sheet(CAT[k].n+': выберите деталь со склада',items);return}
   if(t.id==='build'){const sl=CATS.map(c=>S.slots[c.k]??-1);if(CATS.some((c,i)=>!c.opt&&sl[i]<0))return;if(compat(toT(sl)).length)return toast('Есть несовместимые детали',1);
     CATS.forEach((c,i)=>{if(sl[i]>=0)S.stock[c.k][sl[i]]--});S.pcs.push({id:S.nid++,t:sl});S.slots={};toast('Компьютер собран!');renderCon();save();return}
-  if(D.bpsel!==undefined){S.bp.sel[S.mode]=+D.bpsel;renderCon();return}
-  if(D.bpbuy){const[bi,i]=D.bpbuy.split(':').map(Number),b=BP[bi],pr=buyP(bpPrice(b,i));if(S.c<pr)return;S.c-=pr;const k=b.id+':'+i;S.bp.st[k]=(S.bp.st[k]||0)+1;afford();renderCon();toast('Куплено: '+TM[b.t].lab[i]);save();return}
-  if(D.bpins){const[bi,i]=D.bpins.split(':').map(Number),b=BP[bi],k=b.id+':'+i;if(!(S.bp.st[k]>0))return;S.bp.st[k]--;const pl=S.bp.pl[b.id]=S.bp.pl[b.id]||[0,0,0,0,0,0];pl[i]=1;LPB=i;renderCon();save();return}
-  if(D.bpbuild){const b=BP[+D.bpbuild],pl=S.bp.pl[b.id];if(!pl||!pl.every(Boolean))return;S.bp.pl[b.id]=[0,0,0,0,0,0];const sec=GS[b.m==='ph'?'ph':'con'],idx=sec.it.findIndex(x=>x.n===b.item),g=S.goods[sec.k]=S.goods[sec.k]||{};g[idx]=(g[idx]||0)+1;toast('Собрано: '+b.item);renderCon();save();return}
+  if(D.av!==undefined){document.body.classList.add('avon');$('#avito').classList.add('on');renderAv();return}
+  if(D.avx!==undefined){document.body.classList.remove('avon');$('#avito').classList.remove('on');if(tab==='con')renderCon();return}
+  if(D.avtab){AV.tab=D.avtab;renderAv();return}
+  if(D.avbuy){avBuy(+D.avbuy);return}
+  if(D.rfix){const[rid,fid]=D.rfix.split(':'),r=S.rep.find(x=>x.id==rid);if(!r)return;const x=GS[r.sec].it[r.i],d=fdefs(r.sec,x).find(z=>z[0]===fid),cost=Math.round(x.p*d[2]),key=r.id+':'+fid;if(RUN[key]||S.c<cost)return;S.c-=cost;RUN[key]=Date.now()+d[3]*1000;afford();renderCon();setTimeout(()=>rfin(r.id,fid),d[3]*1000);return}
   if(D.mode){S.mode=D.mode;setMode();return}
   if(D.gb){const[k,i]=D.gb.split(':'),x=GS[k].it[+i];const pp=buyP(x.p);if(S.c<pp)return;S.c-=pp;const g=S.goods[k]=S.goods[k]||{};g[i]=(g[i]||0)+1;afford();renderShop();toast('Куплено: '+x.n);save();return}
   if(D.gsell){const o=S.og.find(x=>x.id==D.gsell);if(!o)return;const L=gElig(o);
@@ -522,7 +642,7 @@ function doUp(){
   setTimeout(()=>{if(win)giveItem(t.key);UP.spin=false;UP.res={w:win,n:t.n};UP.sel={};UP.coins=0;UP.tgt=null;
     toast(win?'Успех! Получено: '+t.n:'Не повезло, предметы сгорели',!win);save();afford();if(tab==='upg')renderUpg()},4400)}
 /* goods */
-function renderShop(){let h=bpHTML()+'<h2>Магазин готовых устройств</h2>';
+function renderShop(){let h=repairHTML()+'<h2>Магазин новых устройств</h2>';
   SECS.filter(s=>s.m===S.mode).forEach(s=>{h+=`<details data-d="g${s.k}" ${OP.has('g'+s.k)?'open':''}><summary>${ic(s.ic,2)}${s.n}</summary><div class="shop">`+s.it.map((x,i)=>{const r=rar(x.p);return `<button class="buy t${r}" data-gb="${s.k}:${i}" data-price="${buyP(x.p)}">${thumb(ic(x.i||s.ic,r),x.n,HUES[x.b]||270)}<div><b>${x.n}</b><span>${m(buyP(x.p))}</span><small>${x.b} · на складе: ${(S.goods[s.k]||{})[i]||0}</small></div></button>`}).join('')+'</div></details>'});
   $('#p-con').innerHTML=h;afford()}
 function renderGInv(){let h='';
@@ -571,7 +691,9 @@ const BOTS=[
  {e:'🎥',n:'Видеоблогер Юля',q:'Нужна камера, свет и мощный ПК для эфиров.',r:{cam:3,rgb:2,cpu:3,gpu:3},pm:[1.2,1.5],pc:['cam','rgb','gpu'],qm:[1.05,1.3],level:4},
  {e:'🏢',n:'Владелец студии Эдуард',q:'Беру топовые сборки без компромиссов.',r:{cpu:4,gpu:4,ram:4,ssd:4,ups:3,hdd:3},pm:[1.3,1.65],pc:['gpu','cpu','ups'],qm:[1.1,1.4],level:4},
  {e:'🏭',n:'Закупщик завода',q:'Беру партию топовых станций для конструкторского бюро.',r:{cpu:4,gpu:4,ram:4,ssd:4,psu:3,cool:3,temp:68},pm:[1.45,1.8],pc:['cpu','gpu','psu'],qm:[1.15,1.45],level:5},
- {e:'🏛️',n:'Госзакупки',q:'Нужна надёжная станция: ИБП и второй диск обязательны.',r:{cpu:3,ram:3,ssd:3,ups:3,hdd:3,noise:42},pm:[1.35,1.7],pc:['ups','hdd','ssd'],qm:[1.1,1.4],level:5}
+ {e:'🏛️',n:'Госзакупки',q:'Нужна надёжная станция: ИБП и второй диск обязательны.',r:{cpu:3,ram:3,ssd:3,ups:3,hdd:3,noise:42},pm:[1.35,1.7],pc:['ups','hdd','ssd'],qm:[1.1,1.4],level:5},
+ {e:'🎙️',n:'Подкастер Лёша',q:'Нужен микрофон, звуковая карта и тихий ПК.',r:{mic:2,sound:2,cpu:2,noise:50},pm:[1.05,1.3],pc:['mic','sound'],qm:[1,1.2],level:2},
+ {e:'📺',n:'Стример Ника',q:'Захват картинки, микрофон и мощное железо!',r:{cap:2,mic:2,gpu:3,chair:2},pm:[1.15,1.45],pc:['cap','mic','chair'],qm:[1.05,1.3],level:3}
 ];
 function newOffer(){const pool=BOTS.map((b,i)=>({b,i})).filter(x=>x.b.level<=S.marketLevel);const pick=pool[rnd(pool.length)],bi=pick.i,b=pick.b,id=S.nid++,exp=Date.now()+(75+rnd(66))*1000;if(Math.random()<.58)return{id,b:bi,w:'pc',req:{...b.r},m:rr(...b.pm),exp};const k=b.pc[rnd(b.pc.length)],maxTier=b.level===1?1:b.level===2?2:4;return{id,b:bi,w:'part',req:{[k]:Math.min(maxTier,1+rnd(maxTier))},m:rr(...b.qm),exp};}
 function elig(o){const L=[];if(o.w==='pc')S.pcs.forEach(p=>{const z=metric(p.t),ok=CATS.every((c,i)=>o.req[c.k]==null||p.t[i]>=o.req[c.k])&&(o.req.fps==null||z.fps>=o.req.fps)&&(o.req.temp==null||z.temp<=o.req.temp)&&(o.req.noise==null||z.noise<=o.req.noise);if(ok)L.push({v:Math.round(pcVal(p.t)*o.m),n:CLS[pcCls(p.t)]+' ПК №'+p.id,pc:p.id,pt:p.t});});else{const k=Object.keys(o.req).find(k=>CAT[k]);if(k)S.stock[k].forEach((n,t)=>{if(n>0&&t>=o.req[k])L.push({v:Math.round(price(k,t)*o.m),n:nm(k,t)+' ×'+n,k,t})});}return L;}
@@ -587,7 +709,7 @@ setInterval(()=>{
   const now=Date.now(),n0=S.offers.length;let ch=false;
   S.offers=S.offers.filter(o=>o.exp>now);if(S.offers.length!==n0)ch=true;
   while(S.offers.length<4){S.offers.push(newOffer());ch=true}
-  let g=false;const n1=S.og.length;S.og=S.og.filter(o=>o.exp>now);if(S.og.length!==n1)g=true;
+  avTick();let g=false;const n1=S.og.length;S.og=S.og.filter(o=>o.exp>now);if(S.og.length!==n1)g=true;
   ['ph','con'].forEach(md=>{while(S.og.filter(o=>o.mode===md).length<4){S.og.push(newGOffer(md));g=true}});
   if((S.mode==='pc'?ch:g)&&tab==='sell'&&!$('#sheet').classList.contains('on'))renderSell();
 },1000);
