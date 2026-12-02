@@ -367,9 +367,9 @@ cam:'<circle cx="245" cy="226" r="14" fill="#14161c" stroke="currentColor" strok
 ups:'<rect x="205" y="250" width="80" height="38" rx="4" fill="#1b1d24" stroke="currentColor" stroke-width="2"/><path class="dt" d="M248 254l-9 15h7l-3 14 12-18h-7z" fill="currentColor"/>'};
 function rigHTML(){
   const T=toT(CATS.map(c=>S.slots[c.k])),iss=compat(T),bk=new Set(iss.flatMap(x=>[x.a,x.b])),lp=LP;LP=null;
-  const st=k=>T[k]!=null?2:S.stock[k].some(n=>n>0)?1:0;
-  const tier=k=>T[k]!=null?T[k]:Math.max(0,S.stock[k].reduce((a,n,i)=>n>0?i:a,-1));
-  const svg=Object.keys(SH).map(k=>{const s=st(k),c=s===2&&bk.has(k)?'var(--red)':s?`var(--t${tier(k)})`:'#8a7aa3';return `<g class="pt s${s}${k===lp&&s===2?' nw':''}" style="color:${c}">${SH[k]}</g>`}).join('');
+  const st=k=>T[k]!=null?2:(S.stock[k]||[]).some(n=>n>0)?1:0;
+  const tier=k=>T[k]!=null?T[k]:Math.max(0,(S.stock[k]||[]).reduce((a,n,i)=>n>0?i:a,-1));
+  const svg=Object.keys(SH).filter(k=>CAT[k]).map(k=>{const s=st(k),c=s===2&&bk.has(k)?'var(--red)':s?`var(--t${tier(k)})`:'#8a7aa3';return `<g class="pt s${s}${k===lp&&s===2?' nw':''}" style="color:${c}">${SH[k]}</g>`}).join('');
   const need=CATS.filter(c=>!c.opt),done=need.filter(c=>T[c.k]!=null).length;
   return `<div class="rig"><svg viewBox="0 0 300 340">${svg}${T.case!=null?'':'<text x="100" y="156" text-anchor="middle" class="rt">Поставьте корпус</text>'}<text x="245" y="12" text-anchor="middle" class="rt">Периферия</text></svg>
   <div class="rleg"><div class="pbar"><i style="width:${done/need.length*100}%"></i></div><small>Установлено ${done} из ${need.length} основных деталей. Пунктир: куплено, ждёт установки. Бледный контур: ещё не куплено.</small>
