@@ -25,7 +25,7 @@ main{flex:1;overflow-y:auto;padding:16px}
 .panel.on{display:block;animation:pin .3s ease}
 @keyframes pin{from{opacity:0;transform:translateY(10px)}}
 nav{position:relative;display:grid;grid-template-columns:repeat(6,1fr);background:var(--bg);border-top:1px solid var(--line)}
-nav button{background:none;border:0;color:var(--mut);padding:8px 0 7px;font:500 11px Onest,sans-serif;cursor:pointer;transition:color .2s}
+nav button{background:none;border:0;color:var(--mut);padding:8px 0 7px;font:500 10px Onest,sans-serif;cursor:pointer;transition:color .2s}
 nav button span{display:block;font-size:19px;transition:transform .25s}
 nav button.on{color:var(--tx)}nav button.on span{transform:translateY(-2px) scale(1.15)}
 #ind{position:absolute;top:0;left:0;width:16.6667%;height:3px;transition:transform .3s cubic-bezier(.5,1.4,.5,1)}
@@ -98,7 +98,7 @@ details[open]>:not(summary){animation:pin .25s}
 .pick{display:flex;gap:10px;align-items:center;width:100%;background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--c,var(--line));color:var(--tx);border-radius:10px;padding:8px;margin-bottom:6px;text-align:left;cursor:pointer;font-size:13px}
 .pick .g{flex:1}.pick .p{color:var(--gold2);font-weight:700}.pick:active{transform:scale(.98)}
 #toast{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 62px);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:70}
-.toast{background:var(--cy);color:#00201d;font-weight:700;padding:8px 16px;border-radius:99px;animation:tin 2.4s forwards;box-shadow:0 6px 20px #0008}
+.toast{background:var(--cy);color:var(--on);font-weight:700;padding:8px 16px;border-radius:99px;animation:tin 2.4s forwards;box-shadow:0 6px 20px #0008}
 .toast.bad{background:var(--red);color:#2a0000}
 @keyframes tin{0%{transform:translateY(-14px);opacity:0}10%,80%{transform:none;opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
@@ -106,7 +106,7 @@ details[open]>:not(summary){animation:pin .25s}
 
 .modes{display:flex;gap:6px;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
 .modes button{flex:1;background:var(--bg2);border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:8px 4px;font:700 12px Onest,sans-serif;cursor:pointer;transition:background .2s,color .2s,transform .15s}
-.modes button.on{background:var(--cy);color:#1b1230;border-color:var(--cy)}.modes button:active{transform:scale(.95)}
+.modes button.on{background:var(--cy);color:var(--on);border-color:var(--cy)}.modes button:active{transform:scale(.95)}
 .wheel{max-width:260px;margin:0 auto 10px}.wheel svg{width:100%;display:block}
 .wn{font:700 30px Unbounded,sans-serif;fill:var(--gold2)}.wl{font:500 9px Onest,sans-serif;fill:var(--mut)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
@@ -126,9 +126,9 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .uc .pp{position:absolute;top:5px;left:0;right:0;font:700 10px Unbounded,sans-serif;color:var(--gold2);font-style:normal}
 .uc em{position:absolute;top:22px;right:5px;font:700 10px Onest;font-style:normal;background:var(--bg2);border-radius:99px;padding:0 6px}
 .uc.on{background:#d9ad4b2a;border-color:var(--gold);box-shadow:0 0 14px #d9ad4b66}
-.uc s{position:absolute;bottom:4px;right:5px;text-decoration:none;color:#1b1230;background:var(--gold);border-radius:99px;font:700 10px Onest;padding:0 6px;animation:snap .3s}
+.uc s{position:absolute;bottom:4px;right:5px;text-decoration:none;color:var(--on);background:var(--gold);border-radius:99px;font:700 10px Onest;padding:0 6px;animation:snap .3s}
 .fil{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto}
-.fil button{flex:none;background:var(--bg2);border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:5px 12px;font:500 12px Onest;cursor:pointer}.fil button.on{background:var(--cy);color:#1b1230;border-color:var(--cy)}
+.fil button{flex:none;background:var(--bg2);border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:5px 12px;font:500 12px Onest;cursor:pointer}.fil button.on{background:var(--cy);color:var(--on);border-color:var(--cy)}
 .res{padding:10px;border-radius:12px;text-align:center;font-weight:700;margin-bottom:10px;animation:snap .5s}
 .res.win{background:#76d6a033;color:var(--grn)}.res.lose{background:#ff718c33;color:var(--red)}
 
@@ -173,29 +173,84 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .rp .rph{display:flex;gap:12px;align-items:center;margin-bottom:8px}.rp .rph .ic{width:70px;height:70px}.rp .rph b{display:block}.rp small{color:var(--mut)}
 .rbar{height:8px;flex:1;background:#00000040;border-radius:9px;overflow:hidden;min-width:70px}.rbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--gold));transform-origin:left;animation:grow linear forwards}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+:root{--t5:var(--t0);--t6:var(--t0);--t7:var(--t1);--t8:var(--t1);--t9:var(--t2);--t10:var(--t2);--t11:var(--t3);--t12:var(--t3);--t13:var(--t4);--t14:var(--t4);}.t5{--c:var(--t5)}.t6{--c:var(--t6)}.t7{--c:var(--t7)}.t8{--c:var(--t8)}.t9{--c:var(--t9)}.t10{--c:var(--t10)}.t11{--c:var(--t11)}.t12{--c:var(--t12)}.t13{--c:var(--t13)}.t14{--c:var(--t14)}
 
-/* winter atmosphere */
-body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.34;
-background-image:radial-gradient(2px 2px at 18px 26px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 74px 118px,#fff 98%,transparent),radial-gradient(2px 2px at 142px 62px,#d9e8ff 98%,transparent),radial-gradient(1px 1px at 205px 168px,#fff 98%,transparent);
-background-size:230px 210px;animation:snowfall 13s linear infinite}
-@keyframes snowfall{from{background-position:0 -210px}to{background-position:35px 210px}}
-header h1{position:relative}header h1 i{position:relative}
-header h1 i::before{content:"";position:absolute;width:15px;height:8px;right:-2px;top:-7px;background:#f4f4f7;border-radius:8px 8px 3px 3px;transform:rotate(22deg);box-shadow:0 -5px 0 -1px #d94d5b}
-header h1 i::after{content:"";position:absolute;width:5px;height:5px;right:-6px;top:-10px;background:#d94d5b;border-radius:50%}
-main,nav,header,.modes{position:relative;z-index:8}
+:root{--on:#1b1230}
+:root[data-theme="dark"]{--bg:#0a0612;--bg2:#130a22;--card:#1a1030;--line:#35214f;--tx:#eee8fa;--mut:#9d8bc0;--gold:#f0b429;--gold2:#ffd36b;--cy:#a98bff;--red:#ff6b8a;--grn:#6fdca0;--t0:#9a90b5;--t1:#7f9cff;--t2:#b98cff;--t3:#ff9d4a;--t4:#ff5c8a;--on:#1a0b3a}
+:root[data-theme="light"]{--bg:#eef1f7;--bg2:#e2e7f1;--card:#ffffff;--line:#cfd7e6;--tx:#1b2233;--mut:#667189;--gold:#e0a21a;--gold2:#a96d00;--cy:#6d4de8;--red:#e5384f;--grn:#1f9d62;--t0:#7d8699;--t1:#2f7de1;--t2:#8a4fe0;--t3:#d9770f;--t4:#d6336c;--on:#fff;color-scheme:light}
+.hr{display:flex;align-items:center;gap:12px}
+.gear{width:40px;height:40px;border-radius:13px;border:1px solid var(--line);background:var(--card);font-size:19px;cursor:pointer;transition:transform .5s cubic-bezier(.3,1.6,.5,1),border-color .2s}
+.gear:hover{transform:rotate(70deg);border-color:var(--cy)}.gear:active{transform:rotate(140deg) scale(.9)}
+.seg{display:flex;gap:6px;margin:6px 0 14px}.seg button{flex:1;padding:11px 4px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);font:600 13px Onest,sans-serif;cursor:pointer;transition:all .2s}
+.seg button.on{background:var(--cy);color:var(--on);border-color:var(--cy);box-shadow:0 0 16px -4px var(--cy)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;display:none}
+:root[data-theme="ny"] #snow{display:block}
+#snow i{position:absolute;top:-12px;width:var(--s);height:var(--s);background:#fff;border-radius:50%;opacity:var(--o,.65);animation:snow var(--d) linear infinite;animation-delay:var(--l);will-change:transform}
+@keyframes snow{to{transform:translate(var(--x),105vh)}}
+:root[data-theme="ny"] header::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:8px;background:radial-gradient(circle at 8px 4px,#ff718c 2.5px,transparent 3.5px) 0 0/48px 8px,radial-gradient(circle at 24px 4px,#f5d477 2.5px,transparent 3.5px) 0 0/48px 8px,radial-gradient(circle at 40px 4px,#76d6a0 2.5px,transparent 3.5px) 0 0/48px 8px;animation:lights 1.6s steps(2) infinite;filter:drop-shadow(0 0 4px #fff6)}
+@keyframes lights{50%{opacity:.45}}
+header{position:relative;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px)}
+body{background-image:radial-gradient(60vmax 40vmax at 92% -10%,color-mix(in srgb,var(--cy) 20%,transparent),transparent 60%),radial-gradient(50vmax 40vmax at -10% 112%,color-mix(in srgb,var(--gold) 14%,transparent),transparent 60%),linear-gradient(var(--bg2) 1px,transparent 1px),linear-gradient(90deg,var(--bg2) 1px,transparent 1px);background-size:auto,auto,34px 34px,34px 34px;animation:drift 20s ease-in-out infinite alternate}
+@keyframes drift{to{background-position:8% 4%,-6% 8%,0 0,0 0}}
+nav{background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px)}
+#ind::after{box-shadow:0 0 14px var(--cy)}
+nav button.on span{animation:hop .55s cubic-bezier(.3,1.8,.5,1)}
+@keyframes hop{0%{transform:translateY(4px) scale(.8)}}
+.card{border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--card) 92%,var(--cy)),var(--card));box-shadow:0 8px 22px -14px #000c;transition:transform .2s,box-shadow .2s,border-color .25s}
+.card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--cy) 55%,var(--line));box-shadow:0 12px 26px -14px color-mix(in srgb,var(--cy) 60%,#000)}
+.btn{position:relative;overflow:hidden;border-radius:12px;box-shadow:0 3px 0 #0003,0 8px 18px -10px var(--gold)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#fff6 50%,transparent 70%);transform:translateX(-130%);animation:shine 4.5s ease-in-out infinite}
+.btn:disabled::after{display:none}
+@keyframes shine{55%,100%{transform:translateX(130%)}}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.panel.on>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.panel.on>*:nth-child(2){animation-delay:.05s}.panel.on>*:nth-child(3){animation-delay:.1s}.panel.on>*:nth-child(4){animation-delay:.15s}.panel.on>*:nth-child(5){animation-delay:.2s}.panel.on>*:nth-child(n+6){animation-delay:.25s}
+.shop>*,.ug>*,.slots>*,.avg>*{animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
+.shop>*:nth-child(2n),.ug>*:nth-child(3n+2),.avg>*:nth-child(2n){animation-delay:.06s}.ug>*:nth-child(3n){animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.buy,.uc,.avc,.slot{transition:transform .18s,box-shadow .2s,border-color .2s}
+.buy:hover:not(:disabled),.uc:hover,.slot:hover{transform:translateY(-3px);box-shadow:0 10px 22px -12px var(--c,var(--cy))}
+.th::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 40%,#fff4 50%,transparent 60%);transform:translateX(-120%)}.th{position:relative;overflow:hidden}
+.buy:hover .th::after,.uc:hover .th::after{animation:shine 1s ease}
+.coin{position:relative}
+.coin::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--gold);opacity:0;animation:ping 2.6s ease-out infinite;pointer-events:none}
+@keyframes ping{0%{transform:scale(.92);opacity:.6}80%,100%{transform:scale(1.25);opacity:0}}
+.coin.deny{animation:deny .35s}
+@keyframes deny{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#hc svg{animation:cspin 6s ease-in-out infinite}
+@keyframes cspin{0%,80%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+.pk{position:fixed;pointer-events:none;z-index:31;animation:burst .75s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.4);opacity:0}}
+#dlv{display:none;align-items:center;gap:10px;padding:8px 16px;font-size:12px;background:color-mix(in srgb,var(--card) 90%,transparent);border-bottom:1px solid var(--line);position:relative;z-index:4}
+#dlv.on{display:flex;animation:rise .3s}
+.truck{display:inline-block;animation:drive .7s ease-in-out infinite alternate}
+@keyframes drive{to{transform:translateX(7px) rotate(-3deg)}}
+.dtrack{flex:1;height:6px;border-radius:9px;background:var(--bg2);overflow:hidden}.dtrack i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--gold));transition:width 1s linear;border-radius:9px}
+.toast{animation:tin 2.6s cubic-bezier(.2,1.3,.4,1) forwards}
+.modes button.on{box-shadow:0 0 18px -3px var(--cy)}
+.hr{gap:8px}.gear{width:38px;height:38px;border-radius:12px;font-size:18px;padding:0}.bal .num{font-size:19px}
+.badge.rf{background:#ffb02e26;color:var(--gold2)}
+#rigbtn{flex:none;padding:10px;font-size:13px}#u2{flex:none}
+.avsec{grid-column:1/-1;font-weight:700;font-size:15px;color:#111;margin:2px 0 -6px}
+.avopts{display:grid;gap:5px;margin-top:4px}.avopts .avbuy{margin-top:0}
+.avbuy.alt{background:#fff;color:#0af;border:1px solid #0af}
+.avg.still>*{animation:none}
+.cfgf{margin:18px 0 8px;text-align:center;color:var(--mut);font-size:12px;line-height:1.6}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".5" stop-color="#d9ad4b"/><stop offset="1" stop-color="#c88a12"/></linearGradient></defs></svg>
-<header><h1>PC<i>grader</i></h1><div class="bal"><span class="num" id="coins">0</span> <span id="hc"></span><small id="ps"></small></div></header>
+<header><h1>PC<i>grader</i></h1><div class="hr"><div class="bal"><span class="num" id="coins">0</span> <span id="hc"></span><small id="ps"></small></div><button class="gear" data-cfg aria-label="Settings">⚙️</button></div></header>
+<div id="snow"></div>
 <div class="modes"><button data-mode="pc">💻 ПК</button><button data-mode="ph">📱 Телефоны</button><button data-mode="con">🎮 Консоли</button></div>
+<div id="dlv"><span class="truck">🚚</span><span id="dlt"></span><div class="dtrack"><i id="dbar"></i></div></div>
 <main>
 <section class="panel on" id="p-click">
   <div class="stage"><button class="coin" id="coin" aria-label="Клик"></button></div>
   <div class="stats"><div class="card"><div class="num" id="s1"></div><small>за клик</small></div><div class="card"><div class="num" id="s2"></div><small>в секунду</small></div></div>
   <h2>Улучшения</h2>
   <div class="card up"><span class="av">🖱️</span><div><b>Игровая мышь <span id="l1"></span></b><small>+1 PC COIN за клик</small></div><button class="btn" data-up="cl" id="u1"></button></div>
-  <div class="card up"><span class="av">⛏️</span><div><b>Майнинг-ферма <span id="l2"></span></b><small>+1 PC COIN в секунду</small></div><button class="btn" data-up="mi" id="u2"></button></div>
+  <div class="card up"><span class="av">⛏️</span><div><b>Майнинг-ферма <span id="l2"></span></b><small>+0,5 PC COIN в секунду</small><small id="rigtxt" style="display:block;margin-top:2px"></small></div><button class="btn" data-up="mi" id="u2"></button><button class="btn" data-rig id="rigbtn"></button></div>
 </section>
 <section class="panel" id="p-con"></section>
 <section class="panel" id="p-upg"></section>
@@ -207,100 +262,61 @@ main,nav,header,.modes{position:relative;z-index:8}
 <button data-tab="con"><span>🛠️</span>Конструктор</button>
 <button data-tab="upg"><span>⬆️</span>Апгрейдер</button>
 <button data-tab="inv"><span>📦</span>Инвентарь</button>
-<button data-tab="sell"><span>💸</span>Продажа</button><button data-av class="avbtn"><span>🏷️</span>Авито</button></nav>
+<button data-tab="sell"><span>💸</span>Продажа</button>
+<button data-av><span>🏷️</span>Авито</button></nav>
 <div id="sheet"><div class="sh"><h3 id="sht"></h3><div id="shb"></div><button class="btn" data-close style="width:100%;margin-top:6px">Закрыть</button></div></div>
 <div id="avito"><div class="avh"><button class="avb" data-avx aria-label="Назад">←</button><div class="avlogo"><i></i><i></i><i></i><i></i><span>Авито</span></div><div class="avbal"><span id="avbal"></span></div></div><div class="avtabs" id="avtabs"></div><div class="avg" id="avl"></div></div>
 <div id="toast"></div>
 <script>
+const LANG=(()=>{try{return localStorage.getItem('pcg_lang')||'ru'}catch(e){return 'ru'}})();let THEME=(()=>{try{return localStorage.getItem('pcg_theme')||'ny'}catch(e){return 'ny'}})();
+document.documentElement.dataset.theme=THEME;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const rnd=n=>Math.floor(Math.random()*n),rr=(a,b)=>Math.round((a+Math.random()*(b-a))*100)/100;
-const fmt=n=>Math.floor(n).toLocaleString('ru-RU');
+const fmt=n=>Math.floor(n).toLocaleString(LANG==='en'?'en-US':'ru-RU');
 const COIN=(s=16)=>`<svg class="cn" width="${s}" height="${s}" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="url(#gold)" stroke="#b8860b" stroke-width="1.5"/><circle cx="20" cy="20" r="14.5" fill="none" stroke="#b8860b" stroke-width="1.5" opacity=".7"/><text x="20" y="25" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="14" fill="#8a5a00">PC</text></svg>`;
 const BIG=`<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="97" fill="url(#gold)" stroke="#a8740c" stroke-width="3"/><circle cx="100" cy="100" r="92" fill="none" stroke="#fff6" stroke-width="3" stroke-dasharray="3 3"/><circle cx="100" cy="100" r="76" fill="none" stroke="#a8740c" stroke-width="4"/><text x="100" y="112" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="58" fill="#7a4e00">PC</text><text x="100" y="146" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="24" letter-spacing="4" fill="#7a4e00">COIN</text><path d="M40 70A70 70 0 0 1 100 30" stroke="#fff9" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`;
 const m=n=>fmt(n)+' '+COIN();
 const CATS=[
-{k:'cpu',n:'Процессор',it:[
-['Core i3-12100F',90,0,{s:'LGA1700'}],['Ryzen 5 5500',95,0,{s:'AM4'}],['Core i3-13100F',115,0,{s:'LGA1700'}],
-['Ryzen 5 5600',195,1,{s:'AM4'}],['Core i5-12400F',210,1,{s:'LGA1700'}],['Ryzen 5 7500F',260,1,{s:'AM5'}],
-['Ryzen 7 5800X3D',440,2,{s:'AM4'}],['Core i5-14600K',480,2,{s:'LGA1700'}],['Ryzen 7 7800X3D',560,2,{s:'AM5'}],
-['Core i7-14700K',900,3,{s:'LGA1700'}],['Core Ultra 7 265K',1050,3,{s:'LGA1851'}],['Ryzen 7 9800X3D',1150,3,{s:'AM5'}],
-['Core Ultra 9 285K',2300,4,{s:'LGA1851'}],['Ryzen 9 9950X',2500,4,{s:'AM5'}],['Ryzen 9 9950X3D',2900,4,{s:'AM5'}]]},
-{k:'mb',n:'Материнская плата',it:[
-['A520M mATX',65,0,{s:'AM4',d:4,f:0}],['H610 mATX',70,0,{s:'LGA1700',d:4,f:0}],
-['B450 ATX',160,1,{s:'AM4',d:4,f:1}],['B660 ATX',180,1,{s:'LGA1700',d:4,f:1}],['A620 ATX',200,1,{s:'AM5',d:5,f:1}],
-['B550 Gaming',340,2,{s:'AM4',d:4,f:1}],['B760 Gaming',380,2,{s:'LGA1700',d:5,f:1}],['B650 Gaming',400,2,{s:'AM5',d:5,f:1}],
-['Z690 Pro',720,3,{s:'LGA1700',d:5,f:1}],['Z790 Pro',780,3,{s:'LGA1700',d:5,f:1}],['X870 Pro',800,3,{s:'AM5',d:5,f:1}],['Z890 Pro',850,3,{s:'LGA1851',d:5,f:1}],
-['X670E Extreme',1500,4,{s:'AM5',d:5,f:1}],['X870E Extreme',1650,4,{s:'AM5',d:5,f:1}],['Z890 Extreme',1700,4,{s:'LGA1851',d:5,f:1}]]},
-{k:'gpu',n:'Видеокарта',it:[
-['Arc A380',100,0],['RX 6400',115,0],['GTX 1650',120,0],
-['Arc A750',260,1],['RX 6600',275,1],['RTX 3060',290,1],
-['RX 7700 XT',700,2],['RTX 4060 Ti',720,2],['RTX 4070',800,2],
-['RX 9070 XT',1750,3],['RTX 5070',1800,3],['RTX 5070 Ti',2300,3],
-['RX 7900 XTX',3300,4],['RTX 5080',3900,4],['RTX 5090',5600,4]]},
-{k:'ram',n:'Оперативная память',it:[
-['4 ГБ DDR4 2666',40,0,{d:4}],['8 ГБ DDR4 3000',65,0,{d:4}],
-['8 ГБ DDR4 3200',90,1,{d:4}],['8 ГБ DDR5 4800',115,1,{d:5}],
-['16 ГБ DDR4 3200',180,2,{d:4}],['16 ГБ DDR5 5200',230,2,{d:5}],
-['32 ГБ DDR5 5600',380,3,{d:5}],['32 ГБ DDR5 6000 RGB',450,3,{d:5}],
-['64 ГБ DDR5 6400',800,4,{d:5}],['96 ГБ DDR5 6800',1100,4,{d:5}]]},
-{k:'ssd',n:'Накопитель',it:[
-['HDD 500 ГБ',35,0],['HDD 1 ТБ',50,0],
-['SSD 256 ГБ SATA',80,1],['SSD 512 ГБ SATA',110,1],
-['NVMe 512 ГБ Gen3',150,2],['NVMe 1 ТБ Gen3',200,2],
-['NVMe 1 ТБ Gen4',300,3],['NVMe 2 ТБ Gen3',380,3],
-['NVMe 2 ТБ Gen4',620,4],['NVMe 4 ТБ Gen5',1100,4]]},
-{k:'psu',n:'Блок питания',it:[
-['350 Вт',45,0,{w:350}],['400 Вт',55,0,{w:400}],
-['450 Вт',90,1,{w:450}],['500 Вт Bronze',110,1,{w:500}],
-['650 Вт',170,2,{w:650}],['700 Вт Gold',210,2,{w:700}],
-['850 Вт',340,3,{w:850}],['1000 Вт Gold',450,3,{w:1000}],
-['1200 Вт Platinum',700,4,{w:1200}],['1600 Вт Titanium',1000,4,{w:1600}]]},
-{k:'cool',n:'Охлаждение',it:[
-['Боксовый кулер',30,0],['Низкопрофильный кулер',40,0],
-['Башня 92 мм',80,1],['Башня 92 мм Dual',100,1],
-['Башня 120 мм',160,2],['Башня 120 мм ARGB',200,2],
-['Двойная башня',320,3],['СЖО 240 мм',420,3],
-['СЖО 360 мм',700,4],['СЖО 360 мм ARGB',850,4],['СЖО 420 мм Premium',1000,4]]},
-{k:'case',n:'Корпус',it:[
-['Офисный мини',40,0],['Микро-башня mATX',55,0],
-['Mid Tower',100,1],['Mid Tower Mesh',130,1],
-['Стеклянный',200,2],['Стеклянный Mesh',250,2],
-['RGB Tower',400,3],['RGB Tower Pro',480,3],
-['Full Tower Premium',900,4],['Full Tower Aluminium',1150,4]]},
- {k:'fan',n:'Корпусные вентиляторы',it:[
-['1 вентилятор',35,0],['1 вентилятор 140 мм',45,0],
-['2 вентилятора',85,1],['2 ARGB вентилятора',105,1],
-['3 PWM вентилятора',160,2],['3 ARGB вентилятора',180,2],
-['5 PWM вентиляторов',360,3],['5 ARGB PWM вентиляторов',420,3],
-['Комплект premium 7 шт.',680,4],['Комплект premium 9 шт.',850,4]]},
- {k:'monitor',n:'Монитор',it:[
-['HD 60 Гц',180,0],['HD 75 Гц',210,0],
-['Full HD 75 Гц',360,1],['Full HD 100 Гц IPS',420,1],
-['Full HD 144 Гц',720,2],['Full HD 165 Гц',800,2],
-['2K 165 Гц',1450,3],['2K 240 Гц',1800,3],
-['4K 240 Гц OLED',3200,4],['4K 144 Гц Mini-LED',3800,4]]},
- {k:'audio',n:'Звук',it:[
-['Мини-колонки',45,0],['Обычные колонки',55,0],
-['Гарнитура',130,1],['Стереогарнитура',150,1],
-['Игровая гарнитура 7.1',280,2],['Беспроводная гарнитура',330,2],
-['Студийные наушники',560,3],['Колонки 2.1 Hi-Fi',640,3],
-['Премиум аудиосистема',1100,4],['Hi-Fi система 5.1',1400,4]]},
- {k:'periph',n:'Периферия',it:[
-['Офисный набор',65,0],['Проводной набор',80,0],
-['Игровая клавиатура',150,1],['Клавиатура + мышь RGB',190,1],
-['Механика + мышь',320,2],['Механика TKL + мышь',390,2],
-['Wireless комплект',650,3],['Wireless TKL комплект',760,3],
-['Премиум комплект',1250,4],['Custom-комплект',1600,4]]}];
-CATS.push({k:'rgb',opt:1,n:'RGB-подсветка',it:[
-['USB-подсветка',22,0],['Светодиодная лента',30,0],
-['RGB контроллер',75,1],['RGB контроллер + пульт',95,1],
-['ARGB ленты ×3',150,2],['ARGB ленты ×5',210,2],
-['Умная подсветка',290,3],['Умная подсветка Wi-Fi',360,3],
-['Razer Chroma',520,4],['Razer Chroma Ultimate',700,4]]});
-CATS.forEach(c=>c.it.forEach(x=>x[1]=Math.ceil(x[1]*1.15*1.9*1.5)));
+{k:'cpu',n:'Процессор',it:[['Celeron G6900',90],['Core i3-12100',210],['Ryzen 5 5600',480],['Core i7-13700K',1100],['Ryzen 9 7950X',2400]]},
+{k:'mb',n:'Материнская плата',it:[['H610 mATX',70],['B450 ATX',160],['B550 Gaming',340],['Z690 Pro',720],['X670E Extreme',1500]]},
+{k:'gpu',n:'Видеокарта',it:[['GT 1030',120],['GTX 1650',290],['RTX 3060',720],['RTX 4070',1800],['RTX 4090',4600]]},
+{k:'ram',n:'Оперативная память',it:[['4 ГБ DDR4',40],['8 ГБ DDR4',90],['16 ГБ DDR4',180],['32 ГБ DDR5',380],['64 ГБ DDR5',800]]},
+{k:'ssd',n:'Накопитель',it:[['HDD 500 ГБ',35],['SSD 256 ГБ',80],['NVMe 512 ГБ',150],['NVMe 1 ТБ',300],['NVMe 2 ТБ Gen4',620]]},
+{k:'psu',n:'Блок питания',it:[['350 Вт',45],['450 Вт',90],['650 Вт',170],['850 Вт',340],['1200 Вт Platinum',700]]},
+{k:'cool',n:'Охлаждение',it:[['Боксовый кулер',30],['Башня 92 мм',80],['Башня 120 мм',160],['Двойная башня',320],['СЖО 360 мм',700]]},
+{k:'case',n:'Корпус',it:[['Офисный мини',40],['Mid Tower',100],['Стеклянный',200],['RGB Tower',400],['Full Tower Premium',900]]},
+ {k:'fan',n:'Корпусные вентиляторы',it:[['1 вентилятор',35],['2 вентилятора',85],['3 ARGB вентилятора',180],['5 PWM вентиляторов',360],['Комплект premium 7 шт.',680]]},
+ {k:'monitor',n:'Монитор',it:[['HD 60 Гц',180],['Full HD 75 Гц',360],['Full HD 144 Гц',720],['2K 165 Гц',1450],['4K 240 Гц OLED',3200]]},
+ {k:'audio',n:'Звук',it:[['Обычные колонки',55],['Гарнитура',130],['Игровая гарнитура 7.1',280],['Студийные наушники',560],['Премиум аудиосистема',1100]]},
+ {k:'periph',n:'Периферия',it:[['Офисный набор',65],['Игровая клавиатура',150],['Механика + мышь',320],['Wireless комплект',650],['Премиум комплект',1250]]}];
+CATS.push(
+{k:'hdd',opt:1,n:'Доп. накопитель',it:[['HDD 1 ТБ',45],['HDD 2 ТБ',70],['SSD SATA 1 ТБ',130],['NVMe 2 ТБ',280],['NVMe 4 ТБ',560]]},
+{k:'wifi',opt:1,n:'Wi‑Fi адаптер',it:[['USB Wi‑Fi',25],['Wi‑Fi 5 PCIe',55],['Wi‑Fi 6',110],['Wi‑Fi 6E + BT',200],['Wi‑Fi 7',380]]},
+{k:'rgb',opt:1,n:'RGB-подсветка',it:[['Светодиодная лента',30],['RGB контроллер',75],['ARGB ленты ×3',150],['Умная подсветка',290],['Razer Chroma',520]]},
+{k:'ups',opt:1,n:'ИБП',it:[['ИБП 600 ВА',90],['ИБП 800 ВА',170],['ИБП 1000 ВА',320],['Онлайн ИБП 1500 ВА',640],['Rack ИБП 3000 ВА',1300]]},
+{k:'cam',opt:1,n:'Веб-камера',it:[['720p',30],['1080p',70],['1080p 60 fps',140],['2K со стабилизацией',260],['4K Pro',480]]});
+const VAR={
+cpu:[['Athlon 3000G',70],['Pentium Gold G7400',80],['Ryzen 3 4100',170],['Core i3-13100F',190],['Core i5-12400F',430],['Ryzen 5 7600',520],['Ryzen 7 5800X3D',1050],['Core i7-14700K',1150],['Core i9-14900K',2500],['Ryzen 9 7950X3D',2600]],
+mb:[['A320M mATX',60],['B660M mATX',90],['B450M Pro mATX',140],['B660 DDR4',170],['B550M Steel',330],['Z690 DDR4',360],['B650 Gaming',700],['Z790 Pro',750],['X870E Taichi',1600],['Z790 Aorus Master',1550]],
+gpu:[['Radeon RX 550',100],['Intel Arc A310',110],['Radeon RX 6500 XT',270],['GTX 1660 Super',310],['Radeon RX 6700 XT',700],['Intel Arc A770',640],['Radeon RX 7800 XT',1700],['RTX 4070 Ti',2100],['Radeon RX 7900 XTX',4000],['RTX 4080 Super',4300]],
+ram:[['4 ГБ DDR4 Hynix',35],['8 ГБ DDR3',25],['8 ГБ DDR4 Crucial',95],['8 ГБ DDR4 3600 HyperX',110],['16 ГБ DDR4 3600 Corsair',190],['16 ГБ DDR5 4800',260],['32 ГБ DDR4 3600',330],['32 ГБ DDR5 6000 G.Skill',420],['64 ГБ DDR5 6400 Corsair',850],['128 ГБ DDR5',1500]],
+ssd:[['HDD 1 ТБ',40],['SSD 120 ГБ',35],['SSD 480 ГБ SATA',85],['SSD 512 ГБ SATA',90],['NVMe 512 ГБ Samsung 970',170],['NVMe 1 ТБ QLC',165],['NVMe 1 ТБ Samsung 980 Pro',330],['NVMe 2 ТБ',360],['NVMe 2 ТБ Samsung 990 Pro',650],['NVMe 4 ТБ Gen4',900]],
+psu:[['300 Вт',40],['400 Вт',48],['500 Вт',95],['550 Вт',100],['600 Вт Bronze',160],['750 Вт Bronze',185],['800 Вт Gold',330],['1000 Вт Gold',400],['1200 Вт Titanium',780],['1600 Вт',900]],
+cool:[['Кулер Intel Stock',28],['Кулер AMD Wraith',32],['Башня 92 мм Deepcool',75],['Башня 100 мм',90],['Башня 120 мм Noctua',170],['СЖО 120 мм',190],['Двойная башня Noctua',330],['СЖО 240 мм',360],['СЖО 360 мм Arctic',700],['СЖО 420 мм',820]],
+case:[['Mini ITX кубик',45],['Microtower',50],['Mid Tower сетка',110],['Mid Tower белый',120],['Стеклянный чёрный',210],['Стеклянный белый',230],['RGB Tower ARGB',420],['Аквариум Lian Li',480],['Full Tower Corsair',900],['Full Tower Fractal',980]],
+fan:[['1 вентилятор 80 мм',30],['Вентилятор Arctic',38],['2 вентилятора Deepcool',80],['2 ARGB вентилятора',95],['3 вентилятора Noctua',190],['3 PWM вентилятора',170],['5 ARGB вентиляторов',370],['4 вентилятора Lian Li',390],['6 вентиляторов',650],['Комплект Corsair 8 шт.',720]],
+monitor:[['VGA 17″ 60 Гц',150],['HD 19″ 60 Гц',170],['Full HD 60 Гц IPS',340],['Full HD 100 Гц',380],['Full HD 165 Гц VA',690],['2K 144 Гц',760],['2K 170 Гц IPS',1400],['34″ ultrawide',1550],['4K 144 Гц',3000],['32″ 4K OLED',3400]],
+audio:[['Наушники-вкладыши',50],['Колонки 2.0',60],['Гарнитура Logitech',120],['Гарнитура HyperX',140],['Игровая гарнитура 7.1 Razer',270],['Гарнитура SteelSeries',300],['Студийные Audio-Technica',540],['Наушники Sennheiser',600],['Hi-Fi система 5.1',1050],['Аудиосистема Bose',1150]],
+periph:[['Мышь + клавиатура б/у',55],['Беспроводной набор',70],['Клавиатура RGB',145],['Мышь игровая Razer',155],['Механика Keychron',300],['Набор Logitech G',340],['Wireless Logitech MX',630],['Razer Pro набор',670],['Premium Wooting набор',1200],['Premium Corsair набор',1300]],
+hdd:[['HDD 500 ГБ б/у',30],['HDD 750 ГБ',38],['HDD 2 ТБ 5400',65],['HDD 3 ТБ',75],['SSD SATA 1 ТБ WD',125],['SSD SATA 2 ТБ',150],['NVMe 2 ТБ WD',270],['NVMe 2 ТБ Crucial',290],['NVMe 4 ТБ Samsung',550],['NVMe 8 ТБ',950]],
+wifi:[['USB Wi‑Fi 4',20],['Wi‑Fi 4 PCIe',22],['Wi‑Fi 5 USB',50],['Wi‑Fi 5 TP-Link',58],['Wi‑Fi 6 Intel AX200',105],['Wi‑Fi 6 ASUS',120],['Wi‑Fi 6E Intel AX210',195],['Wi‑Fi 6E + BT 5.3',210],['Wi‑Fi 7 BE200',370],['Wi‑Fi 7 ASUS ROG',420]],
+rgb:[['Светодиод 1 м',25],['Лента 2 м',28],['RGB контроллер Basic',70],['RGB контроллер Pro',80],['ARGB ленты ×2',140],['ARGB ленты ×4',160],['Умная подсветка Govee',280],['Подсветка Philips Hue',300],['Razer Chroma Kit',510],['Corsair iCUE Kit',550]],
+ups:[['ИБП 400 ВА',80],['ИБП 500 ВА',85],['ИБП 700 ВА',160],['ИБП 850 ВА',175],['ИБП 1200 ВА',310],['ИБП 1500 ВА',330],['Онлайн ИБП 1500 ВА',620],['Онлайн ИБП 2000 ВА',680],['Rack ИБП 3000 ВА',1250],['Rack ИБП 5000 ВА',1450]],
+cam:[['VGA камера',25],['720p USB',28],['1080p Logitech',65],['1080p Defender',70],['1080p 60 fps Razer',130],['2K Logitech Brio',150],['2K с автофокусом',250],['4K Insta360',270],['4K Pro Logitech',470],['4K Elgato Facecam',500]]};
+CATS.forEach(c=>{(VAR[c.k]||[]).forEach(x=>c.it.push(x))});
+CATS.forEach(c=>c.it.forEach(x=>x[1]=Math.ceil(x[1]*1.15*2.7)));
 const CAT=Object.fromEntries(CATS.map(c=>[c.k,c]));
 const CLS=['Офисный','Домашний','Игровой','Профи','Монстр'];
-const TR=(k,i)=>CAT[k].it[i][2],tt=t=>t.map((x,i)=>x>=0?CATS[i].it[x][2]:x),F0=(k,t)=>Math.max(0,CAT[k].it.findIndex(x=>x[2]===t)),FI=(k,t)=>{const a=[];CAT[k].it.forEach((x,i)=>{if(x[2]===t)a.push(i)});return a[rnd(a.length)]};
 function ic(k,t,s){if(k.startsWith('dev:'))return devIcon(k.slice(4),s);const c=`var(--t${t})`,d='#100d18',Y='#d9ad4b';const P={
 cpu:`<rect x="9" y="9" width="22" height="22" rx="3" fill="${c}"/><rect x="15" y="15" width="10" height="10" rx="1" fill="${d}"/><path d="M14 4v5M20 4v5M26 4v5M14 31v5M20 31v5M26 31v5M4 14h5M4 20h5M4 26h5M31 14h5M31 20h5M31 26h5" stroke="${c}" stroke-width="2"/>`,
 gpu:`<rect x="3" y="10" width="34" height="18" rx="2" fill="${c}"/><circle cx="14" cy="19" r="6" fill="${d}"/><circle cx="27" cy="19" r="6" fill="${d}"/><path d="M14 15v8M10 19h8M27 15v8M23 19h8" stroke="${c}" stroke-width="1.5"/><rect x="5" y="28" width="14" height="3" fill="${Y}"/>`,
@@ -311,11 +327,6 @@ mb:`<rect x="5" y="5" width="30" height="30" rx="2" fill="${c}"/><rect x="10" y=
 cool:`<circle cx="20" cy="20" r="16" fill="${c}"/><g fill="${d}"><ellipse cx="20" cy="11" rx="3.5" ry="6"/><ellipse cx="29" cy="20" rx="6" ry="3.5"/><ellipse cx="20" cy="29" rx="3.5" ry="6"/><ellipse cx="11" cy="20" rx="6" ry="3.5"/></g><circle cx="20" cy="20" r="3" fill="${c}"/>`,
 case:`<rect x="9" y="3" width="22" height="34" rx="3" fill="${c}"/><rect x="13" y="8" width="14" height="18" rx="1" fill="${d}"/><circle cx="20" cy="31" r="2" fill="${d}"/>`};
 const extra={
-sound:`<rect x="5" y="10" width="30" height="20" rx="3" fill="${c}"/><circle cx="14" cy="20" r="5" fill="${d}"/><rect x="22" y="14" width="10" height="3" fill="${d}"/><rect x="22" y="21" width="10" height="3" fill="${d}"/><rect x="8" y="30" width="24" height="3" fill="${Y}"/>`,
-cap:`<rect x="4" y="10" width="32" height="20" rx="4" fill="${c}"/><circle cx="20" cy="20" r="6" fill="${d}"/><circle cx="20" cy="20" r="2.5" fill="${c}"/><circle cx="31" cy="14" r="1.5" fill="${Y}"/>`,
-mic:`<rect x="14" y="3" width="12" height="20" rx="6" fill="${c}"/><path d="M9 18a11 11 0 0 0 22 0M20 29v7M13 36h14" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
-chair:`<rect x="12" y="3" width="16" height="18" rx="5" fill="${c}"/><rect x="9" y="21" width="22" height="7" rx="3" fill="${c}"/><path d="M20 28v6M10 36h20" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`,
-rtr:`<rect x="4" y="22" width="32" height="10" rx="3" fill="${c}"/><path d="M10 22L6 8M30 22l4-14" stroke="${c}" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="27" r="1.6" fill="${d}"/><circle cx="18" cy="27" r="1.6" fill="${d}"/>`,
 hdd:`<rect x="5" y="8" width="30" height="24" rx="3" fill="${c}"/><circle cx="20" cy="20" r="7" fill="${d}"/><circle cx="20" cy="20" r="2" fill="${c}"/>`,
 wifi:`<path d="M5 15a21 21 0 0 1 30 0M10 21a14 14 0 0 1 20 0M15 27a7 7 0 0 1 10 0" stroke="${c}" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="20" cy="33" r="2.5" fill="${c}"/>`,
 rgb:`<rect x="4" y="16" width="32" height="8" rx="4" fill="${c}"/><circle cx="10" cy="20" r="2" fill="${d}"/><circle cx="20" cy="20" r="2" fill="${d}"/><circle cx="30" cy="20" r="2" fill="${d}"/>`,
@@ -335,7 +346,7 @@ fan:`<circle cx="20" cy="20" r="15" fill="${c}"/><circle cx="20" cy="20" r="4" f
 const rar=p=>p<150?0:p<500?1:p<1500?2:p<4000?3:4;
 const GP=s=>s.split(';').map(x=>{const a=x.split(',');return{n:a[0],p:+a[1],b:a[2],i:a[3]}});
 const SECS=[
-{k:'ph',m:'ph',n:'Смартфоны',ic:'phone',it:GP(`Redmi 13C,180,Xiaomi;Poco C65,210,Xiaomi;Realme C67,260,Realme;Vivo Y36,310,Vivo;Samsung Galaxy A15,340,Samsung;Infinix Note 40,390,Infinix;Redmi Note 13,430,Xiaomi;Honor X8b,470,Honor;Poco X6 Pro,720,Xiaomi;Vivo V30,820,Vivo;Samsung Galaxy A55,900,Samsung;iPhone SE 3,1100,Apple;Xiaomi 14T,1500,Xiaomi;iPhone 13,1700,Apple;Vivo X100,1900,Vivo;Nothing Phone 2,2000,Nothing;OnePlus 12,2100,OnePlus;iPhone 14,2200,Apple;Google Pixel 9,2300,Google;iPhone 15,3000,Apple;Honor Magic 6 Pro,3400,Honor;Samsung Galaxy S24,3600,Samsung;iPhone 16,3800,Apple;iPhone 15 Pro,4200,Apple;Galaxy Z Flip 6,4600,Samsung;Vivo X200 Pro,4800,Vivo;Xiaomi 15 Ultra,5000,Xiaomi;iPhone 16 Pro,5200,Apple;Galaxy S24 Ultra,5600,Samsung;iPhone 16 Pro Max,6200,Apple;Galaxy Z Fold 6,7400,Samsung;Google Pixel 9 Pro,5100,Google;Google Pixel 10 Pro,5900,Google;Samsung Galaxy S25,5200,Samsung;Samsung Galaxy S25 Ultra,6900,Samsung;Samsung Galaxy Z Flip 7,5700,Samsung;Xiaomi 15,4700,Xiaomi;Xiaomi 15T Pro,4400,Xiaomi;OnePlus 13,5400,OnePlus;Honor Magic 7 Pro,5300,Honor;Honor Magic 8 Pro,7000,Honor;Vivo X200 Ultra,6500,Vivo;Vivo X300 Pro,6700,Vivo;iPhone 17,5600,Apple;iPhone 17 Pro,7200,Apple;iPhone 17 Pro Max,7900,Apple;Nothing Phone 3,4300,Nothing`)},
+{k:'ph',m:'ph',n:'Смартфоны',ic:'phone',it:GP(`Redmi 13C,180,Xiaomi;Poco C65,210,Xiaomi;Realme C67,260,Realme;Vivo Y36,310,Vivo;Samsung Galaxy A15,340,Samsung;Infinix Note 40,390,Infinix;Redmi Note 13,430,Xiaomi;Honor X8b,470,Honor;Poco X6 Pro,720,Xiaomi;Vivo V30,820,Vivo;Samsung Galaxy A55,900,Samsung;iPhone SE 3,1100,Apple;Xiaomi 14T,1500,Xiaomi;iPhone 13,1700,Apple;Vivo X100,1900,Vivo;Nothing Phone 2,2000,Nothing;OnePlus 12,2100,OnePlus;iPhone 14,2200,Apple;Google Pixel 9,2300,Google;iPhone 15,3000,Apple;Honor Magic 6 Pro,3400,Honor;Samsung Galaxy S24,3600,Samsung;iPhone 16,3800,Apple;iPhone 15 Pro,4200,Apple;Galaxy Z Flip 6,4600,Samsung;Vivo X200 Pro,4800,Vivo;Xiaomi 15 Ultra,5000,Xiaomi;iPhone 16 Pro,5200,Apple;Galaxy S24 Ultra,5600,Samsung;iPhone 16 Pro Max,6200,Apple;Galaxy Z Fold 6,7400,Samsung;iPhone 11,1000,Apple;iPhone 12,1400,Apple;iPhone 14 Pro,3300,Apple;iPhone 14 Pro Max,3700,Apple;iPhone 15 Plus,3200,Apple;iPhone 15 Pro Max,4700,Apple;iPhone 16 Plus,4000,Apple;Samsung Galaxy A05s,240,Samsung;Samsung Galaxy A35,1000,Samsung;Samsung Galaxy S23,2600,Samsung;Samsung Galaxy S23 Ultra,4200,Samsung;Xiaomi 13T Pro,2400,Xiaomi;Xiaomi 14,3400,Xiaomi;Xiaomi 14 Ultra,4900,Xiaomi;Redmi Note 13 Pro+,780,Xiaomi;Poco F6 Pro,1300,Xiaomi;Vivo V40,1000,Vivo;Vivo X200,3600,Vivo;Realme GT 6,1500,Realme;Realme 12 Pro+,800,Realme;Honor 200 Pro,1700,Honor;Honor Magic V3,7000,Honor;Huawei Pura 70 Ultra,5200,Huawei;OnePlus 12R,1600,OnePlus;Nothing Phone 2a,900,Nothing;Google Pixel 8a,1500,Google;Google Pixel 9 Pro,3900,Google;Google Pixel 9 Pro XL,4300,Google;Motorola Razr 50 Ultra,3300,Motorola;Sony Xperia 1 VI,4800,Sony;ASUS ROG Phone 8,3800,ASUS;Tecno Camon 30,400,Tecno;Infinix Hot 40,200,Infinix`)},
 {k:'pacc',m:'ph',n:'Чехлы и аксессуары',ic:'pcase',it:GP(`Защитное стекло,20,Универсальный,pcase;Кабель USB-C,18,Универсальный,plug;Силиконовый чехол,25,Универсальный,pcase;Прозрачный чехол iPhone,40,Apple,pcase;Проводные наушники,40,Универсальный,buds;Чехол-книжка Samsung,55,Samsung,pcase;Зарядка 20 Вт,60,Универсальный,plug;Чехол Xiaomi Premium,70,Xiaomi,pcase;Power bank 10000,90,Универсальный,plug;Xiaomi Band 9,130,Xiaomi,watch;Чехол MagSafe,140,Apple,pcase;Зарядка 65 Вт GaN,140,Универсальный,plug;TWS Xiaomi Buds,160,Xiaomi,buds;Беспроводная MagSafe,160,Apple,plug;Power bank 20000 PD,180,Универсальный,plug;Galaxy Buds 3,380,Samsung,buds;AirPods Pro 2,520,Apple,buds;Galaxy Watch 7,780,Samsung,watch;Apple Watch Series 10,1300,Apple,watch;AirPods Max,1400,Apple,buds`)},
 {k:'con',m:'con',n:'Консоли',ic:'cons',it:GP(`Xbox One S,1000,Xbox;PlayStation 4 Slim,1300,PlayStation;Switch Lite,1500,Nintendo,hand;Xbox Series S,2000,Xbox;Nintendo Switch OLED,2600,Nintendo,hand;Meta Quest 3,3000,Meta;PS5 Slim Digital,3200,PlayStation;Steam Deck OLED,3600,Valve,hand;PS5 Slim,3800,PlayStation;Xbox Series X,3900,Xbox;ROG Ally X,4200,ASUS,hand;Nintendo Switch 2,4600,Nintendo,hand;PS5 Pro,5600,PlayStation`)},
 {k:'game',m:'con',n:'Игры',ic:'disc',it:GP(`Minecraft,120,Мульти;Grand Theft Auto V,120,Мульти;Mortal Kombat 11,140,Мульти;Halo Infinite,160,Xbox;Red Dead Redemption 2,200,Мульти;The Last of Us Part II,220,PlayStation;Resident Evil 4,230,Мульти;Cyberpunk 2077,240,Мульти;Forza Horizon 5,260,Xbox;Gran Turismo 7,280,PlayStation;Pokemon Scarlet,280,Nintendo;Elden Ring,290,Мульти;Street Fighter 6,300,Мульти;Hogwarts Legacy,300,Мульти;Super Mario Odyssey,300,Nintendo;Call of Duty MW3,310,Мульти;Mortal Kombat 1,330,Мульти;Astro Bot,330,PlayStation;God of War Ragnarök,340,PlayStation;Tekken 8,340,Мульти;Mario Kart 8 Deluxe,350,Nintendo;Baldur’s Gate 3,350,Мульти;EA FC 25,360,Мульти;Spider-Man 2,380,PlayStation;Black Myth Wukong,400,Мульти;Zelda Tears of the Kingdom,420,Nintendo;GTA 6,620,Мульти;GTA 6 Collector Edition,1200,Мульти`)},
@@ -367,52 +378,55 @@ const GB=[
 {e:'🎧',n:'Киберспортсменка Аня',q:'Нужен геймпад и аксессуары к консоли.',m:'con',s:['cacc'],lo:[70,500],pm:[1,1.25]},
 {e:'🎁',n:'Дядя Коля',q:'Племяннику на день рождения, любую игру подешевле.',m:'con',s:['game'],lo:[100,250],pm:[.95,1.1]},
 {e:'📦',n:'Оптовик Шамиль',q:'Беру флагманы партиями для сети салонов.',m:'ph',s:['ph'],lo:[2500,5500],pm:[1.3,1.6]},
-{e:'🏬',n:'Сеть GameLand',q:'Закупаем консоли и хиты для всех магазинов сети.',m:'con',s:['con','game'],lo:[300,3500],pm:[1.3,1.6]},
-{e:'📸',n:'Мобильный фотограф',q:'Ищу камерофон с хорошим зумом и ночной съёмкой.',m:'ph',s:['ph'],br:'Google',lo:[3500,7000],pm:[1.12,1.38]},
-{e:'🧑‍💻',n:'Разработчик Илья',q:'Нужен быстрый Android-флагман с большим объёмом памяти.',m:'ph',s:['ph'],br:'OnePlus',lo:[3000,6500],pm:[1.08,1.32]},
-{e:'💎',n:'Коллекционер флагманов',q:'Собираю самые свежие топовые смартфоны.',m:'ph',s:['ph'],lo:[5000,7900],pm:[1.2,1.5]},
-{e:'🎬',n:'Видеограф Марина',q:'Снимаю ролики на телефон — важны стабилизация и видео.',m:'ph',s:['ph'],br:'Apple',lo:[4200,7900],pm:[1.12,1.4]},
-{e:'🔋',n:'Путешественник',q:'Хочу смартфон с мощной батареей и быстрой зарядкой.',m:'ph',s:['ph'],br:'Xiaomi',lo:[1200,5200],pm:[1.02,1.28]},
-{e:'🛍️',n:'Владелец магазина',q:'Возьму несколько популярных моделей для витрины.',m:'ph',s:['ph'],lo:[1500,6500],pm:[1.22,1.48]},
-{e:'🕹️',n:'Мобильный геймер',q:'Нужен мощный смартфон, чтобы игры шли на максималках.',m:'ph',s:['ph'],lo:[2500,7000],pm:[1.1,1.36]},
-{e:'🧑‍🎓',n:'Студент Никита',q:'Ищу сбалансированный телефон без переплаты за бренд.',m:'ph',s:['ph'],lo:[400,3000],pm:[.98,1.2]},
-{e:'🤵',n:'Бизнесмен Виктор',q:'Только премиум: статусный корпус и топовые характеристики.',m:'ph',s:['ph'],lo:[4500,7900],pm:[1.18,1.5]}];
+{e:'🏬',n:'Сеть GameLand',q:'Закупаем консоли и хиты для всех магазинов сети.',m:'con',s:['con','game'],lo:[300,3500],pm:[1.3,1.6]}];
 const MK=[['Расклейки по подъездам','Бабушки · низкие требования',1,0,'👵'],['Знакомые','Школьники',2,3500,'🧑‍🎓'],['Авито','Геймеры и майнеры',3,18000,'📱'],['WB и Ozon','Высокие требования',4,65000,'🛍️'],['Поставщик с завода','Скидка 15% на все закупки и заказы от корпораций',5,100000,'🏭']];
 const marketHTML=()=>'<h2>Карточки товара и площадки</h2><div class="card"><p style="margin:0 0 8px;color:var(--mut);font-size:12px">Площадки общие для ПК, смартфонов и консолей: купили охват в одном режиме, он работает во всех. Чем выше уровень, тем больше и разнообразнее покупатели.</p><div class="market">'+MK.map(x=>`<div class="card"><b>${x[4]} ${x[0]}</b><small style="display:block;color:var(--mut)">${x[1]}</small><button class="btn sm" data-market="${x[2]}" data-price="${x[3]}" ${S.marketLevel>=x[2]?'disabled':''}>${S.marketLevel>=x[2]?'Куплено':x[3]===0?'Открыто':m(x[3])}</button></div>`).join('')+'</div></div>';
-const GLV=[2,2,1,4,3,2,3,1,2,1,3,3,2,2,1,3,4,3,2,1,3,2,1,5,5,3,3,4,3,2,4,2,3,4];GB.forEach((b,i)=>b.lv=GLV[i]);
+GB.push(
+ {e:'🧑‍🎓',n:'Студентка Маша',q:'Нужен недорогой смартфон, но чтобы камера была нормальная.',m:'ph',s:['ph'],lo:[250,900],pm:[.95,1.2],lv:1},
+ {e:'👨‍🚒',n:'Пожарный Витя',q:'Любой надёжный, чтобы не боялся падений.',m:'ph',s:['ph'],lo:[300,1100],pm:[.95,1.15],lv:2},
+ {e:'🧑‍🎤',n:'Рэпер Мак',q:'Только Apple и только свежий!',m:'ph',s:['ph'],br:'Apple',lo:[2000,5000],pm:[1.15,1.45],lv:4},
+ {e:'👩‍🎓',n:'Аспирантка Ксюша',q:'Хочу Samsung средней цены для учёбы.',m:'ph',s:['ph'],br:'Samsung',lo:[300,1700],pm:[1,1.2],lv:2},
+ {e:'🧑‍✈️',n:'Пилот Виктор',q:'Нужен топовый телефон в поездки, цена не важна.',m:'ph',s:['ph'],lo:[3500,7000],pm:[1.2,1.5],lv:4},
+ {e:'🛍️',n:'Магазин МобайлПлюс',q:'Берём аксессуары для витрины: стёкла, кабели.',m:'ph',s:['pacc'],lo:[18,120],pm:[.9,1.1],lv:3},
+ {e:'🧑‍🎮',n:'Школьник Артём',q:'Мне любую консоль, лишь бы недорого!',m:'con',s:['con'],lo:[900,2000],pm:[.9,1.1],lv:1},
+ {e:'👨‍👩‍👦',n:'Семья Ивановых',q:'Хотим консоль на всю семью и пару игр.',m:'con',s:['con','game'],lo:[200,3000],pm:[1,1.2],lv:2},
+ {e:'🧟',n:'Хоррор-фанат Глеб',q:'Ищу Resident Evil или The Last of Us.',m:'con',s:['game'],nm:['Resident Evil','Last of Us'],lo:[0,0],pm:[1.1,1.35],lv:2},
+ {e:'🥷',n:'Ниндзя Кай',q:'Беру Nintendo-консоль, любую, но рабочую.',m:'con',s:['con'],br:'Nintendo',lo:[1400,4700],pm:[1.05,1.3],lv:3},
+ {e:'🕶️',n:'VR-энтузиаст Лёха',q:'Хочу шлем и погрузиться в виртуальность!',m:'con',s:['con'],br:'Meta',lo:[2500,3000],pm:[1.15,1.4],lv:4},
+ {e:'🏟️',n:'Фанат PlayStation Ренат',q:'PS5 любую! Хочу играть в God of War.',m:'con',s:['con'],br:'PlayStation',lo:[3000,5600],pm:[1.1,1.35],lv:3});
+const GLV=[2,2,1,4,3,2,3,1,2,1,3,3,2,2,1,3,4,3,2,1,3,2,1,5,5];GB.forEach((b,i)=>{if(GLV[i]!=null)b.lv=GLV[i]});
 function newGOffer(md){const pool=GB.map((b,i)=>i).filter(i=>GB[i].m===md&&GB[i].lv<=S.marketLevel),bi=pool[rnd(pool.length)],b=GB[bi];
   return{id:S.nid++,b:bi,mode:md,sec:b.s[rnd(b.s.length)],lo:Math.round((b.lo[0]+rnd(b.lo[1]-b.lo[0]+1))/10)*10,m:rr(...b.pm),exp:Date.now()+(75+rnd(66))*1000}}
 function gElig(o){const b=GB[o.b],s=GS[o.sec],L=[];
   s.it.forEach((x,i)=>{const n=(S.goods[s.k]||{})[i]||0;
     if(n>0&&x.p>=o.lo&&(!b.br||[b.br,'Мульти','Универсальный'].includes(x.b))&&(!b.nm||b.nm.some(z=>x.n.includes(z))))L.push({v:Math.round(x.p*o.m),n:x.n+' ×'+n,s:s.k,i,x})});
   return L}
-const HUES={Apple:215,Samsung:228,Xiaomi:18,Vivo:248,Honor:185,Realme:50,Infinix:150,Nothing:0,OnePlus:350,Google:140,PlayStation:222,Xbox:125,Nintendo:355,Valve:200,ASUS:330,Meta:205,'Универсальный':270,'Мульти':285};
-const CH={sound:340,cap:5,mic:90,chair:30,rtr:175,cpu:20,mb:150,gpu:130,ram:280,ssd:200,psu:45,cool:190,case:250,fan:170,monitor:215,audio:320,periph:300,hdd:60,wifi:200,rgb:310,ups:40,cam:0};
+const HUES={Huawei:350,Motorola:200,Sony:230,Tecno:195,Apple:215,Samsung:228,Xiaomi:18,Vivo:248,Honor:185,Realme:50,Infinix:150,Nothing:0,OnePlus:350,Google:140,PlayStation:222,Xbox:125,Nintendo:355,Valve:200,ASUS:330,Meta:205,'Универсальный':270,'Мульти':285};
+const CH={cpu:20,mb:150,gpu:130,ram:280,ssd:200,psu:45,cool:190,case:250,fan:170,monitor:215,audio:320,periph:300,hdd:60,wifi:200,rgb:310,ups:40,cam:0};
 const hsh=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
 function thumb(svg,name,hue){const h=hsh(name),hh=(hue+(h>>3)%36-18+360)%360;
   const P=['repeating-linear-gradient(45deg,#ffffff16 0 3px,transparent 3px 8px)','radial-gradient(#ffffff26 1.2px,transparent 1.6px) 0 0/8px 8px','linear-gradient(#ffffff14 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,#ffffff14 1px,transparent 1px) 0 0/8px 8px','repeating-linear-gradient(90deg,#ffffff12 0 2px,transparent 2px 6px)','radial-gradient(circle at 30% 20%,#ffffff3a,transparent 58%)','repeating-linear-gradient(-30deg,#ffffff14 0 2px,transparent 2px 5px)'];
   return `<span class="th" style="background:${P[h%P.length]},linear-gradient(135deg,hsl(${hh} 48% 32%),hsl(${(hh+40)%360} 48% 14%))">${svg}</span>`}
-const PSW=[350,450,650,850,1200],GNEED=[0,0,1,2,3],CNEED=[0,0,0,1,2];
+const tr=i=>i<5?i:Math.floor((i-5)/2);
+const SOCKc=['LGA1700','LGA1700','AM4','LGA1700','AM5','AM4','LGA1700','AM4','LGA1700','LGA1700','AM5','AM4','LGA1700','LGA1700','AM5'],
+ SOCKm=['LGA1700','AM4','AM4','LGA1700','AM5','AM4','LGA1700','AM4','LGA1700','AM4','LGA1700','AM5','LGA1700','AM5','LGA1700'],
+ DDRm=[4,4,4,5,5,4,4,4,4,4,4,5,5,5,5],DDRr=[4,4,4,5,5,4,3,4,4,4,5,4,5,5,5],FFm=[0,1,1,1,1,0,0,0,1,0,1,1,1,1,1],
+ PSWm=[350,450,650,850,1200,300,400,500,550,600,750,800,1000,1200,1600],PSW=[350,450,650,850,1200],GNEED=[0,0,1,2,3],CNEED=[0,0,0,1,2];
 const toT=a=>{const T={};CATS.forEach((c,i)=>{if(a[i]!=null&&a[i]>=0)T[c.k]=a[i]});return T};
-function compat(T){const L=[],h=k=>T[k]!=null,add=(a,b,t)=>L.push({a,b,t}),I=k=>CAT[k].it[T[k]],R=k=>I(k)[2];
-  if(h('cpu')&&h('mb')&&I('cpu')[3].s!==I('mb')[3].s)add('cpu','mb','Сокет процессора '+I('cpu')[3].s+' не подходит к плате '+I('mb')[3].s);
-  if(h('ram')&&h('mb')&&I('ram')[3].d!==I('mb')[3].d)add('ram','mb','Память DDR'+I('ram')[3].d+' не подходит к плате DDR'+I('mb')[3].d);
-  if(h('psu')){const g=h('gpu')?GNEED[R('gpu')]:0,c=h('cpu')?CNEED[R('cpu')]:0,need=Math.max(g,c);if(R('psu')<need)add('psu',g>=c?'gpu':'cpu','Блок питания слабоват: нужно от '+PSW[need]+' Вт')}
-  if(h('case')){const cs=R('case');if(h('mb')&&I('mb')[3].f&&cs===0)add('case','mb','ATX-плата не влезет в мини-корпус');
-    if(h('cool')&&cs<[0,0,1,2,3][R('cool')])add('case','cool','Кулер слишком большой для этого корпуса');
-    if(h('gpu')&&cs<[0,0,1,1,2][R('gpu')])add('case','gpu','Видеокарта не поместится в корпус')}
+function compat(T){const L=[],h=k=>T[k]!=null,add=(a,b,t)=>L.push({a,b,t});
+  if(h('cpu')&&h('mb')&&SOCKc[T.cpu]!==SOCKm[T.mb])add('cpu','mb','Сокет процессора '+SOCKc[T.cpu]+' не подходит к плате '+SOCKm[T.mb]);
+  if(h('ram')&&h('mb')&&DDRr[T.ram]!==DDRm[T.mb])add('ram','mb','Память DDR'+DDRr[T.ram]+' не подходит к плате DDR'+DDRm[T.mb]);
+  if(h('psu')){const g=h('gpu')?GNEED[tr(T.gpu)]:0,c=h('cpu')?CNEED[tr(T.cpu)]:0,need=Math.max(g,c);if(PSWm[T.psu]<PSW[need])add('psu',g>=c?'gpu':'cpu','Блок питания слабоват: нужно от '+PSW[need]+' Вт')}
+  if(h('case')){const cs=tr(T.case);if(h('mb')&&FFm[T.mb]>0&&cs===0)add('case','mb','ATX-плата не влезет в мини-корпус');
+    if(h('cool')&&cs<[0,0,1,2,3][tr(T.cool)])add('case','cool','Кулер слишком большой для этого корпуса');
+    if(h('gpu')&&cs<[0,0,1,1,2][tr(T.gpu)])add('case','gpu','Видеокарта не поместится в корпус')}
   return L}
-const spec=(k,i)=>{const x=CAT[k].it[i],p=x[3]||{},r=x[2];return({cpu:p.s,mb:p.s+' · DDR'+p.d+' · '+(p.f?'ATX':'mATX'),ram:'DDR'+p.d,psu:p.w+' Вт',gpu:'БП от '+PSW[GNEED[r]]+' Вт',cool:['низкий','низкий','средний','крупный','СЖО 360'][r],case:['только mATX','ATX','ATX','Full ATX','Full ATX+'][r]}[k])||''};
+const spec=(k,t)=>({cpu:SOCKc[t],mb:SOCKm[t]+' · DDR'+DDRm[t]+' · '+(FFm[t]?'ATX':'mATX'),ram:'DDR'+DDRr[t],psu:PSWm[t]+' Вт',gpu:'БП от '+PSW[GNEED[tr(t)]]+' Вт',cool:['низкий','низкий','средний','крупный','СЖО 360'][tr(t)],case:['только mATX','ATX','ATX','Full ATX','Full ATX+'][tr(t)]}[k]||'');
+const bh=(n,d)=>/Ryzen|Radeon|Athlon/.test(n)?5:/Core|Intel|Arc |Pentium|Celeron/.test(n)?215:/RTX|GTX|GT /.test(n)?125:d;
 const bad=(k,i)=>{const T=toT(CATS.map(c=>S.slots[c.k]));T[k]=i;return compat(T).some(x=>x.a===k||x.b===k)};
 const buyP=v=>Math.ceil(v*(S.marketLevel>=5?.85:1));
 let LP=null;
 const SH={
-sound:'<rect x="10" y="306" width="36" height="24" rx="3" fill="#1d2b4a" stroke="currentColor" stroke-width="2"/><rect class="dt" x="14" y="326" width="28" height="3" fill="#f5b942"/>',
-cap:'<rect x="58" y="306" width="36" height="24" rx="4" fill="#15171c" stroke="currentColor" stroke-width="2"/><circle class="dt" cx="76" cy="318" r="6" fill="currentColor"/>',
-mic:'<rect x="114" y="304" width="12" height="20" rx="6" fill="#14161c" stroke="currentColor" stroke-width="2"/><path d="M110 316a10 10 0 0 0 20 0M120 326v6" stroke="currentColor" stroke-width="2" fill="none"/>',
-pad:'<path d="M158 310h28l5 14a4 4 0 0 1-8 2l-3-5h-16l-3 5a4 4 0 0 1-8-2z" fill="#14161c" stroke="currentColor" stroke-width="2"/>',
-chair:'<rect x="212" y="304" width="18" height="16" rx="4" fill="#14161c" stroke="currentColor" stroke-width="2"/><rect x="210" y="320" width="22" height="6" rx="3" fill="currentColor"/><path d="M221 326v6M213 332h16" stroke="currentColor" stroke-width="2"/>',
-rtr:'<rect x="252" y="316" width="36" height="12" rx="3" fill="#15171c" stroke="currentColor" stroke-width="2"/><path d="M260 316l-4-12M280 316l4-12" stroke="currentColor" stroke-width="2"/>',
 
 case:'<rect x="10" y="8" width="180" height="284" rx="14" fill="#171326" stroke="currentColor" stroke-width="3"/>',
 rgb:'<rect x="15" y="30" width="5" height="250" rx="2.5" fill="currentColor"/>',
@@ -433,11 +447,11 @@ cam:'<circle cx="245" cy="226" r="14" fill="#14161c" stroke="currentColor" strok
 ups:'<rect x="205" y="250" width="80" height="38" rx="4" fill="#1b1d24" stroke="currentColor" stroke-width="2"/><path class="dt" d="M248 254l-9 15h7l-3 14 12-18h-7z" fill="currentColor"/>'};
 function rigHTML(){
   const T=toT(CATS.map(c=>S.slots[c.k])),iss=compat(T),bk=new Set(iss.flatMap(x=>[x.a,x.b])),lp=LP;LP=null;
-  const st=k=>T[k]!=null?2:(S.stock[k]||[]).some(n=>n>0)?1:0;
-  const tier=k=>{const i=T[k]!=null?T[k]:(S.stock[k]||[]).reduce((a,n,i)=>n>0?i:a,-1);return i<0?0:TR(k,i)};
-  const svg=Object.keys(SH).filter(k=>CAT[k]).map(k=>{const s=st(k),c=s===2&&bk.has(k)?'var(--red)':s?`var(--t${tier(k)})`:'#8a7aa3';return `<g class="pt s${s}${k===lp&&s===2?' nw':''}" style="color:${c}">${SH[k]}</g>`}).join('');
+  const st=k=>T[k]!=null?2:S.stock[k].some(n=>n>0)?1:0;
+  const tier=k=>T[k]!=null?T[k]:Math.max(0,S.stock[k].reduce((a,n,i)=>n>0?i:a,-1));
+  const svg=Object.keys(SH).map(k=>{const s=st(k),c=s===2&&bk.has(k)?'var(--red)':s?`var(--t${tier(k)})`:'#8a7aa3';return `<g class="pt s${s}${k===lp&&s===2?' nw':''}" style="color:${c}">${SH[k]}</g>`}).join('');
   const need=CATS.filter(c=>!c.opt),done=need.filter(c=>T[c.k]!=null).length;
-  return `<div class="rig"><svg viewBox="0 0 300 340">${svg}${T.case!=null?'':'<text x="100" y="156" text-anchor="middle" class="rt">Поставьте корпус</text>'}<text x="245" y="12" text-anchor="middle" class="rt">Периферия</text></svg>
+  return `<div class="rig"><svg viewBox="0 0 300 300">${svg}${T.case!=null?'':'<text x="100" y="156" text-anchor="middle" class="rt">Поставьте корпус</text>'}<text x="245" y="12" text-anchor="middle" class="rt">Периферия</text></svg>
   <div class="rleg"><div class="pbar"><i style="width:${done/need.length*100}%"></i></div><small>Установлено ${done} из ${need.length} основных деталей. Пунктир: куплено, ждёт установки. Бледный контур: ещё не куплено.</small>
   ${iss.map(x=>`<div class="warn">⚠ ${x.t}</div>`).join('')||(Object.keys(T).length>1?'<div class="okc">✓ Установленные детали совместимы</div>':'')}</div></div>`}
 const LN=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#101216" stroke="${c||'#c9c5bd'}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${r*.42}" fill="#24406b"/><circle cx="${x-r*.25}" cy="${y-r*.25}" r="${r*.14}" fill="#fff" opacity=".7"/>`;
@@ -457,14 +471,17 @@ const PH={
 'Galaxy Z Flip 6':['#6f86d6','#a8b8ee','flip','SAMSUNG',26],'Vivo X200 Pro':['#1d2027','#5a606c','circ44','vivo X200 Pro',28],'Xiaomi 15 Ultra':['#1b1d21','#9aa0aa','circ48','Xiaomi 15 Ultra',24],
 'iPhone 16 Pro':['#b9a99a','#e0d4c8','tri','iPhone 16 Pro',28],'Galaxy S24 Ultra':['#5c5f66','#9aa0aa','col4','Galaxy S24 Ultra',12],'iPhone 16 Pro Max':['#3d3f42','#7a7d82','tri','iPhone 16 Pro Max',28],
 'Galaxy Z Fold 6':['#2b3350','#6a7599','fold','SAMSUNG',14],
-'Google Pixel 9 Pro':['#4c5058','#aeb5bd','bar','Pixel 9 Pro',28],'Google Pixel 10 Pro':['#343a43','#9ca8b5','bar','Pixel 10 Pro',28],
-'Samsung Galaxy S25':['#647a91','#aab9c8','col3','SAMSUNG',18],'Samsung Galaxy S25 Ultra':['#343a42','#8b929c','col4','S25 Ultra',12],
-'Samsung Galaxy Z Flip 7':['#657bbd','#a9b9ee','flip','SAMSUNG',26],'Xiaomi 15':['#323b48','#8798aa','sq3','Xiaomi 15',24],
-'Xiaomi 15T Pro':['#293d43','#84a8a4','sq3','Xiaomi 15T Pro',24],'OnePlus 13':['#31594b','#7bb39a','circ46','ONEPLUS 13',26],
-'Honor Magic 7 Pro':['#354c59','#92b2bf','circ44','MAGIC7 Pro',28],'Honor Magic 8 Pro':['#4b4659','#b0a5c5','circ48','MAGIC8 Pro',24],
-'Vivo X200 Ultra':['#242a34','#929eae','circ48','vivo X200 Ultra',24],'Vivo X300 Pro':['#29313a','#9ba7b6','circ48','vivo X300 Pro',24],
-'iPhone 17':['#8eaaa5','#c6d9d4','tri','iPhone 17',28],'iPhone 17 Pro':['#a99d8d','#ddd1c2','tri','iPhone 17 Pro',28],
-'iPhone 17 Pro Max':['#41464d','#9299a1','tri','iPhone 17 Pro Max',28],'Nothing Phone 3':['#e0e2e4','#ffffff','nothing','NOTHING 3',26]};
+'iPhone 11':['#9ab8a3','#c6dccb','dia','iPhone 11',26],'iPhone 12':['#2b4f7a','#6b8fba','dia','iPhone 12',24],'iPhone 14 Pro':['#4a3f5c','#8c7fa6','tri','iPhone 14 Pro',28],
+'iPhone 14 Pro Max':['#d8c7a5','#efe3c9','tri','iPhone 14 Pro Max',28],'iPhone 15 Plus':['#cfd8e5','#eaf0f7','dia','iPhone 15 Plus',28],'iPhone 15 Pro Max':['#3f4a5c','#7d8aa0','tri','iPhone 15 Pro Max',28],
+'iPhone 16 Plus':['#7b8cf0','#b4bffa','pill','iPhone 16 Plus',28],'Samsung Galaxy A05s':['#1e1f24','#555a63','col3','SAMSUNG',20],'Samsung Galaxy A35':['#8aa0d8','#c0cdf0','col3','SAMSUNG',18],
+'Samsung Galaxy S23':['#cfc8d8','#ece8f2','col3','Galaxy S23',18],'Samsung Galaxy S23 Ultra':['#202022','#6a6c72','col4','Galaxy S23 Ultra',12],'Xiaomi 13T Pro':['#2c4a78','#6b8cc0','sq3','Xiaomi 13T Pro',24],
+'Xiaomi 14':['#ecebe8','#bdbab4','sq3','Xiaomi 14',24],'Xiaomi 14 Ultra':['#2a2623','#a89c8c','circ48','Xiaomi 14 Ultra',22],'Redmi Note 13 Pro+':['#5b3c8a','#9a7cc8','sq3','Redmi Note 13 Pro+',24],
+'Poco F6 Pro':['#1d1f25','#e7c336','sq3','POCO F6 Pro',22],'Vivo V40':['#8ab8a8','#c4e2d6','ovl','vivo V40',26],'Vivo X200':['#3a4660','#7f8fb4','circ44','vivo X200',28],
+'Realme GT 6':['#2f6ea8','#6fa6dc','sq2','realme GT 6',22],'Realme 12 Pro+':['#c9b27a','#e6d6a8','circ34','realme 12 Pro+',24],'Honor 200 Pro':['#1b3a4b','#5f8ea6','circ38','HONOR 200 Pro',28],
+'Honor Magic V3':['#e8e3d8','#fffaf0','fold','HONOR',14],'Huawei Pura 70 Ultra':['#f0efe9','#c9c6bc','circ48','HUAWEI Pura 70',26],'OnePlus 12R':['#2b4e7a','#6f98cc','circ40','ONEPLUS 12R',26],
+'Nothing Phone 2a':['#202024','#555a63','nothing','NOTHING',26],'Google Pixel 8a':['#5a8f7b','#92c4b0','bar','Pixel 8a',26],'Google Pixel 9 Pro':['#d5d1c8','#f0ede6','bar','Pixel 9 Pro',28],
+'Google Pixel 9 Pro XL':['#4a4f58','#8a909c','bar','Pixel 9 Pro XL',28],'Motorola Razr 50 Ultra':['#d9a8b8','#f0cfda','flip','razr',28],'Sony Xperia 1 VI':['#2a2d33','#6a707c','col3','XPERIA 1 VI',10],
+'ASUS ROG Phone 8':['#17181c','#c9253a','sq3','ROG Phone 8',20],'Tecno Camon 30':['#3b5b8f','#7c9ccc','circ30','TECNO',24],'Infinix Hot 40':['#245a52','#5a9e94','sq2','Infinix',22]};
 function phoneIn(n){const[b,r,l,br,q]=PH[n],tc=lumHex(b)<.5?'#e8e8ee':'#2a2a30',f=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.6" fill="#f4e7b2"/>`;
   const isl=(x,y,w,h,k)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${k}" fill="#000" fill-opacity=".38" stroke="${r}" stroke-width="2"/>`;
   const body=(x,y,w,h,k)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${k}" fill="${b}" stroke="${r}" stroke-width="3"/>`;
@@ -473,7 +490,7 @@ function phoneIn(n){const[b,r,l,br,q]=PH[n],tc=lumHex(b)<.5?'#e8e8ee':'#2a2a30',
   if(l==='home')return body(50,8,120,284,q)+'<rect x="58" y="42" width="104" height="196" rx="3" fill="#0b1a33"/><rect x="96" y="22" width="28" height="4" rx="2" fill="#3a3a42"/><circle cx="110" cy="265" r="13" fill="none" stroke="#8a8a94" stroke-width="2.5"/>'+sd;
   if(l==='flip')return body(50,78,120,146,q)+`<rect x="58" y="86" width="46" height="40" rx="12" fill="#0b0e14"/>${LN(128,100,10,r)}${LN(128,126,10,r)}<rect x="50" y="150" width="120" height="3" fill="#000" opacity=".3"/>`+TX(110,196,12,tc,br);
   if(l==='fold')return body(58,8,104,284,q)+LN(78,34,9,r)+LN(78,60,9,r)+LN(78,86,9,r)+f(102,30)+TX(110,200,12,tc,br);
-  if(l==='nothing')return body(50,8,120,284,q)+isl(58,18,46,72,22)+LN(81,42,12,'#9aa0aa')+LN(81,72,12,'#9aa0aa')+`<circle cx="110" cy="172" r="38" fill="none" stroke="#bfc4cc" stroke-width="3"/><path d="M64 238h44M64 250h62M130 238h24M70 262h80" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`+f(140,30)+TX(110,208,12,'#6b7078',br)+sd;
+  if(l==='nothing')return body(50,8,120,284,q)+isl(58,18,46,72,22)+LN(81,42,12,'#9aa0aa')+LN(81,72,12,'#9aa0aa')+`<circle cx="110" cy="172" r="38" fill="none" stroke="#bfc4cc" stroke-width="3"/><path d="M64 238h44M64 250h62M130 238h24M70 262h80" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`+f(140,30)+TX(110,208,12,tc,br)+sd;
   s=body(50,8,120,284,q)+sd;
   const L={tri:()=>isl(58,16,64,64,16)+LN(76,34,11,r)+LN(76,64,11,r)+LN(105,49,11,r)+f(106,27)+'<circle cx="106" cy="71" r="3" fill="#222"/>',
    dia:()=>isl(58,16,58,58,16)+LN(74,32,11,r)+LN(100,58,11,r)+f(100,30),
@@ -526,54 +543,64 @@ function rfin(rid,fid){const r=S.rep.find(x=>x.id===rid);if(!r)return;const x=GS
   save();if(tab==='con'&&S.mode!=='pc')renderCon()}
 /* Avito */
 const AV={tab:'all'};let AVL=[];
-const SELL=[['👨‍🔧','Сергей М.'],['👩','Ирина К.'],['🧔','Артём, срочно'],['👴','Михалыч'],['🧑‍🎓','Дима Студент'],['👩‍💼','Ольга, магазин'],['🧑‍💻','Пётр, айтишник'],['🏪','ТехноОпт'],['🤵','Игорь П.'],['👧','Настя']];
+const SELL=[['👨‍🔧','Сергей М.'],['👩','Ирина К.'],['🧔','Артём, срочно'],['👴','Михалыч'],['🧑‍🎓','Дима Студент'],['👩‍💼','Ольга, магазин'],['🧑‍💻','Пётр, айтишник'],['🏪','ТехноОпт'],['🤵','Игорь П.'],['👧','Настя'],['🧑‍🔧','Слава, сервис'],['👩‍🎤','Лиза Ф.'],['🧔‍♂️','Костя'],['👨‍💼','Андрей, офис'],['🏬','Компик-Центр'],['👩‍🔬','Марина'],['🧑‍🚀','Вадим'],['🛒','Барахолка 24'],['👨‍🎓','Никита'],['💼','Рустам, опт'],['🧑‍🍳','Паша'],['👩‍🏫','Елена В.'],['🏪','ГаджетСклад'],['🧑‍🎨','Тоня'],['🕵️','Серый'],['🧢','Дэн'],['👩‍🚀','Юля К.'],['🔧','РемонтПлюс'],['🛍️','Скупка №1'],['🤠','Ковбой Билл']];
 function newListing(){const sl=SELL[rnd(SELL.length)],r=Math.random(),L={id:S.nid++,s:sl,rt:(4+Math.random()).toFixed(1),exp:Date.now()+(50+rnd(70))*1000};
-  if(r<.5){const c=CATS[rnd(CATS.length)],t=FI(c.k,Math.min(4,Math.floor(Math.pow(Math.random(),1.6)*5)));Object.assign(L,{k:'part',c:c.k,t,base:c.it[t][1],d:rr(.1,.4)})}
+  if(r<.5){const c=CATS[rnd(CATS.length)],t=Math.min(c.it.length-1,Math.floor(Math.pow(Math.random(),1.6)*c.it.length));Object.assign(L,{k:'part',c:c.k,t,base:c.it[t][1],d:rr(.1,.4)})}
   else if(r<.7){const s=SECS[rnd(SECS.length)],i=rnd(s.it.length);Object.assign(L,{k:'good',sec:s.k,i,base:s.it[i].p,d:rr(.05,.35)})}
-  else if(r<.8){const b=rnd(4),t=CATS.map(c=>c.opt?(Math.random()<.4?FI(c.k,Math.max(0,Math.min(4,b+rnd(3)-1))):-1):FI(c.k,Math.max(0,Math.min(4,b+rnd(3)-1))));Object.assign(L,{k:'pc',t,base:pcVal(t),d:rr(.1,.35)})}
+  else if(r<.8){const b=rnd(4),mi=x=>{x=Math.max(0,Math.min(4,x));return Math.random()<.5?x:5+2*x+rnd(2)},t=CATS.map(c=>c.opt?(Math.random()<.4?mi(b+rnd(3)-1):-1):mi(b+rnd(3)-1));Object.assign(L,{k:'pc',t,base:pcVal(t),d:rr(.1,.35)})}
   else{const sec=Math.random()<.55?'ph':'con',s=GS[sec],i=rnd(s.it.length),x=s.it[i],defs=fdefs(sec,x).map(z=>z[0]),n=1+rnd(3),f=[];while(f.length<n){const z=defs[rnd(defs.length)];if(!f.includes(z))f.push(z)}Object.assign(L,{k:'broken',sec,i,f,base:x.p,d:rr(.4,.65)})}
   L.price=Math.round(L.base*(1-L.d));return L}
 function avInfo(l){
-  if(l.k==='part')return{t:CAT[l.c].it[l.t][0],s:CAT[l.c].n+(spec(l.c,l.t)?' · '+spec(l.c,l.t):''),ph:ic(l.c,TR(l.c,l.t))};
+  if(l.k==='part')return{t:CAT[l.c].it[l.t][0],s:CAT[l.c].n+(spec(l.c,l.t)?' · '+spec(l.c,l.t):''),ph:ic(l.c,l.t)};
   if(l.k==='good'){const s=GS[l.sec],x=s.it[l.i];return{t:x.n,s:s.n+' · '+x.b,ph:ic(x.i||s.ic,rar(x.p))}}
   if(l.k==='pc'){const n=l.t.filter(x=>x>=0).length;return{t:CLS[pcCls(l.t)]+' ПК, готовый',s:n+' деталей · '+nm('cpu',l.t[0])+', '+nm('gpu',l.t[CATS.findIndex(c=>c.k==='gpu')]),ph:ic('case',pcCls(l.t))}}
   const x=GS[l.sec].it[l.i],defs=fdefs(l.sec,x),est=l.f.reduce((a,id)=>a+Math.round(x.p*defs.find(z=>z[0]===id)[2]),0);
   return{t:x.n+' · не работает',s:l.f.map(id=>defs.find(z=>z[0]===id)[1].split(':')[0]).join(', ')+'. Ремонт около '+fmt(est),ph:devIcon(x.n,0,l.f.includes('scr')?CRACK:'')}}
-function renderAv(){
-  const T=[['all','Все'],['parts','Детали ПК'],['pcs','Готовые ПК'],['ph','Телефоны'],['con','Консоли'],['brk','Сломанные']];
+function renderAv(a){
+  const T=[['all','Все'],['sell','💰 Продать'],['parts','Детали ПК'],['pcs','Готовые ПК'],['ph','Телефоны'],['con','Консоли'],['brk','Сломанные']];
   $('#avtabs').innerHTML=T.map(x=>`<button data-avtab="${x[0]}" class="${AV.tab===x[0]?'on':''}">${x[1]}</button>`).join('');
+  const top0=$('#avl').scrollTop;$('#avl').classList.toggle('still',!!a);
+  if(AV.tab==='sell'){$('#avl').innerHTML=avSellHTML();$('#avl').scrollTop=top0;afford();return}
   const f=l=>AV.tab==='all'||(AV.tab==='parts'&&l.k==='part')||(AV.tab==='pcs'&&l.k==='pc')||(AV.tab==='brk'&&l.k==='broken')||(AV.tab==='ph'&&l.k==='good'&&GS[l.sec].m==='ph')||(AV.tab==='con'&&l.k==='good'&&GS[l.sec].m==='con');
   $('#avl').innerHTML=AVL.filter(f).sort((a,b)=>b.d-a.d).map(l=>{const i=avInfo(l);
     return `<div class="avc"><div class="avp">${i.ph}<span class="avd">−${Math.round(l.d*100)}%</span>${l.k==='broken'?'<span class="avk">Требует ремонта</span>':''}</div><div class="avpr">${fmt(l.price)} ${COIN(16)}</div><s>${fmt(l.base)}</s><div class="avt">${i.t}</div><div class="avsub">${i.s}</div><div class="avs">${l.s[0]} ${l.s[1]} · ★ ${l.rt}</div><div class="avx" data-exp="${l.exp}">Осталось ${Math.max(0,Math.round((l.exp-Date.now())/1000))} с</div><button class="avbuy" data-avbuy="${l.id}" data-price="${l.price}">Купить</button></div>`}).join('')||'<div class="avempty">Пока пусто. Боты скоро выложат новое.</div>';
-  afford()}
+  $('#avl').scrollTop=top0;afford()}
 function avBuy(id){const l=AVL.find(x=>x.id===id);if(!l)return toast('Уже купили до вас',1);if(S.c<l.price)return;S.c-=l.price;
-  if(l.k==='part')S.stock[l.c][l.t]++;
-  else if(l.k==='good'){const g=S.goods[l.sec]=S.goods[l.sec]||{};g[l.i]=(g[l.i]||0)+1}
-  else if(l.k==='pc')S.pcs.push({id:S.nid++,t:l.t.slice()});
-  else S.rep.push({id:S.nid++,sec:l.sec,i:l.i,f:l.f.map(z=>({id:z,d:0}))});
-  const nmm=avInfo(l).t;AVL=AVL.filter(x=>x.id!==id);toast(l.k==='broken'?'Куплено: '+nmm+'. Отвезли в мастерскую':'Куплено: '+nmm);afford();save();renderAv()}
+  const nmm=avInfo(l).t;AVL=AVL.filter(x=>x.id!==id);order(l.k==='part'?{k:'part',c:l.c,t:l.t}:l.k==='good'?{k:'good',sec:l.sec,i:l.i}:l.k==='pc'?{k:'pc',t:l.t.slice()}:{k:'rep',sec:l.sec,i:l.i,f:l.f},nmm);afford();renderAv(1)}
 function avTick(){const now=Date.now(),n0=AVL.length;let ch=false;
   AVL=AVL.filter(l=>l.exp>now&&Math.random()>.012);if(AVL.length!==n0)ch=true;
-  if(AVL.length<5||(AVL.length<12&&Math.random()<.3)){AVL.push(newListing());ch=true}
-  if($('#avito').classList.contains('on')){if(ch)renderAv();else $$('[data-exp]').forEach(e=>{e.textContent='Осталось '+Math.max(0,Math.round((+e.dataset.exp-now)/1000))+' с'})}}
-const fresh=()=>({c:0,cl:0,mi:0,stock:Object.fromEntries(CATS.map(c=>[c.k,Array(c.it.length).fill(0)])),pcs:[],slots:{},offers:[],nid:1,marketLevel:1,mode:'pc',goods:{},og:[]});
+  let add=0;while(AVL.length<16&&add<4){AVL.push(newListing());add++;ch=true}
+  if(AVL.length<30&&Math.random()<.6){AVL.push(newListing());ch=true}
+  if($('#avito').classList.contains('on')){if(ch&&AV.tab!=='sell')AV.dirty=1;
+    if(AV.dirty&&now-(AV.last||0)>4000){AV.dirty=0;AV.last=now;renderAv(1)}
+    else $$('[data-exp]').forEach(e=>{e.textContent='Осталось '+Math.max(0,Math.round((+e.dataset.exp-now)/1000))+' с'})}}
+const AVOPT=[[.85,3,6,'⚡ Быстро'],[1,8,15,'🏷️ По рынку'],[1.2,20,35,'💎 Дорого']];
+function rawIc(k){const a=k.split(':');if(a[0]==='p')return ic(a[1],+a[2]);const s=GS[a[1]],x=s.it[+a[2]];return ic(x.i||s.ic,rar(x.p))}
+function avSellHTML(){const L=mine(),now=Date.now(),own=[];let h='';
+  Object.keys(S.won).forEach(k=>{const it=L.find(x=>x.key===k),n=it?Math.min(S.won[k],it.c):0;if(n>0){S.won[k]=n;own.push({k,n,it})}else delete S.won[k]});
+  if(S.sales.length)h+='<div class="avsec">На продаже</div>'+S.sales.map(s=>`<div class="avc"><div class="avp">${rawIc(s.k)}<span class="avd">Ждём покупателя</span></div><div class="avpr">${fmt(s.v)} ${COIN(16)}</div><div class="avt">${s.n}</div><div class="avx" data-exp="${s.at}">Осталось ${Math.max(0,Math.round((s.at-now)/1000))} с</div><button class="avbuy alt" data-avcancel="${s.id}">Снять с продажи</button></div>`).join('');
+  h+='<div class="avsec">Выбито в апгрейдере</div>';
+  h+=own.length?own.map(({k,n,it})=>`<div class="avc"><div class="avp">${rawIc(k)}<span class="avd">Выбито${n>1?' ×'+n:''}</span></div><div class="avt">${it.n}</div><div class="avsub">Рыночная цена ${fmt(it.p)}</div><div class="avopts">${AVOPT.map((o,i)=>`<button class="avbuy${i?' alt':''}" data-avlist="${k}|${i}">${o[3]} · ~${fmt(it.p*o[0])}</button>`).join('')}</div></div>`).join(''):'<div class="avempty" style="padding:20px 10px">Пока нечего продавать. Выбейте деталь или устройство в «Апгрейдере»: оно появится здесь, и покупатели Авито его купят.</div>';
+  return h}
+function salesTick(){const now=Date.now(),done=S.sales.filter(s=>s.at<=now);if(!done.length)return;S.sales=S.sales.filter(s=>s.at>now);
+  done.forEach(s=>{addCoins(s.v);toast('Авито: '+s.by+' купил «'+s.n+'» +'+fmt(s.v))});save();
+  if($('#avito').classList.contains('on')&&AV.tab==='sell')renderAv(1)}
+const fresh=()=>({won:{},sales:[],rig:null,c:0,cl:0,mi:0,stock:Object.fromEntries(CATS.map(c=>[c.k,Array(15).fill(0)])),pcs:[],slots:{},offers:[],nid:1,marketLevel:1,mode:'pc',goods:{},og:[],dq:[]});
 let S=fresh();
-let MIG=0;try{const r=localStorage.getItem('pcgrader2');if(r){const J=JSON.parse(r);S=Object.assign(fresh(),J);if(!J.v)MIG=1}}catch(e){}
-S.v=3;
-if(MIG){/* старое сохранение: индекс = уровень, переносим на первую деталь уровня */
-  CATS.forEach(c=>{const o=S.stock[c.k]||[],n=Array(c.it.length).fill(0);o.forEach((q,i)=>{if(q>0)n[F0(c.k,i)]+=q});S.stock[c.k]=n});
-  Object.keys(S.slots||{}).forEach(k=>{if(CAT[k])S.slots[k]=F0(k,S.slots[k]);else delete S.slots[k]});
-  (S.pcs||[]).forEach(p=>{p.t=p.t.map((x,i)=>x>=0&&CATS[i]?F0(CATS[i].k,x):-1)})}
-CATS.forEach(c=>{if(!S.stock[c.k])S.stock[c.k]=[];while(S.stock[c.k].length<c.it.length)S.stock[c.k].push(0)});
-S.offers=[];S.og=[];S.goods=S.goods||{};S.rep=S.rep||[];S.pcs.forEach(p=>{while(p.t.length<CATS.length)p.t.push(-1)});
+try{const r=localStorage.getItem('pcgrader2');if(r)S=Object.assign(fresh(),JSON.parse(r))}catch(e){}
+CATS.forEach(c=>{if(!S.stock[c.k])S.stock[c.k]=[];while(S.stock[c.k].length<15)S.stock[c.k].push(0)});
+S.offers=[];S.og=[];S.goods=S.goods||{};S.rep=S.rep||[];S.dq=S.dq||[];S.won=S.won||{};S.sales=S.sales||[];S.rig=S.rig||null;S.pcs.forEach(p=>{while(p.t.length<CATS.length)p.t.push(-1)});if(S.rig)while(S.rig.t.length<CATS.length)S.rig.t.push(-1);
 const save=()=>{try{localStorage.setItem('pcgrader2',JSON.stringify(S))}catch(e){}};
-const power=()=>1+S.cl,pps=()=>S.mi;
-const costCl=()=>Math.ceil(60*Math.pow(1.7,S.cl)),costMi=()=>Math.ceil(250*Math.pow(1.8,S.mi));
+const rigRate=p=>{if(!p)return 0;const w={gpu:3,cpu:2.5,ram:1,cool:1,mb:.5,psu:.5,ssd:.5};let sc=0,mx=0;for(const k in w){const t=p.t[CATS.findIndex(c=>c.k===k)];sc+=(t>=0?tr(t):0)*w[k];mx+=4*w[k]}return Math.round((.5+sc/mx*8.5)*10)/10};
+const R1=n=>String(Math.round(n*10)/10).replace('.',LANG==='en'?'.':',');
+const power=()=>1+S.cl,pps=()=>S.mi*.5+rigRate(S.rig);
+const costCl=()=>Math.ceil(150*Math.pow(1.95,S.cl)),costMi=()=>Math.ceil(600*Math.pow(2,S.mi));
 const price=(k,t)=>CAT[k].it[t][1],nm=(k,t)=>CAT[k].it[t][0];
-const bal=t=>{t=tt(t).filter(x=>x>=0);return Math.max(...t)-Math.min(...t)<=1};
+const bal=t=>{t=t.filter(x=>x>=0).map(tr);return Math.max(...t)-Math.min(...t)<=1};
 const pcVal=t=>Math.round(t.reduce((a,x,i)=>a+(x>=0?CATS[i].it[x][1]:0),0)*1.15*(bal(t)?1.15:1));
-const pcCls=t=>{t=tt(t).filter(x=>x>=0);const a=t.reduce((x,y)=>x+y,0)/t.length;return a<.8?0:a<1.7?1:a<2.6?2:a<3.5?3:4};
-const metric=t=>{const v=k=>Math.max(0,tt(t)[CATS.findIndex(c=>c.k===k)]||0);const fps=Math.max(18,Math.round(28+v('gpu')*43+v('cpu')*17+v('ram')*5+(v('monitor')>=2?8:0)));const temp=Math.max(32,Math.min(99,Math.round(82-v('cool')*8-v('fan')*5-v('case')*2+v('gpu')*2)));const noise=Math.max(16,Math.min(75,Math.round(49-v('cool')*4-v('fan')*5-v('case')*2+v('gpu')*2)));return {fps,temp,noise};};
+const pcv=p=>Math.round(pcVal(p.t)*(p.rf?.93:1));
+const pcCls=t=>{t=t.filter(x=>x>=0).map(tr);const a=t.reduce((x,y)=>x+y,0)/t.length;return a<.8?0:a<1.7?1:a<2.6?2:a<3.5?3:4};
+const metric=t=>{const v=k=>tr(Math.max(0,t[CATS.findIndex(c=>c.k===k)]||0));const fps=Math.max(18,Math.round(28+v('gpu')*43+v('cpu')*17+v('ram')*5+(v('monitor')>=2?8:0)));const temp=Math.max(32,Math.min(99,Math.round(82-v('cool')*8-v('fan')*5-v('case')*2+v('gpu')*2)));const noise=Math.max(16,Math.min(75,Math.round(49-v('cool')*4-v('fan')*5-v('case')*2+v('gpu')*2)));return {fps,temp,noise};};
 const metricHTML=t=>{const z=metric(t);return `<div class="metric-grid"><div class="metric"><b>${z.fps}</b><small>FPS · игры</small></div><div class="metric"><b>${z.temp}°C</b><small>Температура</small></div><div class="metric"><b>${z.noise} дБ</b><small>Шум</small></div></div>`};
 const UC=[75,60,45,30],upFee=(k,t)=>Math.round(price(k,t+1)*.4);
 let tab='click';
@@ -585,11 +612,16 @@ function afford(){
   $('#u1').dataset.price=costCl();$('#u2').dataset.price=costMi();
   $('#u1').innerHTML=m(costCl());$('#u2').innerHTML=m(costMi());
   $('#l1').textContent='ур. '+S.cl;$('#l2').textContent='ур. '+S.mi;
-  $('#s1').textContent=power();$('#s2').textContent=pps();$('#ps').textContent=pps()+' в секунду';
+  $('#rigbtn').innerHTML=S.rig?'🖥️ +'+R1(rigRate(S.rig)):'🖥️ ПК';$('#rigtxt').textContent=S.rig?CLS[pcCls(S.rig.t)]+' ПК №'+S.rig.id+' майнит: +'+R1(rigRate(S.rig))+' в сек.':'Вставьте свою сборку: от 0,5 до 9 монет в сек.';
+  $('#s1').textContent=power();$('#s2').textContent=R1(pps());$('#ps').textContent=R1(pps())+' в секунду';
   $$('[data-price]').forEach(b=>b.disabled=S.c<+b.dataset.price);
 }
 $('#coin').innerHTML=BIG;
-$('#coin').addEventListener('pointerdown',e=>{
+const PTR=new Map();
+function tap(e){const now=Date.now();for(const[id,t]of PTR)if(now-t>1500)PTR.delete(id);if(PTR.size>=2&&!PTR.has(e.pointerId)){const c=$('#coin');c.classList.remove('deny');void c.offsetWidth;c.classList.add('deny');return false}PTR.set(e.pointerId,now);return true}
+['pointerup','pointercancel'].forEach(ev=>window.addEventListener(ev,e=>PTR.delete(e.pointerId)));
+function burst(e){for(let i=0;i<6;i++){const d=document.createElement('div'),a=Math.random()*Math.PI*2,r=40+Math.random()*50;d.className='pk';d.innerHTML=COIN(14);d.style.cssText=`left:${e.clientX-7}px;top:${e.clientY-7}px;--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r-30}px;--r:${rnd(360)}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),750)}}
+$('#coin').addEventListener('pointerdown',e=>{if(!tap(e))return;burst(e);
   const b=e.currentTarget;b.classList.remove('flip');void b.offsetWidth;b.classList.add('flip');
   const f=document.createElement('div');f.className='fx';f.textContent='+'+power();
   f.style.left=(e.clientX-14+rnd(30)-15)+'px';f.style.top=(e.clientY-30)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),900);
@@ -603,26 +635,37 @@ const closeSheet=()=>$('#sheet').classList.remove('on');
 document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.d){d.open?OP.add(d.dataset.d):OP.delete(d.dataset.d)}},true);
 document.addEventListener('click',e=>{
   if(e.target.id==='sheet')return closeSheet();
-  const t=e.target.closest('[data-tab],[data-up],[data-b],[data-slot],[data-sell],[data-market],[data-av],[data-avx],[data-avtab],[data-avbuy],[data-rfix],[data-mode],[data-gb],[data-gsell],[data-usel],[data-utgt],[data-umult],[data-uch],[data-ugo],[data-ufil],[data-si],[data-us],[data-upc],[data-close],#build');if(!t)return;
+  const t=e.target.closest('[data-tab],[data-up],[data-b],[data-slot],[data-sell],[data-market],[data-cfg],[data-skin],[data-lg],[data-av],[data-avx],[data-avtab],[data-avbuy],[data-rfix],[data-mode],[data-gb],[data-gsell],[data-usel],[data-utgt],[data-umult],[data-uch],[data-ugo],[data-ufil],[data-si],[data-us],[data-upc],[data-close],[data-trash],[data-rig],[data-pcedit],[data-avlist],[data-avcancel],#build');if(!t)return;
   const D=t.dataset;
   if(D.close!==undefined)return closeSheet();
   if(D.tab)return go(D.tab);
   if(D.si!==undefined){const it=SI[+D.si];if(it){closeSheet();it.fn()}return}
   if(D.up){const c=D.up==='cl'?costCl():costMi();if(S.c<c)return;S.c-=c;S[D.up]++;toast(D.up==='cl'?'Мышь улучшена':'Ферма расширена');afford();save();return}
-  if(D.b){const[k,i]=D.b.split(':'),p=buyP(price(k,+i));if(S.c<p)return;S.c-=p;S.stock[k][+i]++;afford();renderCon();toast('Куплено: '+nm(k,+i));save();return}
+  if(D.b){const[k,i]=D.b.split(':'),p=buyP(price(k,+i));if(S.c<p)return;S.c-=p;order({k:'part',c:k,t:+i},nm(k,+i));afford();renderCon();return}
   if(D.slot){const k=D.slot,items=[];
-    S.stock[k].forEach((n,i)=>{if(n>0)items.push({c:'t'+TR(k,i),h:`${ic(k,TR(k,i))}<span class="g">${nm(k,i)}<small style="display:block;color:var(--mut)">${spec(k,i)}</small></span>${bad(k,i)?'<span style="color:var(--red)">✕ не подходит</span>':''}<span>×${n}</span>`,fn:()=>{S.slots[k]=i;LP=k;renderCon()}})});
+    S.stock[k].forEach((n,i)=>{if(n>0)items.push({c:'t'+i,h:`${ic(k,i)}<span class="g">${nm(k,i)}<small style="display:block;color:var(--mut)">${spec(k,i)}</small></span>${bad(k,i)?'<span style="color:var(--red)">✕ не подходит</span>':''}<span>×${n}</span>`,fn:()=>{S.slots[k]=i;LP=k;renderCon()}})});
     if(S.slots[k]!=null)items.push({h:'<span class="g">Убрать из слота</span>',fn:()=>{delete S.slots[k];renderCon()}});
     sheet(CAT[k].n+': выберите деталь со склада',items);return}
   if(t.id==='build'){const sl=CATS.map(c=>S.slots[c.k]??-1);if(CATS.some((c,i)=>!c.opt&&sl[i]<0))return;if(compat(toT(sl)).length)return toast('Есть несовместимые детали',1);
     CATS.forEach((c,i)=>{if(sl[i]>=0)S.stock[c.k][sl[i]]--});S.pcs.push({id:S.nid++,t:sl});S.slots={};toast('Компьютер собран!');renderCon();save();return}
+  if(D.rig!==undefined){openRig();return}
+  if(D.trash!==undefined){trashList();return}
+  if(D.pcedit){pcEdit(D.pcedit);return}
+  if(D.avlist){const[k,oi]=D.avlist.split('|'),o=AVOPT[+oi],it=mine().find(x=>x.key===k);if(!it||!(S.won[k]>0))return;
+    takeItem(k,1);S.won[k]--;if(S.won[k]<=0)delete S.won[k];
+    S.sales.push({id:S.nid++,k,n:it.n,v:Math.round(it.p*o[0]*rr(.95,1.05)),at:Date.now()+(o[1]+rnd(o[2]-o[1]+1))*1000,by:SELL[rnd(SELL.length)][1]});
+    toast('Выставлено на Авито: '+it.n);save();afford();renderAv(1);return}
+  if(D.avcancel){const s=S.sales.find(x=>x.id==D.avcancel);if(!s)return;S.sales=S.sales.filter(x=>x!==s);giveItem(s.k);S.won[s.k]=(S.won[s.k]||0)+1;toast('Снято с продажи');save();renderAv(1);return}
+  if(D.cfg!==undefined){openCfg();return}
+  if(D.skin){THEME=D.skin;try{localStorage.setItem('pcg_theme',D.skin)}catch(e){}document.documentElement.dataset.theme=D.skin;$('#shb').innerHTML=cfgHTML();return}
+  if(D.lg){try{localStorage.setItem('pcg_lang',D.lg)}catch(e){}save();location.reload();return}
   if(D.av!==undefined){document.body.classList.add('avon');$('#avito').classList.add('on');renderAv();return}
-  if(D.avx!==undefined){document.body.classList.remove('avon');$('#avito').classList.remove('on');if(tab==='con')renderCon();return}
-  if(D.avtab){AV.tab=D.avtab;renderAv();return}
+  if(D.avx!==undefined){document.body.classList.remove('avon');$('#avito').classList.remove('on');if(!(tab==='upg'&&UP.spin))go(tab);return}
+  if(D.avtab){AV.tab=D.avtab;$('#avl').scrollTop=0;renderAv();return}
   if(D.avbuy){avBuy(+D.avbuy);return}
   if(D.rfix){const[rid,fid]=D.rfix.split(':'),r=S.rep.find(x=>x.id==rid);if(!r)return;const x=GS[r.sec].it[r.i],d=fdefs(r.sec,x).find(z=>z[0]===fid),cost=Math.round(x.p*d[2]),key=r.id+':'+fid;if(RUN[key]||S.c<cost)return;S.c-=cost;RUN[key]=Date.now()+d[3]*1000;afford();renderCon();setTimeout(()=>rfin(r.id,fid),d[3]*1000);return}
   if(D.mode){S.mode=D.mode;setMode();return}
-  if(D.gb){const[k,i]=D.gb.split(':'),x=GS[k].it[+i];const pp=buyP(x.p);if(S.c<pp)return;S.c-=pp;const g=S.goods[k]=S.goods[k]||{};g[i]=(g[i]||0)+1;afford();renderShop();toast('Куплено: '+x.n);save();return}
+  if(D.gb){const[k,i]=D.gb.split(':'),x=GS[k].it[+i];const pp=buyP(x.p);if(S.c<pp)return;S.c-=pp;order({k:'good',sec:k,i:+i},x.n);afford();renderShop();return}
   if(D.gsell){const o=S.og.find(x=>x.id==D.gsell);if(!o)return;const L=gElig(o);
     sheet('Что продать: '+GB[o.b].n,L.map(x=>({c:'t'+rar(x.x.p),h:`${ic(x.x.i||GS[x.s].ic,rar(x.x.p))}<span class="g">${x.n}</span><span class="p">${m(x.v)}</span>`,fn:()=>sellG(o,x)})));return}
   if(D.usel||D.utgt||D.umult||D.uch||D.ufil||D.ugo!==undefined){if(UP.spin)return;
@@ -635,7 +678,7 @@ document.addEventListener('click',e=>{
       catl().filter(x=>(UP.fil==='all'||x.g===UP.fil)&&x.p>s).forEach(x=>{if(!best||Math.abs(x.p-want)<Math.abs(best.p-want))best=x});
       if(!best)return toast('Нет подходящей цели',1);UP.tgt=best.key;UP.res=null}
     renderUpg();return}
-  if(D.market){const lv=+D.market,cost=+D.price;if(lv!==S.marketLevel+1||S.c<cost)return toast('Накопи монеты и открой предыдущую площадку',1);S.c-=cost;S.marketLevel=lv;S.offers=[];while(S.offers.length<4)S.offers.push(newOffer());S.og=[];['ph','con'].forEach(md=>{for(let i=0;i<4;i++)S.og.push(newGOffer(md))});toast('Площадка открыта: уровень '+lv);afford();renderSell();save();return}
+  if(D.market){const lv=+D.market,cost=+D.price;if(lv!==S.marketLevel+1||S.c<cost)return toast('Накопи монеты и открой предыдущую площадку',1);S.c-=cost;S.marketLevel=lv;S.offers=[];while(S.offers.length<7)S.offers.push(newOffer());S.og=[];['ph','con'].forEach(md=>{for(let i=0;i<7;i++)S.og.push(newGOffer(md))});toast('Площадка открыта: уровень '+lv);afford();renderSell();save();return}
   if(D.us){const[k,ti]=D.us.split(':'),t0=+ti,fee=upFee(k,t0);if(S.c<fee)return;S.c-=fee;
     let key='us:'+k+':'+t0,cls='no';
     if(Math.random()*100<UC[t0]){S.stock[k][t0]--;S.stock[k][t0+1]++;key='us:'+k+':'+(t0+1);cls='ok';toast('Успех! '+nm(k,t0+1))}
@@ -646,8 +689,37 @@ document.addEventListener('click',e=>{
     else{if(Math.random()<.3&&t0>0){p.t[i]--;toast('Деталь деградировала до '+nm(k,p.t[i]),1)}else toast('Неудача, деталь цела',1);renderUpg('up:'+id+':'+i,'no')}
     afford();save();return}
   if(D.sell){const o=S.offers.find(x=>x.id==D.sell);if(!o)return;
-    const L=elig(o);sheet('Что продать: '+BOTS[o.b].n,L.map(x=>({c:'t'+(x.k?TR(x.k,x.t):pcCls(x.pt)),h:`${x.k?ic(x.k,TR(x.k,x.t)):'🖥️'}<span class="g">${x.n}${x.pt?' · '+metric(x.pt).fps+' FPS / '+metric(x.pt).temp+'°C / '+metric(x.pt).noise+' дБ':''}</span><span class="p">${m(x.v)}</span>`,fn:()=>sellTo(o,x)})));return}
+    const L=elig(o);sheet('Что продать: '+BOTS[o.b].n,L.map(x=>({c:'t'+(x.t??pcCls(x.pt)),h:`${x.k?ic(x.k,x.t):'🖥️'}<span class="g">${x.n}${x.pt?' · '+metric(x.pt).fps+' FPS / '+metric(x.pt).temp+'°C / '+metric(x.pt).noise+' дБ':''}</span><span class="p">${m(x.v)}</span>`,fn:()=>sellTo(o,x)})));return}
 });
+function openRig(){const items=[];
+  if(S.rig)items.push({c:'t'+pcCls(S.rig.t),h:`🖥️<span class="g">Достать из майнинга: ${CLS[pcCls(S.rig.t)]} ПК №${S.rig.id}<small style="display:block;color:var(--mut)">сейчас +${R1(rigRate(S.rig))} в сек.</small></span>`,fn:()=>{S.pcs.push(S.rig);S.rig=null;toast('ПК возвращён в инвентарь');afford();save()}});
+  S.pcs.forEach(p=>items.push({c:'t'+pcCls(p.t),h:`🖥️<span class="g">${CLS[pcCls(p.t)]} ПК №${p.id}${p.rf?' · Рефаб':''}</span><span class="p">+${R1(rigRate(p))}/с</span>`,fn:()=>{S.pcs=S.pcs.filter(z=>z!==p);if(S.rig)S.pcs.push(S.rig);S.rig=p;toast('ПК запущен в майнинг: +'+R1(rigRate(p))+' в сек.');afford();save()}}));
+  sheet(S.pcs.length||S.rig?'Майнинг: выберите ПК':'Майнинг: сначала соберите ПК',items)}
+function trashCnt(k,i){return S.mode==='pc'?S.stock[k][i]:((S.goods[k]||{})[i]||0)}
+function trashList(){const items=[];
+  if(S.mode==='pc')CATS.forEach(c=>S.stock[c.k].forEach((n,t)=>{if(n>0)items.push({c:'t'+t,h:`${ic(c.k,t)}<span class="g">${nm(c.k,t)}<small style="display:block;color:var(--mut)">${c.n}</small></span><span>×${n}</span>`,fn:()=>trashAsk(c.k,t)})}));
+  else SECS.filter(s=>s.m===S.mode).forEach(s=>s.it.forEach((x,i)=>{const n=(S.goods[s.k]||{})[i]||0;if(n>0){const r=rar(x.p);items.push({c:'t'+r,h:`${ic(x.i||s.ic,r)}<span class="g">${x.n}<small style="display:block;color:var(--mut)">${s.n}</small></span><span>×${n}</span>`,fn:()=>trashAsk(s.k,i)})}}));
+  sheet('🗑️ Корзина: что удалить?',items)}
+function trashAsk(k,i){const n=trashCnt(k,i);if(n<=0)return trashList();
+  const name=S.mode==='pc'?nm(k,i):GS[k].it[i].n,del=q=>()=>{if(S.mode==='pc')S.stock[k][i]-=q;else S.goods[k][i]-=q;toast('Удалено: '+name+(q>1?' ×'+q:''));save();afford();if(tab==='con')renderCon();trashList()};
+  const items=[{c:'',h:'<span class="g">🗑️ Удалить 1 шт.</span>',fn:del(1)}];
+  if(n>1)items.push({c:'',h:'<span class="g">🗑️ Удалить все ×'+n+'</span>',fn:del(n)});
+  items.push({h:'<span class="g">← Отмена</span>',fn:trashList});
+  sheet('Удалить «'+name+'» навсегда?',items)}
+const trashBar=()=>'<div style="display:flex;justify-content:flex-end;margin-top:-4px"><button class="btn sm" data-trash>🗑️ Корзина</button></div>';
+function pcEdit(id){const p=S.pcs.find(x=>x.id==id);if(!p)return;
+  const items=CATS.map((c,i)=>{const t=p.t[i];return{c:t>=0?'t'+t:'',h:`${ic(c.k,Math.max(0,t))}<span class="g">${c.n}<small style="display:block;color:var(--mut)">${t>=0?nm(c.k,t):'пусто'}</small></span><span>›</span>`,fn:()=>pcPick(id,i)}});
+  items.push({h:'<span class="g">✓ Готово</span>',fn:()=>{}});
+  sheet('Изменить ПК №'+id+(p.rf?' · Рефаб':' · после замены станет «Рефаб»'),items)}
+function pcPick(id,i){const p=S.pcs.find(x=>x.id==id);if(!p)return;const c=CATS[i],k=c.k,cur=p.t[i],items=[];
+  S.stock[k].forEach((n,t)=>{if(n>0&&t!==cur){const T=toT(p.t);T[k]=t;const clash=compat(T).some(x=>x.a===k||x.b===k);
+    items.push({c:'t'+t,h:`${ic(k,t)}<span class="g">${nm(k,t)}<small style="display:block;color:var(--mut)">${spec(k,t)}</small></span>${clash?'<span style="color:var(--red)">✕ не подходит</span>':''}<span>×${n}</span>`,fn:()=>{if(clash){toast('Деталь несовместима с этим ПК',1);pcPick(id,i)}else pcSwap(id,i,t)}})}});
+  if(c.opt&&cur>=0)items.push({h:'<span class="g">Убрать деталь</span>',fn:()=>pcSwap(id,i,-1)});
+  items.push({h:'<span class="g">← Назад</span>',fn:()=>pcEdit(id)});
+  sheet(c.n+': замена со склада',items)}
+function pcSwap(id,i,nt){const p=S.pcs.find(x=>x.id==id);if(!p)return;const k=CATS[i].k,old=p.t[i];
+  if(nt>=0&&!(S.stock[k][nt]>0))return;if(old>=0)S.stock[k][old]++;if(nt>=0)S.stock[k][nt]--;
+  p.t[i]=nt;p.rf=1;toast(nt>=0?'Установлено: '+nm(k,nt)+' · ПК теперь «Рефаб»':'Деталь снята · ПК теперь «Рефаб»');save();if(tab==='inv')renderInv();pcEdit(id)}
 function sellTo(o,x){
   if(x.k){if(!(S.stock[x.k][x.t]>0))return;S.stock[x.k][x.t]--}else{const i=S.pcs.findIndex(p=>p.id===x.pc);if(i<0)return;S.pcs.splice(i,1)}
   const card=$('[data-offer="'+o.id+'"]');card&&card.classList.add('sold');
@@ -662,20 +734,20 @@ function go(n){tab=n;$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'
 function renderCon(){if(S.mode!=='pc')return renderShop();
   CATS.forEach(c=>{const s=S.slots[c.k];if(s!=null&&!(S.stock[c.k][s]>0))delete S.slots[c.k]});
   const sl=CATS.map(c=>S.slots[c.k]),ready=CATS.every(c=>c.opt||S.slots[c.k]!=null)&&!compat(toT(sl)).length;
-  let h='<h2>Сборка ПК</h2><div class="card">'+rigHTML()+'<div class="slots">'+CATS.map(c=>{const s=S.slots[c.k];
-    return `<button class="slot ${s!=null?'f t'+TR(c.k,s):''}" data-slot="${c.k}">${ic(c.k,s!=null?TR(c.k,s):0)}<div><small>${c.n}</small><b>${s!=null?nm(c.k,s):'Выбрать'}</b></div></button>`}).join('')+'</div>';
+  let h=trashBar()+'<h2>Сборка ПК</h2><div class="card">'+rigHTML()+'<div class="slots">'+CATS.map(c=>{const s=S.slots[c.k];
+    return `<button class="slot ${s!=null?'f t'+s:''}" data-slot="${c.k}">${ic(c.k,s??0)}<div><small>${c.n}</small><b>${s!=null?nm(c.k,s):'Выбрать'}</b></div></button>`}).join('')+'</div>';
   h+=`<div class="build"><small>${ready?CLS[pcCls(sl)]+' ПК · оценка '+m(pcVal(sl))+(bal(sl)?'<br>Баланс деталей: +15%':'<br>Класс деталей сильно разный: без бонуса'):'Нужны все основные детали (доп. слоты по желанию, они повышают цену).'}</small><button class="btn" id="build" ${ready?'':'disabled'}>Собрать</button></div></div><h2>Магазин деталей</h2>`;
-  CATS.forEach(c=>{h+=`<details data-d="s${c.k}" ${OP.has('s'+c.k)?'open':''}><summary>${ic(c.k,2)}${c.n}</summary><div class="shop">`+c.it.map((x,i)=>`<button class="buy t${x[2]}" data-b="${c.k}:${i}" data-price="${buyP(x[1])}">${thumb(ic(c.k,x[2]),x[0],CH[c.k])}<div><b>${x[0]}</b><span>${m(buyP(x[1]))}</span><small>${spec(c.k,i)?spec(c.k,i)+' · ':''}на складе: ${S.stock[c.k][i]}</small></div></button>`).join('')+'</div></details>'});
+  CATS.forEach(c=>{h+=`<details data-d="s${c.k}" ${OP.has('s'+c.k)?'open':''}><summary>${ic(c.k,2)}${c.n}</summary><div class="shop">`+c.it.map((x,i)=>`<button class="buy t${i}" data-b="${c.k}:${i}" data-price="${buyP(x[1])}">${thumb(ic(c.k,i),x[0],bh(x[0],CH[c.k]))}<div><b>${x[0]}</b><span>${m(buyP(x[1]))}</span><small>${spec(c.k,i)?spec(c.k,i)+' · ':''}на складе: ${S.stock[c.k][i]}</small></div></button>`).join('')+'</div></details>'});
   $('#p-con').innerHTML=h;afford();
 }
 /* upgrader */
 const UP={sel:{},tgt:null,coins:0,spin:false,res:null,fil:'all'};
 let CATL=null;
-const catl=()=>CATL||(CATL=[...CATS.flatMap(c=>c.it.map((x,t)=>({key:'p:'+c.k+':'+t,n:x[0],p:x[1],r:x[2],ic:thumb(ic(c.k,x[2]),x[0],CH[c.k]),g:'pc'}))),...SECS.flatMap(s=>s.it.map((x,i)=>{const r=rar(x.p);return{key:'g:'+s.k+':'+i,n:x.n,p:x.p,r,ic:thumb(ic(x.i||s.ic,r),x.n,HUES[x.b]||270),g:s.m}}))].sort((a,b)=>a.p-b.p));
+const catl=()=>CATL||(CATL=[...CATS.flatMap(c=>c.it.map((x,t)=>({key:'p:'+c.k+':'+t,n:x[0],p:x[1],r:t,ic:thumb(ic(c.k,t),x[0],bh(x[0],CH[c.k])),g:'pc'}))),...SECS.flatMap(s=>s.it.map((x,i)=>{const r=rar(x.p);return{key:'g:'+s.k+':'+i,n:x.n,p:x.p,r,ic:thumb(ic(x.i||s.ic,r),x.n,HUES[x.b]||270),g:s.m}}))].sort((a,b)=>a.p-b.p));
 function mine(){const L=[];
-  CATS.forEach(c=>c.it.forEach((x,t)=>{const n=S.stock[c.k][t];if(n>0)L.push({key:'p:'+c.k+':'+t,n:x[0],p:x[1],r:x[2],ic:thumb(ic(c.k,x[2]),x[0],CH[c.k]),c:n})}));
+  CATS.forEach(c=>c.it.forEach((x,t)=>{const n=S.stock[c.k][t];if(n>0)L.push({key:'p:'+c.k+':'+t,n:x[0],p:x[1],r:t,ic:thumb(ic(c.k,t),x[0],bh(x[0],CH[c.k])),c:n})}));
   SECS.forEach(s=>s.it.forEach((x,i)=>{const n=(S.goods[s.k]||{})[i]||0,r=rar(x.p);if(n>0)L.push({key:'g:'+s.k+':'+i,n:x.n,p:x.p,r,ic:thumb(ic(x.i||s.ic,r),x.n,HUES[x.b]||270),c:n})}));
-  S.pcs.forEach(p=>{const r=pcCls(p.t);L.push({key:'c:'+p.id,n:CLS[r]+' ПК №'+p.id,p:pcVal(p.t),r,ic:thumb(ic('case',r),'pc'+p.id,250),c:1})});
+  S.pcs.forEach(p=>{const r=pcCls(p.t);L.push({key:'c:'+p.id,n:CLS[r]+' ПК №'+p.id+(p.rf?' · Рефаб':''),p:pcv(p),r,ic:thumb(ic('case',r),'pc'+p.id,250),c:1})});
   return L.sort((a,b)=>b.p-a.p)}
 const upSum=L=>L.reduce((a,x)=>a+(UP.sel[x.key]||0)*x.p,0)+UP.coins;
 const upCh=(s,p)=>s<=0?0:Math.min(95,Math.max(1,s/p*94));
@@ -710,10 +782,10 @@ function doUp(){
   const p=$('#ptr');p.style.transition='none';p.style.transform='rotate(0deg)';void p.getBoundingClientRect();
   p.style.transition='transform 4.2s cubic-bezier(.12,.6,.1,1)';p.style.transform='rotate('+(360*6+th)+'deg)';
   $('[data-ugo]').disabled=true;
-  setTimeout(()=>{if(win)giveItem(t.key);UP.spin=false;UP.res={w:win,n:t.n};UP.sel={};UP.coins=0;UP.tgt=null;
+  setTimeout(()=>{if(win){giveItem(t.key);S.won[t.key]=(S.won[t.key]||0)+1}UP.spin=false;UP.res={w:win,n:t.n};UP.sel={};UP.coins=0;UP.tgt=null;
     toast(win?'Успех! Получено: '+t.n:'Не повезло, предметы сгорели',!win);save();afford();if(tab==='upg')renderUpg()},4400)}
 /* goods */
-function renderShop(){let h=repairHTML()+'<h2>Магазин новых устройств</h2>';
+function renderShop(){let h=trashBar()+repairHTML()+'<h2>Магазин новых устройств</h2>';
   SECS.filter(s=>s.m===S.mode).forEach(s=>{h+=`<details data-d="g${s.k}" ${OP.has('g'+s.k)?'open':''}><summary>${ic(s.ic,2)}${s.n}</summary><div class="shop">`+s.it.map((x,i)=>{const r=rar(x.p);return `<button class="buy t${r}" data-gb="${s.k}:${i}" data-price="${buyP(x.p)}">${thumb(ic(x.i||s.ic,r),x.n,HUES[x.b]||270)}<div><b>${x.n}</b><span>${m(buyP(x.p))}</span><small>${x.b} · на складе: ${(S.goods[s.k]||{})[i]||0}</small></div></button>`}).join('')+'</div></details>'});
   $('#p-con').innerHTML=h;afford()}
 function renderGInv(){let h='';
@@ -730,12 +802,409 @@ function sellG(o,x){const g=S.goods[x.s];if(!(g&&g[x.i]>0))return;g[x.i]--;
   setTimeout(()=>{S.og=S.og.filter(z=>z.id!==o.id);if(tab==='sell')renderGSell();save()},350)}
 function setMode(){$$('.modes button').forEach(b=>b.classList.toggle('on',b.dataset.mode===S.mode));const pc=S.mode==='pc';
   $('[data-tab=con]').innerHTML='<span>🛠️</span>Конструктор';go(tab);save()}
+/* delivery */
+function order(d,label){const t=5+rnd(6),now=Date.now();S.dq.push({id:S.nid++,d,l:label,st:now,eta:now+t*1000});toast('Заказ оформлен: '+label+' · доставка '+t+' с');dqUI();save()}
+function arrive(o){const d=o.d;
+  if(d.k==='part')S.stock[d.c][d.t]++;
+  else if(d.k==='good'){const g=S.goods[d.sec]=S.goods[d.sec]||{};g[d.i]=(g[d.i]||0)+1}
+  else if(d.k==='pc')S.pcs.push({id:S.nid++,t:d.t});
+  else S.rep.push({id:S.nid++,sec:d.sec,i:d.i,f:d.f.map(z=>({id:z,d:0}))})}
+function dqTick(){const now=Date.now();let ch=false;
+  S.dq=S.dq.filter(o=>{if(o.eta<=now){arrive(o);toast((o.d.k==='rep'?'Доставлено в мастерскую: ':'Доставлено: ')+o.l);ch=true;return false}return true});
+  if(ch){save();if(tab==='con')renderCon();if(tab==='inv')renderInv();if(tab==='upg'&&!UP.spin)renderUpg()}dqUI()}
+function dqUI(){const el=$('#dlv');if(!S.dq.length){el.classList.remove('on');return}el.classList.add('on');
+  const o=S.dq.reduce((a,b)=>a.eta<b.eta?a:b),left=Math.max(0,Math.ceil((o.eta-Date.now())/1000));
+  $('#dlt').textContent='Доставка: '+S.dq.length+' шт. · ближайшая через '+left+' с';$('#dbar').style.width=Math.min(100,(Date.now()-o.st)/(o.eta-o.st)*100)+'%'}
+/* settings + i18n */
+function cfgHTML(){const T=[['ny','🎄 Новогодняя'],['dark','🌙 Тёмная'],['light','☀️ Светлая']],Lg=[['ru','Русский'],['en','English']];
+  return `<h2 style="margin-top:4px">Тема</h2><div class="seg">${T.map(x=>`<button data-skin="${x[0]}" class="${THEME===x[0]?'on':''}">${x[1]}</button>`).join('')}</div><h2>Язык</h2><div class="seg">${Lg.map(x=>`<button data-lg="${x[0]}" class="${LANG===x[0]?'on':''}">${x[1]}</button>`).join('')}</div><div class="cfgf">Сгенерировано ИИ<br>PCgraderbot 2026 Права защищены*</div>`}
+function openCfg(){SI=[];$('#sht').textContent='Настройки';$('#shb').innerHTML=cfgHTML();$('#sheet').classList.add('on')}
+const DICT=`Кликер|Clicker
+Авито|Avito
+Конструктор|Builder
+Апгрейдер|Upgrader
+Инвентарь|Inventory
+Продажа|Sales
+Телефоны|Phones
+Консоли|Consoles
+Смартфоны|Smartphones
+Улучшения|Upgrades
+Игровая мышь|Gaming mouse
+Майнинг-ферма|Mining farm
++0,5 PC COIN в секунду|+0.5 PC COIN per second
++1 PC COIN за клик|+1 PC COIN per click
+в секунду|per second
+за клик|per click
+Сборка ПК|PC build
+Магазин деталей|Parts shop
+Магазин новых устройств|New devices shop
+Магазин готовых устройств|Ready devices shop
+Мастерская|Workshop
+Собрать|Assemble
+Убрать из слота|Remove from slot
+Выбрать|Choose
+: выберите деталь со склада|: pick a part from stock
+Нужны все основные детали (доп. слоты по желанию, они повышают цену).|All main parts are required (extra slots are optional and raise the price).
+Монеты|Coins
+Добавить монеты|Add coins
++ монеты|+ coins
+Вы отдаёте|You give
+Цель|Target
+Не выбрана|Not selected
+Мои предметы ·|My items ·
+Выбор цели|Choose target
+Все|All
+Детали ПК|PC parts
+Готовые ПК|Built PCs
+Сломанные|Broken
+Покупатели|Buyers
+Купить|Buy
+Закрыть|Close
+Ничего нет|Nothing here
+Компьютеры|Computers
+Детали на складе|Parts in stock
+Склад пуст. Загляните в магазин во вкладке «Конструктор».|Stock is empty. Visit the shop in the Builder tab.
+Собранных компьютеров нет. Соберите ПК во вкладке «Конструктор».|No built PCs yet. Build one in the Builder tab.
+Пока пусто. Загляните в магазин.|Empty for now. Check the shop.
+Пока пусто. Купите предметы в магазине.|Empty for now. Buy items in the shop.
+Пока пусто. Боты скоро выложат новое.|Empty for now. Bots will post new listings soon.
+Покупатели подтягиваются…|Buyers are on their way…
+Оценка:|Value:
+ПК №|PC #
+ПК, готовый|PC, built
+ПК|PC
+Офисный|Office
+Домашний|Home
+Игровой|Gaming
+Профи|Pro
+Монстр|Monster
+Мышь улучшена|Mouse upgraded
+Ферма расширена|Farm expanded
+Компьютер собран!|PC assembled!
+Есть несовместимые детали|There are incompatible parts
+Куплено:|Bought:
+Куплено|Bought
+Открыто|Open
+Продано: +|Sold: +
+Успех! Получено:|Success! Got:
+Успех!|Success!
+Не повезло, предметы сгорели|Unlucky, the items are gone
+Выберите предметы и цель|Pick items and a target
+Выберите предметы или добавьте монеты|Pick items or add coins
+Цель должна стоить дороже|The target must cost more
+Нет подходящей цели|No suitable target
+выберите цель|choose a target
+очень низкий шанс|very low chance
+низкий шанс|low chance
+средний шанс|medium chance
+высокий шанс|high chance
+Уже купили до вас|Someone bought it before you
+. Отвезли в мастерскую|. Sent to the workshop
+Починено:|Fixed:
+Не вышло:|Failed:
+. Попробуйте ещё раз|. Try again
+Восстановлено:|Restored:
+— на складе!|— in stock!
+✓ починено|✓ fixed
+✓ Установленные детали совместимы|✓ Installed parts are compatible
+Открыть Авито|Open Avito
+Цена в рабочем состоянии:|Price when working:
+Ремонт около|Repair about
+Разбит экран|Broken screen
+Не держит заряд: замена батареи|Battery drains: replace battery
+Сломан разъём зарядки|Broken charging port
+Разбита камера|Broken camera
+Залит жидкостью: чистка платы|Liquid damage: board cleaning
+Не включается: ремонт платы|Won’t turn on: board repair
+Перегрев: термопаста и кулер|Overheating: thermal paste and cooler
+Не читает диски: замена привода|Won’t read discs: replace drive
+Дрейф стика|Stick drift
+Сломан HDMI-порт|Broken HDMI port
+Не включается: блок питания|Won’t turn on: power supply
+Артефакты: реболл платы|Artifacts: board reball
+Требует ремонта|Needs repair
+· не работает|· not working
+Охват: уровень|Reach: level
+Текущий охват: уровень|Current reach: level
+Площадка открыта: уровень|Platform unlocked: level
+/5 · общий для всех режимов|/5 · shared by all modes
+Карточки товара и площадки|Listings and platforms
+Площадки общие для ПК, смартфонов и консолей: купили охват в одном режиме, он работает во всех. Чем выше уровень, тем больше и разнообразнее покупатели.|Platforms are shared by PC, phones and consoles: reach bought in one mode works in all of them. The higher the level, the more varied the buyers.
+Расклейки по подъездам|Flyers in hallways
+Бабушки · низкие требования|Grandmas · low demands
+Знакомые|Friends
+Школьники|Schoolkids
+Геймеры и майнеры|Gamers and miners
+Высокие требования|High demands
+Поставщик с завода|Factory supplier
+Скидка 15% на все закупки и заказы от корпораций|15% off all purchases and corporate orders
+Накопи монеты и открой предыдущую площадку|Save coins and unlock the previous platform
+WB и Ozon|WB and Ozon
+Что продать:|What to sell:
+Деталь:|Part:
+Процессор|Processor
+Материнская плата|Motherboard
+Видеокарта|Graphics card
+Оперативная память|Memory
+Накопитель|Storage
+Блок питания|Power supply
+Охлаждение|Cooling
+Корпусные вентиляторы|Case fans
+Корпус|Case
+Монитор|Monitor
+Звук|Audio
+Периферия|Peripherals
+Доп. накопитель|Extra storage
+Wi‑Fi адаптер|Wi‑Fi adapter
+RGB-подсветка|RGB lighting
+ИБП|UPS
+Веб-камера|Webcam
+Чехлы и аксессуары|Cases and accessories
+Геймпады и аксессуары|Gamepads and accessories
+Игры|Games
+Универсальный|Universal
+Мульти|Multi
+Сокет процессора|CPU socket
+ATX-плата не влезет в мини-корпус|An ATX board won’t fit a mini case
+Кулер слишком большой для этого корпуса|The cooler is too big for this case
+Видеокарта не поместится в корпус|The graphics card won’t fit in the case
+Баланс деталей: +15%|Part balance: +15%
+Класс деталей сильно разный: без бонуса|Part classes differ a lot: no bonus
+БП|PSU
+только mATX|mATX only
+низкий|low
+средний|medium
+крупный|large
+на складе:|in stock:
+сбалансирован|balanced
+перекос|unbalanced
+Температура|Temperature
+Шум|Noise
+FPS · игры|FPS · games
+Настройки|Settings
+Тема|Theme
+Язык|Language
+🎄 Новогодняя|🎄 New Year
+🌙 Тёмная|🌙 Dark
+☀️ Светлая|☀️ Light
+Доставлено в мастерскую:|Delivered to the workshop:
+Доставлено:|Delivered:
+Вася-геймер|Vasya the Gamer
+Бабушка Зина|Grandma Zina
+Бабушка Нина|Grandma Nina
+Школьник Егор|Schoolboy Egor
+Дедушка Борис|Grandpa Boris
+Студент Лёша|Student Lyosha
+Киберспортсмен Дэн|Esports Den
+Музыкант Рома|Musician Roma
+Монтажёр Миша|Video editor Misha
+Стример Макс|Streamer Max
+Стример Яна|Streamer Yana
+Дизайнер Алиса|Designer Alice
+Директор Палыч|Director Palych
+Майнер Кирилл|Miner Kirill
+Блогер Лиза|Blogger Liza
+Хозяйка Тамара|Housewife Tamara
+Учитель Андрей|Teacher Andrey
+Бухгалтер Светлана|Accountant Svetlana
+Ретро-фанат Паша|Retro fan Pasha
+Моддер Кирилл|Modder Kirill
+Сисадмин Олег|Sysadmin Oleg
+Видеоблогер Юля|Video blogger Yulia
+Владелец студии Эдуард|Studio owner Eduard
+Закупщик завода|Factory buyer
+Госзакупки|Gov procurement
+Школьница Катя|Schoolgirl Katya
+Дядя Вова|Uncle Vova
+Менеджер Артур|Manager Artur
+Фанат Mi Серёга|Mi fan Seryoga
+Тиктокерша Вика|TikToker Vika
+Продавец Рустам|Seller Rustam
+Спортсмен Лёва|Athlete Lyova
+Таксист Ашот|Taxi driver Ashot
+Коллекционер Глеб|Collector Gleb
+Оптовик Шамиль|Wholesaler Shamil
+Геймер Дима|Gamer Dima
+Фанат Xbox Паша|Xbox fan Pasha
+Папа Игорь|Dad Igor
+Ретро-коллекционер Семён|Retro collector Semyon
+Файтер Тагир|Fighter Tagir
+Ролевик Артур|RPG fan Artur
+Болельщик Ваня|Football fan Vanya
+Мама Оля|Mom Olya
+Гонщик Слава|Racer Slava
+Киберспортсменка Аня|Esports player Anya
+Дядя Коля|Uncle Kolya
+Сеть GameLand|GameLand chain
+Сергей М.|Sergey M.
+Ирина К.|Irina K.
+Артём, срочно|Artyom, urgent
+Михалыч|Mikhalych
+Дима Студент|Dima the Student
+Ольга, магазин|Olga, shop
+Пётр, айтишник|Pyotr, IT guy
+ТехноОпт|TechnoOpt
+Игорь П.|Igor P.
+Настя|Nastya
+Главное — чтобы не гудел и включался быстро.|Just no noise and a fast boot.
+Для учёбы, браузера и иногда игр.|For study, browsing and some games.
+Нужен тихий компьютер для Одноклассников и сериалов.|A quiet PC for social sites and TV shows.
+Нужен надёжный и презентабельный офисный ПК.|A reliable, presentable office PC.
+Нужны мощные видеокарты и надёжное охлаждение.|Powerful graphics cards and solid cooling.
+Нужны стабильный FPS и быстрый монитор.|Stable FPS and a fast monitor.
+Монтаж 4K, быстрый диск и мощный процессор.|4K editing, a fast drive and a strong CPU.
+Рендер, графика и большие проекты без тормозов.|Rendering, graphics and big projects without lag.
+Стримлю, играю и записываю видео одновременно.|I stream, play and record video at once.
+Тихая система для записи и обработки звука.|A quiet system for recording and audio work.
+Хочу играть после школы, бюджет ограничен.|I want to play after school, tight budget.
+Чтобы тянуло всё на высоких настройках!|Must run everything on high settings!
+Тихий ПК для рецептов и видеозвонков с внуками.|A quiet PC for recipes and video calls with grandkids.
+Для школы: недорогой и тихий, с вебкой.|For school: cheap and quiet, with a webcam.
+Чтобы свет моргнул, а отчёт не пропал, нужен ИБП!|So a power blip doesn’t kill my report, I need a UPS!
+Нужен второй диск под сотни игр и тихий кулер.|A second drive for hundreds of games and a quiet cooler.
+Хочу, чтобы сборка светилась как ёлка!|I want the build to glow like a Christmas tree!
+Надёжность прежде всего: ИБП, второй диск и Wi‑Fi.|Reliability first: UPS, a second drive and Wi‑Fi.
+Нужна камера, свет и мощный ПК для эфиров.|A camera, lighting and a strong PC for streams.
+Беру топовые сборки без компромиссов.|I take top builds, no compromises.
+Беру партию топовых станций для конструкторского бюро.|A batch of top workstations for the design bureau.
+Нужна надёжная станция: ИБП и второй диск обязательны.|A reliable workstation: UPS and a second drive required.
+Нужны мощные видеокарты и надёжное охлаждение.|Powerful graphics cards and solid cooling.
+Хочу айфон, как у всех подружек!|I want an iPhone like all my friends!
+Мне самсунг. Экран побольше, шрифт покрупнее.|A Samsung for me. Bigger screen, bigger font.
+Что-нибудь простенькое, лишь бы звонило.|Something simple, as long as it makes calls.
+Камера должна быть топ, иначе подписчики уйдут.|The camera must be top, or my followers leave.
+Нужен флагман для работы, ниже не беру.|A flagship for work, nothing lower.
+Только Xiaomi! Отличный экран за свою цену.|Xiaomi only! Great screen for the price.
+Хочу Vivo с красивой селфи-камерой.|I want a Vivo with a nice selfie camera.
+Беру чехлы и стёкла оптом, только ходовые.|I buy cases and protectors in bulk, only popular ones.
+Нужны наушники для пробежек или умные часы.|Earbuds for running, or a smartwatch.
+Зарядки, кабели, павербанки. Всё пригодится в смену.|Chargers, cables, power banks. All useful on a shift.
+Только Apple-аксессуары! MagSafe и AirPods.|Apple accessories only! MagSafe and AirPods.
+Хочу PlayStation, и желательно новую.|I want a PlayStation, preferably a new one.
+Только Xbox. Game Pass — наше всё.|Xbox only. Game Pass is everything.
+Для детей и поездок. Nintendo!|For kids and trips. Nintendo!
+Люблю старые консоли с душой, и недорого.|I love old consoles with soul, and cheap.
+Ищу Mortal Kombat, хоть какую часть!|Looking for Mortal Kombat, any part!
+Хочу GTA 6 в день релиза!|I want GTA 6 on release day!
+Нужна огромная RPG на сто часов.|A huge 100-hour RPG.
+EA FC, и только свежий!|EA FC, and only the latest!
+Ребёнку: что-нибудь доброе и без жести, на Nintendo.|For my kid: something kind and gentle, on Nintendo.
+Хочу гонки: Forza или Gran Turismo.|I want racing: Forza or Gran Turismo.
+Нужен геймпад и аксессуары к консоли.|A gamepad and console accessories.
+Племяннику на день рождения, любую игру подешевле.|A birthday gift for my nephew, any cheaper game.
+Беру флагманы партиями для сети салонов.|I buy flagships in batches for a chain of stores.
+Закупаем консоли и хиты для всех магазинов сети.|We stock consoles and hits for all our stores.
+Защитное стекло|Screen protector
+Кабель USB-C|USB-C cable
+Силиконовый чехол|Silicone case
+Прозрачный чехол iPhone|Clear iPhone case
+Проводные наушники|Wired earbuds
+Чехол-книжка Samsung|Samsung folio case
+Чехол Xiaomi Premium|Xiaomi Premium case
+Чехол MagSafe|MagSafe case
+Зарядка|Charger
+Беспроводная MagSafe|MagSafe wireless charger
+Зарядная станция|Charging dock
+Гарнитура Pulse 3D|Pulse 3D headset
+Карта памяти|Memory card
+Joy-Con пара|Joy-Con pair
+Офисный мини|Office mini
+Боксовый кулер|Stock cooler
+Кулер Intel Stock|Intel Stock cooler
+Кулер AMD Wraith|AMD Wraith cooler
+Двойная башня|Dual tower
+Башня|Tower
+СЖО|AIO
+Стеклянный белый|Glass white
+Стеклянный чёрный|Glass black
+Стеклянный|Glass
+белый|white
+сетка|mesh
+кубик|cube
+Аквариум|Aquarium
+вентиляторов|fans
+вентилятора|fans
+вентилятор|fan
+Вентилятор|Fan
+Комплект|Set
+Обычные колонки|Basic speakers
+Колонки|Speakers
+Игровая гарнитура|Gaming headset
+Студийные наушники|Studio headphones
+Студийные|Studio
+Наушники-вкладыши|Earbuds
+Наушники|Headphones
+Премиум аудиосистема|Premium audio system
+Аудиосистема|Audio system
+система|system
+Гарнитура|Headset
+Офисный набор|Office set
+Игровая клавиатура|Gaming keyboard
+Механика|Mechanical
+Беспроводной набор|Wireless set
+комплект|kit
+Премиум|Premium
+Набор|Set
+набор|set
+Клавиатура|Keyboard
+Мышь игровая|Gaming mouse
+Мышь|Mouse
+б/у|used
+Онлайн|Online
+Светодиодная лента|LED strip
+Светодиод|LED
+Лента|Strip
+ленты|strips
+Умная подсветка|Smart lighting
+Подсветка|Lighting
+контроллер|controller
+камера|camera
+с автофокусом|with autofocus
+со стабилизацией|with stabilization
+Требует|Requires
+Нет|No
+Назад|Back
+Установлено|Installed
+Сгенерировано ИИ|AI-generated
+Права защищены|All rights reserved
+Корзина|Trash
+Рефаб|Refurb
+Изменить комплектующие|Edit parts
+Готово|Done
+Достать из майнинга|Remove from mining
+Вставьте свою сборку: от 0,5 до 9 монет в сек.|Insert your build: 0.5 to 9 coins per sec.
+Выбито в апгрейдере|Won in the upgrader
+На продаже|For sale
+Снять с продажи|Take down
+Быстро|Fast
+По рынку|Market price
+Дорого|Premium
+Рыночная цена|Market price`;
+const RULES=[[/Установлено (\d+) из (\d+) основных деталей\. Пунктир: куплено, ждёт установки\. Бледный контур: ещё не куплено\./g,'Installed $1 of $2 main parts. Dashed: bought, waiting to be installed. Faint outline: not bought yet.'],
+[/Нет устройств в ремонте\. Купите сломанный (телефон|консоль) на Авито со скидкой, почините и продайте\./g,(m,a)=>'No devices in repair. Buy a broken '+(a==='телефон'?'phone':'console')+' on Avito at a discount, fix it and sell it.'],
+[/Доставка: (\d+) шт\. · ближайшая через (\d+) с/g,'Delivery: $1 pcs · next in $2 s'],[/Заказ оформлен: (.+) · доставка (\d+) с/g,'Order placed: $1 · delivery $2 s'],
+[/Сокет процессора (\S+) не подходит к плате (\S+)/g,'CPU socket $1 doesn’t fit the $2 board'],[/Память DDR(\d) не подходит к плате DDR(\d)/g,'DDR$1 memory doesn’t fit the DDR$2 board'],
+[/Блок питания слабоват: нужно от (\d+) Вт/g,'Power supply is too weak: need at least $1 W'],[/Осталось (\d+) с/g,'Left $1 s'],[/шанс (\d+)% · (\d+) с/g,'chance $1% · $2 s'],
+[/ур\. (\d+)/g,'lv. $1'],[/(\d+) деталей · /g,'$1 parts · '],[/(\d+) шт\./g,'$1 pcs'],[/Ремонт около (\d+)/g,'Repair about $1'],
+[/(\d)\s?Вт·ч/g,'$1 Wh'],[/(\d)\s?мА·ч/g,'$1 mAh'],[/(\d)\s?ГБ/g,'$1 GB'],[/(\d)\s?ТБ/g,'$1 TB'],[/(\d)\s?Вт/g,'$1 W'],[/(\d)\s?Гц/g,'$1 Hz'],[/(\d)\s?мм/g,'$1 mm'],[/(\d)\s?ВА/g,'$1 VA'],[/(\d)\s?дБ/g,'$1 dB'],[/(\d)\s?Мп/g,'$1 MP'],
+[/(?<![А-Яа-яЁё])от (?=[A-Z0-9])/g,'from '],[/\bРендер/g,'Render']];
+let I18N=null;
+function buildI18N(){const M=new Map();DICT.split('\n').forEach(l=>{const i=l.indexOf('|');if(i>0)M.set(l.slice(0,i),l.slice(i+1))});
+  I18N={M,RE:new RegExp([...M.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g')}}
+function tx(s){if(!/[А-Яа-яЁё]/.test(s))return s;for(const[r,f]of RULES)s=s.replace(r,f);return s.replace(I18N.RE,k=>I18N.M.get(k))}
+function trNode(n){const f=x=>{const v=x.nodeValue,t=tx(v);if(t!==v)x.nodeValue=t};if(n.nodeType===3)f(n);else if(n.nodeType===1&&n.tagName!=='SCRIPT'&&n.tagName!=='STYLE'){const w=document.createTreeWalker(n,4);let x;while(x=w.nextNode())f(x)}}
+function initI18N(){
+  const sn=$('#snow'),fr=document.createDocumentFragment();for(let i=0;i<170;i++){const f=document.createElement('i');f.style.cssText=`left:${rnd(100)}%;--s:${2+rnd(7)}px;--d:${7+rnd(13)}s;--l:-${rnd(20)}s;--x:${rnd(90)-45}px;--o:${(.35+Math.random()*.6).toFixed(2)}`;fr.appendChild(f)}sn.appendChild(fr);
+  if(LANG!=='en')return;
+  buildI18N();document.documentElement.lang='en';const q=new Set();let sch=0;
+  new MutationObserver(ms=>{ms.forEach(m=>{if(m.type==='characterData')q.add(m.target);else m.addedNodes.forEach(n=>q.add(n))});if(!sch){sch=1;requestAnimationFrame(()=>{sch=0;const a=[...q];q.clear();a.forEach(trNode)})}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+  trNode(document.body)}
 /* inventory */
 function renderInv(){if(S.mode!=='pc')return renderGInv();
   let h='<h2>Компьютеры</h2>';
-  h+=S.pcs.length?S.pcs.slice().reverse().map(p=>`<div class="card pc"><h3>${CLS[pcCls(p.t)]} ПК №${p.id}<span class="badge ${bal(p.t)?'':'w'}">${bal(p.t)?'сбалансирован':'перекос'}</span></h3><div class="pcg">${p.t.map((t,i)=>t<0?'':`<div class="t${CATS[i].it[t][2]}">${ic(CATS[i].k,CATS[i].it[t][2],1)}${nm(CATS[i].k,t)}</div>`).join('')}</div><div class="v">Оценка: ${m(pcVal(p.t))}</div>${metricHTML(p.t)}</div>`).join(''):'<div class="empty">Собранных компьютеров нет. Соберите ПК во вкладке «Конструктор».</div>';
+  h+=S.pcs.length?S.pcs.slice().reverse().map(p=>`<div class="card pc"><h3>${CLS[pcCls(p.t)]} ПК №${p.id}${p.rf?'<span class="badge rf">Рефаб</span>':''}<span class="badge ${bal(p.t)?'':'w'}">${bal(p.t)?'сбалансирован':'перекос'}</span></h3><div class="pcg">${p.t.map((t,i)=>t<0?'':`<div class="t${t}">${ic(CATS[i].k,t,1)}${nm(CATS[i].k,t)}</div>`).join('')}</div><div class="v">Оценка: ${m(pcv(p))}${p.rf?' <small style="color:var(--mut)">(Рефаб −7%)</small>':''}</div>${metricHTML(p.t)}<div style="margin-top:8px"><button class="btn sm" data-pcedit="${p.id}">🔧 Изменить комплектующие</button></div></div>`).join(''):'<div class="empty">Собранных компьютеров нет. Соберите ПК во вкладке «Конструктор».</div>';
   h+='<h2>Детали на складе</h2>';let rows='';
-  CATS.forEach(c=>c.it.forEach((x,i)=>{const n=S.stock[c.k][i];if(n>0)rows+=`<div class="row t${x[2]}">${thumb(ic(c.k,x[2]),x[0],CH[c.k])}<span class="nm">${x[0]}</span><span class="cnt">×${n}</span></div>`}));
+  CATS.forEach(c=>c.it.forEach((x,i)=>{const n=S.stock[c.k][i];if(n>0)rows+=`<div class="row t${i}">${thumb(ic(c.k,i),x[0],bh(x[0],CH[c.k]))}<span class="nm">${x[0]}</span><span class="cnt">×${n}</span></div>`}));
   h+=rows?`<div class="card">${rows}</div>`:'<div class="empty">Склад пуст. Загляните в магазин во вкладке «Конструктор».</div>';
   $('#p-inv').innerHTML=h;
 }
@@ -763,15 +1232,29 @@ const BOTS=[
  {e:'🏢',n:'Владелец студии Эдуард',q:'Беру топовые сборки без компромиссов.',r:{cpu:4,gpu:4,ram:4,ssd:4,ups:3,hdd:3},pm:[1.3,1.65],pc:['gpu','cpu','ups'],qm:[1.1,1.4],level:4},
  {e:'🏭',n:'Закупщик завода',q:'Беру партию топовых станций для конструкторского бюро.',r:{cpu:4,gpu:4,ram:4,ssd:4,psu:3,cool:3,temp:68},pm:[1.45,1.8],pc:['cpu','gpu','psu'],qm:[1.15,1.45],level:5},
  {e:'🏛️',n:'Госзакупки',q:'Нужна надёжная станция: ИБП и второй диск обязательны.',r:{cpu:3,ram:3,ssd:3,ups:3,hdd:3,noise:42},pm:[1.35,1.7],pc:['ups','hdd','ssd'],qm:[1.1,1.4],level:5},
- {e:'🎙️',n:'Подкастер Лёша',q:'Нужен микрофон, звуковая карта и тихий ПК.',r:{mic:2,sound:2,cpu:2,noise:50},pm:[1.05,1.3],pc:['mic','sound'],qm:[1,1.2],level:2},
- {e:'📺',n:'Стример Ника',q:'Захват картинки, микрофон и мощное железо!',r:{cap:2,mic:2,gpu:3,chair:2},pm:[1.15,1.45],pc:['cap','mic','chair'],qm:[1.05,1.3],level:3}
+ {e:'🧑‍🔧',n:'Автослесарь Гена',q:'Для гаража: диагностика и чертежи, лишь бы не вис.',r:{cpu:1,ram:1,noise:62},pm:[.95,1.1],pc:['ssd','ram'],qm:[.9,1.05],level:1},
+ {e:'👨‍🍳',n:'Повар Рафик',q:'Для кассы и заказов: быстрый диск и ничего лишнего.',r:{ssd:1,ram:1},pm:[.95,1.12],pc:['ssd','ram','psu'],qm:[.9,1.05],level:1},
+ {e:'🧑‍🌾',n:'Фермер Макар',q:'Нужен неубиваемый ПК для учёта урожая.',r:{psu:1,case:1,noise:58},pm:[.95,1.1],pc:['psu','case'],qm:[.9,1.05],level:1},
+ {e:'🧓',n:'Тётя Люда',q:'Внуку на учёбу: недорого и с камерой.',r:{cam:1,ram:1},pm:[.95,1.1],pc:['cam','wifi'],qm:[.9,1.05],level:1},
+ {e:'📚',n:'Библиотекарь Роза',q:'Тихий ПК для каталога и сканера.',r:{ssd:1,noise:48,temp:85},pm:[.98,1.12],pc:['cool','fan'],qm:[.92,1.06],level:2},
+ {e:'🧑‍⚖️',n:'Юрист Анатолий',q:'Для документов: надёжный ПК и ИБП обязательно.',r:{cpu:1,ram:2,ups:1},pm:[1,1.2],pc:['ups','ram'],qm:[.95,1.1],level:2},
+ {e:'🎻',n:'Композитор Эрик',q:'Нужна тишина и мощь для записи оркестра.',r:{cpu:3,ram:3,ssd:2,noise:38},pm:[1.12,1.38],pc:['cool','audio','ram'],qm:[1,1.2],level:3},
+ {e:'🎲',n:'Геймдизайнер Тимур',q:'Собираю прототипы игр: нужен мощный универсал.',r:{cpu:3,gpu:2,ram:3,fps:120},pm:[1.12,1.38],pc:['cpu','gpu','ram'],qm:[1.02,1.22],level:3},
+ {e:'🏗️',n:'Архитектор Ольга',q:'3D-модели зданий: видеокарта и память помощнее.',r:{gpu:3,ram:3,cpu:2,temp:75},pm:[1.14,1.4],pc:['gpu','ram','monitor'],qm:[1.04,1.25],level:3},
+ {e:'🔬',n:'Учёный Сергей',q:'Расчёты и моделирование: много памяти и ядер.',r:{cpu:4,ram:4,ssd:3,psu:3},pm:[1.2,1.5],pc:['cpu','ram','ssd'],qm:[1.08,1.3],level:4},
+ {e:'🎬',n:'Режиссёр Андрей',q:'Монтаж фильма в 4K: мощный ПК и яркий монитор.',r:{cpu:4,gpu:3,ssd:4,monitor:3,ram:3},pm:[1.22,1.52],pc:['monitor','ssd','gpu'],qm:[1.08,1.3],level:4},
+ {e:'🤖',n:'ИИ-инженер Влад',q:'Обучаю нейросети: самые мощные видеокарты!',r:{gpu:4,cpu:3,ram:4,psu:4,temp:70},pm:[1.25,1.58],pc:['gpu','psu','ram'],qm:[1.1,1.38],level:4},
+ {e:'🏥',n:'Клиника «Здоровье»',q:'Закупаем ПК для кабинетов: надёжность и ИБП.',r:{cpu:2,ram:2,ssd:2,ups:2,noise:44},pm:[1.2,1.5],pc:['ups','ssd','ram'],qm:[1.05,1.28],level:4},
+ {e:'🧑‍🚀',n:'Космонавт Юрий',q:'Топовый ПК для симулятора полётов!',r:{cpu:3,gpu:4,monitor:3,fps:200},pm:[1.3,1.6],pc:['gpu','monitor','cpu'],qm:[1.1,1.35],level:4},
+ {e:'🛰️',n:'Дата-центр Север',q:'Беру топовые узлы партией, цена не проблема.',r:{cpu:4,gpu:4,ram:4,ssd:4,psu:4,cool:4,temp:65},pm:[1.5,1.9],pc:['cpu','gpu','psu'],qm:[1.18,1.5],level:5},
+ {e:'🎓',n:'Университет ИТ',q:'Оснащаем компьютерный класс: ИБП и Wi‑Fi обязательны.',r:{cpu:3,ram:3,ssd:3,ups:3,wifi:2,noise:44},pm:[1.4,1.75],pc:['ups','wifi','ssd'],qm:[1.12,1.42],level:5}
 ];
 function newOffer(){const pool=BOTS.map((b,i)=>({b,i})).filter(x=>x.b.level<=S.marketLevel);const pick=pool[rnd(pool.length)],bi=pick.i,b=pick.b,id=S.nid++,exp=Date.now()+(75+rnd(66))*1000;if(Math.random()<.58)return{id,b:bi,w:'pc',req:{...b.r},m:rr(...b.pm),exp};const k=b.pc[rnd(b.pc.length)],maxTier=b.level===1?1:b.level===2?2:4;return{id,b:bi,w:'part',req:{[k]:Math.min(maxTier,1+rnd(maxTier))},m:rr(...b.qm),exp};}
-function elig(o){const L=[];if(o.w==='pc')S.pcs.forEach(p=>{const z=metric(p.t),ok=CATS.every((c,i)=>o.req[c.k]==null||tt(p.t)[i]>=o.req[c.k])&&(o.req.fps==null||z.fps>=o.req.fps)&&(o.req.temp==null||z.temp<=o.req.temp)&&(o.req.noise==null||z.noise<=o.req.noise);if(ok)L.push({v:Math.round(pcVal(p.t)*o.m),n:CLS[pcCls(p.t)]+' ПК №'+p.id,pc:p.id,pt:p.t});});else{const k=Object.keys(o.req).find(k=>CAT[k]);if(k)S.stock[k].forEach((n,t)=>{if(n>0&&TR(k,t)>=o.req[k])L.push({v:Math.round(price(k,t)*o.m),n:nm(k,t)+' ×'+n,k,t})});}return L;}
+function elig(o){const L=[];if(o.w==='pc')S.pcs.forEach(p=>{const z=metric(p.t),ok=CATS.every((c,i)=>o.req[c.k]==null||tr(p.t[i])>=o.req[c.k])&&(o.req.fps==null||z.fps>=o.req.fps)&&(o.req.temp==null||z.temp<=o.req.temp)&&(o.req.noise==null||z.noise<=o.req.noise);if(ok)L.push({v:Math.round(pcv(p)*o.m),n:CLS[pcCls(p.t)]+' ПК №'+p.id+(p.rf?' · Рефаб':''),pc:p.id,pt:p.t});});else{const k=Object.keys(o.req).find(k=>CAT[k]);if(k)S.stock[k].forEach((n,t)=>{if(n>0&&tr(t)>=o.req[k])L.push({v:Math.round(price(k,t)*o.m),n:nm(k,t)+' ×'+n,k,t})});}return L;}
 function renderSell(){if(S.mode!=='pc')return renderGSell();
   let h=marketHTML()+'<h2>Покупатели</h2>';
   h+=S.offers.map(o=>{const b=BOTS[o.b],L=elig(o),rem=Math.max(0,o.exp-Date.now());
-    const chips=Object.entries(o.req).map(([k,t])=>CAT[k]?`<span class="chip t${t}">${ic(k,t,1)}${CAT[k].n}: от класса «${CLS[t]}»</span>`:`<span class="chip">${k==='fps'?'⚡ от '+t+' FPS':k==='temp'?'🌡️ до '+t+'°C':'🔇 до '+t+' дБ'}</span>`).join('');
+    const chips=Object.entries(o.req).map(([k,t])=>CAT[k]?`<span class="chip t${t}">${ic(k,t,1)}от ${nm(k,t)}</span>`:`<span class="chip">${k==='fps'?'⚡ от '+t+' FPS':k==='temp'?'🌡️ до '+t+'°C':'🔇 до '+t+' дБ'}</span>`).join('');
     return `<div class="card offer" data-offer="${o.id}"><span class="av">${b.e}</span><div class="t"><b>${b.n}</b><span class="x">×${o.m}</span><i>«${b.q}»</i><div class="chips">${o.w==='pc'?'<span class="chip">🖥️ ПК:</span>':'<span class="chip">Деталь:</span>'}${chips}</div></div><button class="btn" data-sell="${o.id}" ${L.length?'':'disabled'}>${L.length?'Выбрать ('+L.length+')':'Нет'}</button><div class="bar" style="animation-duration:${Math.round(rem/100)/10}s"></div></div>`}).join('');
   h+=`<div style="color:var(--mut);font-size:12px;margin:0 0 10px">Текущий охват: уровень ${S.marketLevel}/5 · ${['','подъезды','знакомые','Авито','WB и Ozon','завод'][S.marketLevel]}</div>`;$('#p-sell').innerHTML=h;
 }
@@ -779,13 +1262,13 @@ setInterval(()=>{
   if(pps()>0)addCoins(pps());
   const now=Date.now(),n0=S.offers.length;let ch=false;
   S.offers=S.offers.filter(o=>o.exp>now);if(S.offers.length!==n0)ch=true;
-  while(S.offers.length<4){S.offers.push(newOffer());ch=true}
-  avTick();let g=false;const n1=S.og.length;S.og=S.og.filter(o=>o.exp>now);if(S.og.length!==n1)g=true;
-  ['ph','con'].forEach(md=>{while(S.og.filter(o=>o.mode===md).length<4){S.og.push(newGOffer(md));g=true}});
+  while(S.offers.length<7){S.offers.push(newOffer());ch=true}
+  dqTick();avTick();salesTick();let g=false;const n1=S.og.length;S.og=S.og.filter(o=>o.exp>now);if(S.og.length!==n1)g=true;
+  ['ph','con'].forEach(md=>{while(S.og.filter(o=>o.mode===md).length<7){S.og.push(newGOffer(md));g=true}});
   if((S.mode==='pc'?ch:g)&&tab==='sell'&&!$('#sheet').classList.contains('on'))renderSell();
 },1000);
 setInterval(save,4000);
-afford();setMode();
+afford();setMode();dqTick();initI18N();
 </script>
 </body>
 </html>
