@@ -235,13 +235,15 @@ nav button.on span{animation:hop .55s cubic-bezier(.3,1.8,.5,1)}
 .avopts{display:grid;gap:5px;margin-top:4px}.avopts .avbuy{margin-top:0}
 .avbuy.alt{background:#fff;color:#0af;border:1px solid #0af}
 .avg.still>*{animation:none}
+.panel.on>*,.shop>*,.slots>*,.ug>*,.slot.f,.pc,details[open]>:not(summary){animation:none!important}
+#fps{position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 58px);font:600 10px Onest,sans-serif;color:var(--mut);opacity:.5;pointer-events:none;z-index:40;display:none}
 .cfgf{margin:18px 0 8px;text-align:center;color:var(--mut);font-size:12px;line-height:1.6}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".5" stop-color="#d9ad4b"/><stop offset="1" stop-color="#c88a12"/></linearGradient></defs></svg>
 <header><h1>PC<i>grader</i></h1><div class="hr"><div class="bal"><span class="num" id="coins">0</span> <span id="hc"></span><small id="ps"></small></div><button class="gear" data-cfg aria-label="Settings">⚙️</button></div></header>
-<div id="snow"></div>
+<div id="snow"></div><div id="fps"></div>
 <div class="modes"><button data-mode="pc">💻 ПК</button><button data-mode="ph">📱 Телефоны</button><button data-mode="con">🎮 Консоли</button></div>
 <div id="dlv"><span class="truck">🚚</span><span id="dlt"></span><div class="dtrack"><i id="dbar"></i></div></div>
 <main>
@@ -276,6 +278,25 @@ const fmt=n=>Math.floor(n).toLocaleString(LANG==='en'?'en-US':'ru-RU');
 const COIN=(s=16)=>`<svg class="cn" width="${s}" height="${s}" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="url(#gold)" stroke="#b8860b" stroke-width="1.5"/><circle cx="20" cy="20" r="14.5" fill="none" stroke="#b8860b" stroke-width="1.5" opacity=".7"/><text x="20" y="25" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="14" fill="#8a5a00">PC</text></svg>`;
 const BIG=`<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="97" fill="url(#gold)" stroke="#a8740c" stroke-width="3"/><circle cx="100" cy="100" r="92" fill="none" stroke="#fff6" stroke-width="3" stroke-dasharray="3 3"/><circle cx="100" cy="100" r="76" fill="none" stroke="#a8740c" stroke-width="4"/><text x="100" y="112" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="58" fill="#7a4e00">PC</text><text x="100" y="146" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="24" letter-spacing="4" fill="#7a4e00">COIN</text><path d="M40 70A70 70 0 0 1 100 30" stroke="#fff9" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`;
 const m=n=>fmt(n)+' '+COIN();
+const LS=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},LSset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let SND=LS('pcg_snd','1')==='1',MUS=LS('pcg_mus','1')==='1',FPS=LS('pcg_fps','0')==='1';
+let AC=null;
+function actx(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
+function tone(f,d,type,vol,when,slide){const a=actx();if(!a)return;const t=a.currentTime+(when||0),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.08,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.03)}
+function sfx(k){if(!SND)return;const F={ui:()=>tone(520,.05,'triangle',.035),tap:()=>{tone(1040,.08,'square',.04);tone(1560,.1,'sine',.05,.03)},ok:()=>{tone(660,.1,'triangle',.06);tone(880,.14,'triangle',.06,.08)},bad:()=>tone(190,.22,'sawtooth',.05,0,95),sell:()=>[880,1175,1568].forEach((f,i)=>tone(f,.12,'sine',.06,i*.07)),win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.16,'triangle',.07,i*.09))};F[k]&&F[k]()}
+/* музыка: положите рядом с игрой файл brawlidays.mp3 (свой, легальный). Без файла играет простая оригинальная зимняя мелодия */
+const MUSIC_SRC='brawlidays.mp3';let MA=null,MG=false,FB=null;
+function fbStart(){if(FB)return;let i=0;const sc=[523,587,659,784,880,784,659,587],bs=[131,196,175,196];FB=setInterval(()=>{tone(sc[i%8],.55,'sine',.022);if(i%4===0)tone(bs[(i/4|0)%4],1.7,'triangle',.028);i++},450)}
+function fbStop(){clearInterval(FB);FB=null}
+function musicSync(){const want=MUS&&THEME==='ny'&&MG;
+  if(!MA){MA=new Audio();MA.loop=true;MA.volume=.35;MA.addEventListener('error',()=>{MA.bad=1;musicSync()});MA.src=MUSIC_SRC}
+  if(want&&!MA.bad)MA.play().catch(()=>{});else MA.pause();
+  if(want&&MA.bad)fbStart();else fbStop()}
+window.addEventListener('pointerdown',()=>{if(!MG){MG=true;musicSync()}});
+let FR=0,fpsF=0,fpsT=0;
+function fpsLoop(t){if(!FPS){FR=0;return}fpsF++;if(!fpsT)fpsT=t;if(t-fpsT>=500){$('#fps').textContent=Math.round(fpsF*1000/(t-fpsT))+' FPS';fpsF=0;fpsT=t}requestAnimationFrame(fpsLoop)}
+function setFps(){$('#fps').style.display=FPS?'block':'none';if(FPS&&!FR){FR=1;fpsT=0;requestAnimationFrame(fpsLoop)}}
+let LASTTAP=0;
 const CATS=[
 {k:'cpu',n:'Процессор',it:[['Celeron G6900',90],['Core i3-12100',210],['Ryzen 5 5600',480],['Core i7-13700K',1100],['Ryzen 9 7950X',2400]]},
 {k:'mb',n:'Материнская плата',it:[['H610 mATX',70],['B450 ATX',160],['B550 Gaming',340],['Z690 Pro',720],['X670E Extreme',1500]]},
@@ -313,6 +334,25 @@ wifi:[['USB Wi‑Fi 4',20],['Wi‑Fi 4 PCIe',22],['Wi‑Fi 5 USB',50],['Wi‑Fi 
 rgb:[['Светодиод 1 м',25],['Лента 2 м',28],['RGB контроллер Basic',70],['RGB контроллер Pro',80],['ARGB ленты ×2',140],['ARGB ленты ×4',160],['Умная подсветка Govee',280],['Подсветка Philips Hue',300],['Razer Chroma Kit',510],['Corsair iCUE Kit',550]],
 ups:[['ИБП 400 ВА',80],['ИБП 500 ВА',85],['ИБП 700 ВА',160],['ИБП 850 ВА',175],['ИБП 1200 ВА',310],['ИБП 1500 ВА',330],['Онлайн ИБП 1500 ВА',620],['Онлайн ИБП 2000 ВА',680],['Rack ИБП 3000 ВА',1250],['Rack ИБП 5000 ВА',1450]],
 cam:[['VGA камера',25],['720p USB',28],['1080p Logitech',65],['1080p Defender',70],['1080p 60 fps Razer',130],['2K Logitech Brio',150],['2K с автофокусом',250],['4K Insta360',270],['4K Pro Logitech',470],['4K Elgato Facecam',500]]};
+const VAR2={
+cpu:[['Celeron G6900T',65],['Athlon 3050GE',60],['Core i3-12100F',180],['Ryzen 5 3600',175],['Core i5-13400F',450],['Ryzen 5 7500F',470],['Core i7-12700K',1000],['Ryzen 7 7700X',1080],['Core i9-13900KS',2700],['Ryzen 9 7900X3D',2450]],
+mb:[['H610M DDR4',75],['A520M AM4',65],['B550M Pro',165],['B660 Gaming DDR4',160],['B650M Pro DDR5',340],['B760 DDR5',350],['Z790 Gaming DDR5',720],['X670 Pro',740],['X670E Hero',1550],['Z790 Extreme',1520]],
+gpu:[['GT 730',95],['Radeon RX 6400',115],['GTX 1650 Super',300],['RTX 3050',320],['RTX 4060',700],['Radeon RX 7600',680],['RTX 4070 Super',1850],['Radeon RX 7900 GRE',1750],['RTX 4090 D',4500],['RTX 5090',4800]],
+ram:[['4 ГБ DDR4 Kingston',38],['8 ГБ DDR3 Samsung',28],['8 ГБ DDR4 3200 Patriot',92],['8 ГБ DDR5 4800',105],['16 ГБ DDR4 3200 Kingston',175],['16 ГБ DDR5 5200',200],['32 ГБ DDR4 3600 Corsair',360],['32 ГБ DDR5 5600',390],['64 ГБ DDR5 6000 Kingston',780],['64 ГБ DDR4 3600',760]],
+ssd:[['HDD 320 ГБ',30],['SSD 128 ГБ',38],['SSD 240 ГБ Kingston',78],['SSD 256 ГБ NVMe',82],['NVMe 500 ГБ WD Blue',150],['NVMe 512 ГБ Crucial',155],['NVMe 1 ТБ Kingston KC3000',310],['NVMe 1 ТБ WD Black',320],['NVMe 2 ТБ Gen5',640],['NVMe 4 ТБ Samsung 990',880]],
+psu:[['350 Вт Aerocool',44],['400 Вт Chieftec',48],['500 Вт Be quiet',88],['450 Вт Corsair',92],['650 Вт Gold',170],['700 Вт Seasonic',185],['850 Вт Gold Corsair',340],['1000 Вт Platinum',390],['1300 Вт Titanium',760],['1500 Вт Seasonic',860]],
+cool:[['Кулер Cooler Master Stock',28],['Кулер ID-Cooling Basic',33],['Башня 90 мм Thermalright',78],['Башня 92 мм Arctic',82],['Башня 120 мм Deepcool AK400',160],['Башня 120 мм Thermalright',155],['Двойная башня Thermalright',320],['СЖО 240 мм Deepcool',330],['СЖО 360 мм Corsair',700],['СЖО 360 мм NZXT',720]],
+case:[['Мини офисный серый',38],['Slim корпус',42],['Mid Tower чёрный',98],['Mid Tower с окном',104],['Стеклянный mid',200],['Стеклянный фиолетовый',215],['RGB Tower Cooler Master',410],['RGB Tower NZXT',430],['Full Tower Lian Li',920],['Full Tower be quiet!',950]],
+fan:[['1 вентилятор Deepcool',33],['1 вентилятор Cooler Master',36],['2 вентилятора Arctic',82],['2 вентилятора Thermalright',86],['3 вентилятора Corsair',175],['3 ARGB Lian Li',185],['5 вентиляторов Noctua',350],['5 ARGB вентиляторов Corsair',375],['7 вентиляторов Noctua',680],['Комплект Lian Li 9 шт.',700]],
+monitor:[['HD 17″ 60 Гц',160],['VGA 19″ 60 Гц',172],['Full HD 75 Гц IPS',350],['Full HD 100 Гц VA',370],['Full HD 180 Гц',700],['2K 144 Гц VA',740],['2K 240 Гц',1450],['34″ ultrawide 165 Гц',1520],['4K 240 Гц',3150],['49″ OLED ultrawide',3400]],
+audio:[['Колонки 2.0 Defender',50],['Наушники Sven',55],['Гарнитура Redragon',125],['Гарнитура Razer',135],['Гарнитура Logitech G Pro',275],['Гарнитура Corsair 7.1',285],['Студийные Beyerdynamic',550],['Наушники Audio-Technica M50',570],['Аудиосистема Edifier',1100],['Hi-Fi Sennheiser HD800',1180]],
+periph:[['Мышь + клавиатура Sven',60],['Набор A4Tech',62],['Клавиатура Redragon',145],['Мышь Logitech G102',150],['Механика Razer',310],['Набор Corsair K55',325],['Wireless MX Keys',640],['Набор Razer BlackWidow',660],['Premium Logitech G Pro',1230],['Premium Wooting 80',1290]],
+hdd:[['HDD 250 ГБ б/у',28],['HDD 640 ГБ',34],['HDD 1 ТБ Seagate',44],['HDD 1 ТБ Toshiba',48],['SSD SATA 1 ТБ Kingston',128],['SSD SATA 2 ТБ Crucial',140],['NVMe 2 ТБ Kingston',275],['NVMe 2 ТБ Samsung',295],['NVMe 4 ТБ WD',555],['NVMe 8 ТБ Sabrent',940]],
+wifi:[['USB Wi‑Fi 3',18],['Wi‑Fi 4 USB',22],['Wi‑Fi 5 PCIe TP-Link',54],['Wi‑Fi 5 ASUS',58],['Wi‑Fi 6 TP-Link',108],['Wi‑Fi 6 Gigabyte',112],['Wi‑Fi 6E ASUS',198],['Wi‑Fi 6E Gigabyte',205],['Wi‑Fi 7 TP-Link',372],['Wi‑Fi 7 Gigabyte',390]],
+rgb:[['Светодиод 3 м',26],['Лента 1 м USB',24],['RGB контроллер Mini',72],['RGB контроллер Remote',76],['ARGB ленты ×3',145],['ARGB подсветка корпуса',152],['Умная подсветка Nanoleaf',285],['Подсветка Lian Li',292],['Razer Chroma Pro',515],['Corsair iCUE Pro',545]],
+ups:[['ИБП 450 ВА',82],['ИБП 600 ВА Ippon',88],['ИБП 750 ВА',165],['ИБП 900 ВА',172],['ИБП 1100 ВА',315],['ИБП 1300 ВА',325],['Онлайн ИБП 1000 ВА',625],['Онлайн ИБП 1500 ВА Eaton',645],['Rack ИБП 3000 ВА APC',1270],['Rack ИБП 6000 ВА',1480]],
+cam:[['VGA 480p',22],['720p Defender',27],['1080p Genius',66],['1080p Trust',72],['1080p 60 fps Logitech',135],['2K Razer',145],['2K Anker',255],['4K Razer Kiyo',268],['4K Logitech Brio',475],['4K Insta360 Link',495]]};
+for(const k in VAR2)VAR[k]=(VAR[k]||[]).concat(VAR2[k]);
 CATS.forEach(c=>{(VAR[c.k]||[]).forEach(x=>c.it.push(x))});
 CATS.forEach(c=>c.it.forEach(x=>x[1]=Math.ceil(x[1]*1.15*2.7)));
 const CAT=Object.fromEntries(CATS.map(c=>[c.k,c]));
@@ -407,11 +447,15 @@ const hsh=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
 function thumb(svg,name,hue){const h=hsh(name),hh=(hue+(h>>3)%36-18+360)%360;
   const P=['repeating-linear-gradient(45deg,#ffffff16 0 3px,transparent 3px 8px)','radial-gradient(#ffffff26 1.2px,transparent 1.6px) 0 0/8px 8px','linear-gradient(#ffffff14 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,#ffffff14 1px,transparent 1px) 0 0/8px 8px','repeating-linear-gradient(90deg,#ffffff12 0 2px,transparent 2px 6px)','radial-gradient(circle at 30% 20%,#ffffff3a,transparent 58%)','repeating-linear-gradient(-30deg,#ffffff14 0 2px,transparent 2px 5px)'];
   return `<span class="th" style="background:${P[h%P.length]},linear-gradient(135deg,hsl(${hh} 48% 32%),hsl(${(hh+40)%360} 48% 14%))">${svg}</span>`}
-const tr=i=>i<5?i:Math.floor((i-5)/2);
+const tr=i=>i<5?i:i<15?Math.floor((i-5)/2):Math.floor((i-15)/2);
 const SOCKc=['LGA1700','LGA1700','AM4','LGA1700','AM5','AM4','LGA1700','AM4','LGA1700','LGA1700','AM5','AM4','LGA1700','LGA1700','AM5'],
  SOCKm=['LGA1700','AM4','AM4','LGA1700','AM5','AM4','LGA1700','AM4','LGA1700','AM4','LGA1700','AM5','LGA1700','AM5','LGA1700'],
  DDRm=[4,4,4,5,5,4,4,4,4,4,4,5,5,5,5],DDRr=[4,4,4,5,5,4,3,4,4,4,5,4,5,5,5],FFm=[0,1,1,1,1,0,0,0,1,0,1,1,1,1,1],
  PSWm=[350,450,650,850,1200,300,400,500,550,600,750,800,1000,1200,1600],PSW=[350,450,650,850,1200],GNEED=[0,0,1,2,3],CNEED=[0,0,0,1,2];
+SOCKc.push('LGA1700','AM4','LGA1700','AM4','LGA1700','AM5','LGA1700','AM5','LGA1700','AM5');
+SOCKm.push('LGA1700','AM4','AM4','LGA1700','AM5','LGA1700','LGA1700','AM5','AM5','LGA1700');
+DDRm.push(4,4,4,4,5,5,5,5,5,5);FFm.push(0,0,0,1,0,1,1,1,1,1);DDRr.push(4,3,4,5,4,5,4,5,5,4);
+PSWm.push(350,400,500,450,650,700,850,1000,1300,1500);
 const toT=a=>{const T={};CATS.forEach((c,i)=>{if(a[i]!=null&&a[i]>=0)T[c.k]=a[i]});return T};
 function compat(T){const L=[],h=k=>T[k]!=null,add=(a,b,t)=>L.push({a,b,t});
   if(h('cpu')&&h('mb')&&SOCKc[T.cpu]!==SOCKm[T.mb])add('cpu','mb','Сокет процессора '+SOCKc[T.cpu]+' не подходит к плате '+SOCKm[T.mb]);
@@ -547,7 +591,7 @@ const SELL=[['👨‍🔧','Сергей М.'],['👩','Ирина К.'],['🧔'
 function newListing(){const sl=SELL[rnd(SELL.length)],r=Math.random(),L={id:S.nid++,s:sl,rt:(4+Math.random()).toFixed(1),exp:Date.now()+(50+rnd(70))*1000};
   if(r<.5){const c=CATS[rnd(CATS.length)],t=Math.min(c.it.length-1,Math.floor(Math.pow(Math.random(),1.6)*c.it.length));Object.assign(L,{k:'part',c:c.k,t,base:c.it[t][1],d:rr(.1,.4)})}
   else if(r<.7){const s=SECS[rnd(SECS.length)],i=rnd(s.it.length);Object.assign(L,{k:'good',sec:s.k,i,base:s.it[i].p,d:rr(.05,.35)})}
-  else if(r<.8){const b=rnd(4),mi=x=>{x=Math.max(0,Math.min(4,x));return Math.random()<.5?x:5+2*x+rnd(2)},t=CATS.map(c=>c.opt?(Math.random()<.4?mi(b+rnd(3)-1):-1):mi(b+rnd(3)-1));Object.assign(L,{k:'pc',t,base:pcVal(t),d:rr(.1,.35)})}
+  else if(r<.8){const b=rnd(4),mi=x=>{x=Math.max(0,Math.min(4,x));const q=Math.random();return q<.34?x:q<.67?5+2*x+rnd(2):15+2*x+rnd(2)},t=CATS.map(c=>c.opt?(Math.random()<.4?mi(b+rnd(3)-1):-1):mi(b+rnd(3)-1));Object.assign(L,{k:'pc',t,base:pcVal(t),d:rr(.1,.35)})}
   else{const sec=Math.random()<.55?'ph':'con',s=GS[sec],i=rnd(s.it.length),x=s.it[i],defs=fdefs(sec,x).map(z=>z[0]),n=1+rnd(3),f=[];while(f.length<n){const z=defs[rnd(defs.length)];if(!f.includes(z))f.push(z)}Object.assign(L,{k:'broken',sec,i,f,base:x.p,d:rr(.4,.65)})}
   L.price=Math.round(L.base*(1-L.d));return L}
 function avInfo(l){
@@ -569,8 +613,8 @@ function avBuy(id){const l=AVL.find(x=>x.id===id);if(!l)return toast('Уже к�
   const nmm=avInfo(l).t;AVL=AVL.filter(x=>x.id!==id);order(l.k==='part'?{k:'part',c:l.c,t:l.t}:l.k==='good'?{k:'good',sec:l.sec,i:l.i}:l.k==='pc'?{k:'pc',t:l.t.slice()}:{k:'rep',sec:l.sec,i:l.i,f:l.f},nmm);afford();renderAv(1)}
 function avTick(){const now=Date.now(),n0=AVL.length;let ch=false;
   AVL=AVL.filter(l=>l.exp>now&&Math.random()>.012);if(AVL.length!==n0)ch=true;
-  let add=0;while(AVL.length<16&&add<4){AVL.push(newListing());add++;ch=true}
-  if(AVL.length<30&&Math.random()<.6){AVL.push(newListing());ch=true}
+  let add=0;while(AVL.length<28&&add<5){AVL.push(newListing());add++;ch=true}
+  if(AVL.length<46&&Math.random()<.9){AVL.push(newListing());ch=true}
   if($('#avito').classList.contains('on')){if(ch&&AV.tab!=='sell')AV.dirty=1;
     if(AV.dirty&&now-(AV.last||0)>4000){AV.dirty=0;AV.last=now;renderAv(1)}
     else $$('[data-exp]').forEach(e=>{e.textContent='Осталось '+Math.max(0,Math.round((+e.dataset.exp-now)/1000))+' с'})}}
@@ -585,16 +629,16 @@ function avSellHTML(){const L=mine(),now=Date.now(),own=[];let h='';
 function salesTick(){const now=Date.now(),done=S.sales.filter(s=>s.at<=now);if(!done.length)return;S.sales=S.sales.filter(s=>s.at>now);
   done.forEach(s=>{addCoins(s.v);toast('Авито: '+s.by+' купил «'+s.n+'» +'+fmt(s.v))});save();
   if($('#avito').classList.contains('on')&&AV.tab==='sell')renderAv(1)}
-const fresh=()=>({won:{},sales:[],rig:null,c:0,cl:0,mi:0,stock:Object.fromEntries(CATS.map(c=>[c.k,Array(15).fill(0)])),pcs:[],slots:{},offers:[],nid:1,marketLevel:1,mode:'pc',goods:{},og:[],dq:[]});
+const fresh=()=>({won:{},sales:[],rig:null,c:0,cl:0,mi:0,stock:Object.fromEntries(CATS.map(c=>[c.k,Array(c.it.length).fill(0)])),pcs:[],slots:{},offers:[],nid:1,marketLevel:1,mode:'pc',goods:{},og:[],dq:[]});
 let S=fresh();
 try{const r=localStorage.getItem('pcgrader2');if(r)S=Object.assign(fresh(),JSON.parse(r))}catch(e){}
-CATS.forEach(c=>{if(!S.stock[c.k])S.stock[c.k]=[];while(S.stock[c.k].length<15)S.stock[c.k].push(0)});
+CATS.forEach(c=>{if(!S.stock[c.k])S.stock[c.k]=[];while(S.stock[c.k].length<c.it.length)S.stock[c.k].push(0)});
 S.offers=[];S.og=[];S.goods=S.goods||{};S.rep=S.rep||[];S.dq=S.dq||[];S.won=S.won||{};S.sales=S.sales||[];S.rig=S.rig||null;S.pcs.forEach(p=>{while(p.t.length<CATS.length)p.t.push(-1)});if(S.rig)while(S.rig.t.length<CATS.length)S.rig.t.push(-1);
 const save=()=>{try{localStorage.setItem('pcgrader2',JSON.stringify(S))}catch(e){}};
 const rigRate=p=>{if(!p)return 0;const w={gpu:3,cpu:2.5,ram:1,cool:1,mb:.5,psu:.5,ssd:.5};let sc=0,mx=0;for(const k in w){const t=p.t[CATS.findIndex(c=>c.k===k)];sc+=(t>=0?tr(t):0)*w[k];mx+=4*w[k]}return Math.round((.5+sc/mx*8.5)*10)/10};
 const R1=n=>String(Math.round(n*10)/10).replace('.',LANG==='en'?'.':',');
 const power=()=>1+S.cl,pps=()=>S.mi*.5+rigRate(S.rig);
-const costCl=()=>Math.ceil(150*Math.pow(1.95,S.cl)),costMi=()=>Math.ceil(600*Math.pow(2,S.mi));
+const costCl=()=>Math.ceil(110*Math.pow(1.75,S.cl)),costMi=()=>Math.ceil(600*Math.pow(2,S.mi));
 const price=(k,t)=>CAT[k].it[t][1],nm=(k,t)=>CAT[k].it[t][0];
 const bal=t=>{t=t.filter(x=>x>=0).map(tr);return Math.max(...t)-Math.min(...t)<=1};
 const pcVal=t=>Math.round(t.reduce((a,x,i)=>a+(x>=0?CATS[i].it[x][1]:0),0)*1.15*(bal(t)?1.15:1));
@@ -605,7 +649,7 @@ const metricHTML=t=>{const z=metric(t);return `<div class="metric-grid"><div cla
 const UC=[75,60,45,30],upFee=(k,t)=>Math.round(price(k,t+1)*.4);
 let tab='click';
 const OP=new Set();
-function toast(x,bad){const d=document.createElement('div');d.className='toast'+(bad?' bad':'');d.textContent=x;$('#toast').appendChild(d);setTimeout(()=>d.remove(),2400)}
+function toast(x,bad){sfx(bad?'bad':/Продано|Авито:/.test(x)?'sell':/Успех|Получено|Починено|Восстановлено/.test(x)?'win':'ok');const d=document.createElement('div');d.className='toast'+(bad?' bad':'');d.textContent=x;$('#toast').appendChild(d);setTimeout(()=>d.remove(),2400)}
 function addCoins(n){S.c+=n;const e=$('#coins');e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump');afford()}
 function afford(){
   $('#coins').textContent=fmt(S.c);$('#hc').innerHTML=COIN(20);$('#avbal').innerHTML=fmt(S.c)+' '+COIN(18);
@@ -621,7 +665,7 @@ const PTR=new Map();
 function tap(e){const now=Date.now();for(const[id,t]of PTR)if(now-t>1500)PTR.delete(id);if(PTR.size>=2&&!PTR.has(e.pointerId)){const c=$('#coin');c.classList.remove('deny');void c.offsetWidth;c.classList.add('deny');return false}PTR.set(e.pointerId,now);return true}
 ['pointerup','pointercancel'].forEach(ev=>window.addEventListener(ev,e=>PTR.delete(e.pointerId)));
 function burst(e){for(let i=0;i<6;i++){const d=document.createElement('div'),a=Math.random()*Math.PI*2,r=40+Math.random()*50;d.className='pk';d.innerHTML=COIN(14);d.style.cssText=`left:${e.clientX-7}px;top:${e.clientY-7}px;--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r-30}px;--r:${rnd(360)}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),750)}}
-$('#coin').addEventListener('pointerdown',e=>{if(!tap(e))return;burst(e);
+$('#coin').addEventListener('pointerdown',e=>{const nw=performance.now();if(nw-LASTTAP<250)return;if(!tap(e))return;LASTTAP=nw;sfx('tap');burst(e);
   const b=e.currentTarget;b.classList.remove('flip');void b.offsetWidth;b.classList.add('flip');
   const f=document.createElement('div');f.className='fx';f.textContent='+'+power();
   f.style.left=(e.clientX-14+rnd(30)-15)+'px';f.style.top=(e.clientY-30)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),900);
@@ -632,10 +676,11 @@ let SI=[];
 function sheet(t,items){SI=items;$('#sht').textContent=t;$('#shb').innerHTML=items.map((x,i)=>`<button class="pick ${x.c||''}" data-si="${i}">${x.h}</button>`).join('')||'<div class="empty">Ничего нет</div>';$('#sheet').classList.add('on')}
 const closeSheet=()=>$('#sheet').classList.remove('on');
 /* actions */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='coin'&&!b.disabled)sfx('ui')});
 document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.d){d.open?OP.add(d.dataset.d):OP.delete(d.dataset.d)}},true);
 document.addEventListener('click',e=>{
   if(e.target.id==='sheet')return closeSheet();
-  const t=e.target.closest('[data-tab],[data-up],[data-b],[data-slot],[data-sell],[data-market],[data-cfg],[data-skin],[data-lg],[data-av],[data-avx],[data-avtab],[data-avbuy],[data-rfix],[data-mode],[data-gb],[data-gsell],[data-usel],[data-utgt],[data-umult],[data-uch],[data-ugo],[data-ufil],[data-si],[data-us],[data-upc],[data-close],[data-trash],[data-rig],[data-pcedit],[data-avlist],[data-avcancel],#build');if(!t)return;
+  const t=e.target.closest('[data-tab],[data-up],[data-b],[data-slot],[data-sell],[data-market],[data-cfg],[data-skin],[data-lg],[data-av],[data-avx],[data-avtab],[data-avbuy],[data-rfix],[data-mode],[data-gb],[data-gsell],[data-usel],[data-utgt],[data-umult],[data-uch],[data-ugo],[data-ufil],[data-si],[data-us],[data-upc],[data-close],[data-snd],[data-mus],[data-fps],[data-trash],[data-rig],[data-pcedit],[data-avlist],[data-avcancel],#build');if(!t)return;
   const D=t.dataset;
   if(D.close!==undefined)return closeSheet();
   if(D.tab)return go(D.tab);
@@ -656,8 +701,11 @@ document.addEventListener('click',e=>{
     S.sales.push({id:S.nid++,k,n:it.n,v:Math.round(it.p*o[0]*rr(.95,1.05)),at:Date.now()+(o[1]+rnd(o[2]-o[1]+1))*1000,by:SELL[rnd(SELL.length)][1]});
     toast('Выставлено на Авито: '+it.n);save();afford();renderAv(1);return}
   if(D.avcancel){const s=S.sales.find(x=>x.id==D.avcancel);if(!s)return;S.sales=S.sales.filter(x=>x!==s);giveItem(s.k);S.won[s.k]=(S.won[s.k]||0)+1;toast('Снято с продажи');save();renderAv(1);return}
+  if(D.snd!==undefined){SND=!SND;LSset('pcg_snd',SND?'1':'0');$('#shb').innerHTML=cfgHTML();sfx('ok');return}
+  if(D.mus!==undefined){MUS=!MUS;LSset('pcg_mus',MUS?'1':'0');musicSync();$('#shb').innerHTML=cfgHTML();return}
+  if(D.fps!==undefined){FPS=!FPS;LSset('pcg_fps',FPS?'1':'0');setFps();$('#shb').innerHTML=cfgHTML();return}
   if(D.cfg!==undefined){openCfg();return}
-  if(D.skin){THEME=D.skin;try{localStorage.setItem('pcg_theme',D.skin)}catch(e){}document.documentElement.dataset.theme=D.skin;$('#shb').innerHTML=cfgHTML();return}
+  if(D.skin){THEME=D.skin;try{localStorage.setItem('pcg_theme',D.skin)}catch(e){}document.documentElement.dataset.theme=D.skin;musicSync();$('#shb').innerHTML=cfgHTML();return}
   if(D.lg){try{localStorage.setItem('pcg_lang',D.lg)}catch(e){}save();location.reload();return}
   if(D.av!==undefined){document.body.classList.add('avon');$('#avito').classList.add('on');renderAv();return}
   if(D.avx!==undefined){document.body.classList.remove('avon');$('#avito').classList.remove('on');if(!(tab==='upg'&&UP.spin))go(tab);return}
@@ -678,7 +726,7 @@ document.addEventListener('click',e=>{
       catl().filter(x=>(UP.fil==='all'||x.g===UP.fil)&&x.p>s).forEach(x=>{if(!best||Math.abs(x.p-want)<Math.abs(best.p-want))best=x});
       if(!best)return toast('Нет подходящей цели',1);UP.tgt=best.key;UP.res=null}
     renderUpg();return}
-  if(D.market){const lv=+D.market,cost=+D.price;if(lv!==S.marketLevel+1||S.c<cost)return toast('Накопи монеты и открой предыдущую площадку',1);S.c-=cost;S.marketLevel=lv;S.offers=[];while(S.offers.length<7)S.offers.push(newOffer());S.og=[];['ph','con'].forEach(md=>{for(let i=0;i<7;i++)S.og.push(newGOffer(md))});toast('Площадка открыта: уровень '+lv);afford();renderSell();save();return}
+  if(D.market){const lv=+D.market,cost=+D.price;if(lv!==S.marketLevel+1||S.c<cost)return toast('Накопи монеты и открой предыдущую площадку',1);S.c-=cost;S.marketLevel=lv;S.offers=[];while(S.offers.length<12)S.offers.push(newOffer());S.og=[];['ph','con'].forEach(md=>{for(let i=0;i<12;i++)S.og.push(newGOffer(md))});toast('Площадка открыта: уровень '+lv);afford();renderSell();save();return}
   if(D.us){const[k,ti]=D.us.split(':'),t0=+ti,fee=upFee(k,t0);if(S.c<fee)return;S.c-=fee;
     let key='us:'+k+':'+t0,cls='no';
     if(Math.random()*100<UC[t0]){S.stock[k][t0]--;S.stock[k][t0+1]++;key='us:'+k+':'+(t0+1);cls='ok';toast('Успех! '+nm(k,t0+1))}
@@ -817,7 +865,7 @@ function dqUI(){const el=$('#dlv');if(!S.dq.length){el.classList.remove('on');re
   $('#dlt').textContent='Доставка: '+S.dq.length+' шт. · ближайшая через '+left+' с';$('#dbar').style.width=Math.min(100,(Date.now()-o.st)/(o.eta-o.st)*100)+'%'}
 /* settings + i18n */
 function cfgHTML(){const T=[['ny','🎄 Новогодняя'],['dark','🌙 Тёмная'],['light','☀️ Светлая']],Lg=[['ru','Русский'],['en','English']];
-  return `<h2 style="margin-top:4px">Тема</h2><div class="seg">${T.map(x=>`<button data-skin="${x[0]}" class="${THEME===x[0]?'on':''}">${x[1]}</button>`).join('')}</div><h2>Язык</h2><div class="seg">${Lg.map(x=>`<button data-lg="${x[0]}" class="${LANG===x[0]?'on':''}">${x[1]}</button>`).join('')}</div><div class="cfgf">Сгенерировано ИИ<br>PCgraderbot 2026 Права защищены*</div>`}
+  return `<h2 style="margin-top:4px">Тема</h2><div class="seg">${T.map(x=>`<button data-skin="${x[0]}" class="${THEME===x[0]?'on':''}">${x[1]}</button>`).join('')}</div><h2>Язык</h2><div class="seg">${Lg.map(x=>`<button data-lg="${x[0]}" class="${LANG===x[0]?'on':''}">${x[1]}</button>`).join('')}</div><h2>Звук и показатели</h2><div class="seg"><button data-snd class="${SND?'on':''}">🔊 Звуки</button><button data-mus class="${MUS?'on':''}">🎵 Музыка</button><button data-fps class="${FPS?'on':''}">📊 FPS</button></div><div class="cfgf">Сгенерировано ИИ<br>PCgraderbot 2026 Права защищены*</div>`}
 function openCfg(){SI=[];$('#sht').textContent='Настройки';$('#shb').innerHTML=cfgHTML();$('#sheet').classList.add('on')}
 const DICT=`Кликер|Clicker
 Авито|Avito
@@ -1165,6 +1213,9 @@ Joy-Con пара|Joy-Con pair
 Нет|No
 Назад|Back
 Установлено|Installed
+Звук и показатели|Sound & stats
+Звуки|Sounds
+Музыка|Music
 Сгенерировано ИИ|AI-generated
 Права защищены|All rights reserved
 Корзина|Trash
@@ -1262,13 +1313,13 @@ setInterval(()=>{
   if(pps()>0)addCoins(pps());
   const now=Date.now(),n0=S.offers.length;let ch=false;
   S.offers=S.offers.filter(o=>o.exp>now);if(S.offers.length!==n0)ch=true;
-  while(S.offers.length<7){S.offers.push(newOffer());ch=true}
+  while(S.offers.length<12){S.offers.push(newOffer());ch=true}
   dqTick();avTick();salesTick();let g=false;const n1=S.og.length;S.og=S.og.filter(o=>o.exp>now);if(S.og.length!==n1)g=true;
-  ['ph','con'].forEach(md=>{while(S.og.filter(o=>o.mode===md).length<7){S.og.push(newGOffer(md));g=true}});
+  ['ph','con'].forEach(md=>{while(S.og.filter(o=>o.mode===md).length<12){S.og.push(newGOffer(md));g=true}});
   if((S.mode==='pc'?ch:g)&&tab==='sell'&&!$('#sheet').classList.contains('on'))renderSell();
 },1000);
 setInterval(save,4000);
-afford();setMode();dqTick();initI18N();
+afford();setMode();dqTick();initI18N();setFps();
 </script>
 </body>
 </html>
