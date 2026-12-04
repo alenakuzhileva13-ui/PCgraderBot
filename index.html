@@ -837,9 +837,9 @@ const power=()=>1+S.cl,pps=()=>farmRate();
 const costCl=()=>Math.ceil(110*Math.pow(1.75,S.cl));
 
 /* ===== МАЙНИНГ-ФЕРМА ===== */
-const RT=[['Стеллаж',4,1200,1],['Рама Pro',6,6000,1.08],['Стойка',12,24000,1.16],['Серверный шкаф',18,90000,1.25],['Контейнер-ферма',30,350000,1.4]],MAXR=6;
+const RT=[['Стеллаж',4,1200],['Рама Pro',6,6000],['Стойка',12,24000],['Серверный шкаф',18,90000],['Контейнер-ферма',30,350000]],MAXR=3;
 const gRate=i=>Math.round(CAT.gpu.it[i][1]/1000*100)/100;
-const rackRate=r=>Math.round(r.g.reduce((a,i)=>a+(i>=0?gRate(i):0),0)*RT[r.lv][3]*100)/100;
+const rackRate=r=>Math.round(r.g.reduce((a,i)=>a+(i>=0?gRate(i):0),0)*100)/100;
 const farmRate=()=>S.farm.racks.reduce((a,r)=>a+rackRate(r),0);
 const gSorted=()=>CAT.gpu.it.map((x,i)=>i).sort((a,b)=>CAT.gpu.it[b][1]-CAT.gpu.it[a][1]);
 const gShort=i=>nm('gpu',i).replace(/^(Radeon |GeForce |Intel )/,'').slice(0,15);
@@ -885,11 +885,11 @@ function rackHTML(r){const n=r.g.length,T=RT[r.lv],cols=n<=6?2:n<=12?3:4,rows=Ma
 function renderMine(){const R=S.farm.racks,slots=R.reduce((a,r)=>a+r.g.length,0),used=R.reduce((a,r)=>a+r.g.filter(i=>i>=0).length,0),stockN=S.stock.gpu.reduce((a,b)=>a+b,0);
   let h='<h2>Майнинг-ферма</h2><div class="card"><div class="metric-grid"><div class="metric"><b>+'+R1(farmRate())+'</b><small>монет в секунду</small></div><div class="metric"><b>'+used+'/'+slots+'</b><small>видеокарт в работе</small></div><div class="metric"><b>'+stockN+'</b><small>видеокарт на складе</small></div></div></div>';
   h+=farmScene();h+=R.length?R.map(rackHTML).join(''):'<div class="empty">Стоек пока нет. Купите первую ниже, поставьте в неё видеокарты, и они начнут майнить монеты.</div>';
-  h+='<h2>Магазин стоек ('+R.length+'/'+MAXR+')</h2><div class="shop">'+RT.map((t,lv)=>`<button class="buy t${lv}" data-rbuy="${lv}" data-price="${t[2]}" ${R.length>=MAXR?'disabled data-full="1"':''}><span class="th" style="font-size:22px">🗄️</span><div><b>${t[0]}</b><span>${m(t[2])}</span><small>${t[1]} слотов · бонус ×${t[3]}</small></div></button>`).join('')+'</div>';
+  h+='<h2>Магазин стоек ('+R.length+'/'+MAXR+')</h2><div class="shop">'+RT.map((t,lv)=>`<button class="buy t${lv}" data-rbuy="${lv}" data-price="${t[2]}" ${R.length>=MAXR?'disabled data-full="1"':''}><span class="th" style="font-size:22px">🗄️</span><div><b>${t[0]}</b><span>${m(t[2])}</span><small>${t[1]} слотов</small></div></button>`).join('')+'</div>';
   h+=`<details data-d="mgpu" ${OP.has('mgpu')?'open':''}><summary>${ic('gpu',2)}Видеокарты</summary><div class="shop">`+gSorted().slice().reverse().map(i=>{const x=CAT.gpu.it[i];return `<button class="buy t${i}" data-b="gpu:${i}" data-price="${buyP(x[1])}">${thumb(ic('gpu',i),x[0],CH.gpu)}<div><b>${x[0]}</b><span>${m(buyP(x[1]))}</span><small>+${R1(gRate(i))} /с · на складе: ${S.stock.gpu[i]}</small></div></button>`}).join('')+'</div></details>';
   $('#p-con').innerHTML=h;afford();$$('[data-full]').forEach(b=>b.disabled=true)}
 function mineSlot(id){const[rid,si]=id.split(':').map(Number),r=S.farm.racks.find(x=>x.id===rid);if(!r)return;const cur=r.g[si],items=[];
-  gSorted().filter(i=>S.stock.gpu[i]>0&&i!==cur).forEach(i=>items.push({c:'t'+i,h:`${ic('gpu',i)}<span class="g">${nm('gpu',i)}<small style="display:block;color:var(--mut)">+${R1(gRate(i)*RT[r.lv][3])} в сек.</small></span><span>×${S.stock.gpu[i]}</span>`,fn:()=>mineSet(rid,si,i)}));
+  gSorted().filter(i=>S.stock.gpu[i]>0&&i!==cur).forEach(i=>items.push({c:'t'+i,h:`${ic('gpu',i)}<span class="g">${nm('gpu',i)}<small style="display:block;color:var(--mut)">+${R1(gRate(i))} в сек.</small></span><span>×${S.stock.gpu[i]}</span>`,fn:()=>mineSet(rid,si,i)}));
   if(cur>=0)items.push({h:'<span class="g">Снять в склад</span>',fn:()=>mineSet(rid,si,-1)});
   if(!items.length)return toast('На складе нет видеокарт. Купите их ниже в магазине',1);
   sheet(cur>=0?'Видеокарта: '+nm('gpu',cur):'Слот: выберите видеокарту',items)}
@@ -1177,7 +1177,7 @@ const gfxHTML=()=>`<div class="seg">${GFXS.map(x=>`<button data-gfx="${x[0]}" cl
 const volHTML=()=>`<div style="display:flex;justify-content:space-between;margin:2px 0 4px;font-size:13px"><span>🎵 ${TT('Громкость музыки','Music volume')}</span><b id="mvolv">${Math.round(MVOL*100)}%</b></div><input type="range" id="mvol" min="0" max="100" step="5" value="${Math.round(MVOL*100)}" style="margin-bottom:14px">`;
 document.addEventListener('input',e=>{if(e.target.id==='mvol'){setMVol(+e.target.value);const v=$('#mvolv');if(v)v.textContent=Math.round(MVOL*100)+'%'}});
 function cfgHTML(){const T=[['ny','🎄 Новогодняя'],['dark','🌙 Тёмная'],['light','☀️ Светлая']],Lg=[['ru','Русский'],['en','English']];
-  return `<h2 style="margin-top:4px">Тема</h2><div class="seg">${T.map(x=>`<button data-skin="${x[0]}" class="${THEME===x[0]?'on':''}">${x[1]}</button>`).join('')}</div><h2>Язык</h2><div class="seg">${Lg.map(x=>`<button data-lg="${x[0]}" class="${LANG===x[0]?'on':''}">${x[1]}</button>`).join('')}</div><h2>Звук и показатели</h2><div class="seg"><button data-snd class="${SND?'on':''}">🔊 Звуки</button><button data-mus class="${MUS?'on':''}">🎵 Музыка</button><button data-fps class="${FPS?'on':''}">📊 FPS</button></div>${volHTML()}${trackHTML()}<h2>Оптимизация</h2>${gfxHTML()}<h2>Данные</h2><button class="btn danger" data-reset>🗑️ Сбросить весь прогресс</button><div class="cfgf">Сгенерировано ИИ<br>PCgraderbot 2026 Права защищены*</div>`}
+  return `<h2 style="margin-top:4px">Тема</h2><div class="seg">${T.map(x=>`<button data-skin="${x[0]}" class="${THEME===x[0]?'on':''}">${x[1]}</button>`).join('')}</div><h2>Язык</h2><div class="seg">${Lg.map(x=>`<button data-lg="${x[0]}" class="${LANG===x[0]?'on':''}">${x[1]}</button>`).join('')}</div><h2>Звук и показатели</h2><div class="seg"><button data-snd class="${SND?'on':''}">🔊 Звуки</button><button data-mus class="${MUS?'on':''}">🎵 Музыка</button><button data-fps class="${FPS?'on':''}">📊 FPS</button></div>${volHTML()}${trackHTML()}<h2>Оптимизация</h2>${gfxHTML()}<h2>Данные</h2><button class="btn danger" data-reset>🗑️ Сбросить весь прогресс</button><div class="cfgf">PATCH-2.45<br>Сгенерировано ИИ<br>PCgraderbot 2026 Права защищены*</div>`}
 function cfgRefresh(){$('#cfgb').innerHTML=cfgHTML()}
 function openCfg(){cfgRefresh();const o=$('#cfgov');o.classList.remove('out');o.classList.add('on','ent');setTimeout(()=>o.classList.remove('ent'),900);sfx('open')}
 function closeCfg(){const o=$('#cfgov');if(!o.classList.contains('on')||o.classList.contains('out'))return;o.classList.add('out');sfx('close');setTimeout(()=>o.classList.remove('on','out'),280)}
