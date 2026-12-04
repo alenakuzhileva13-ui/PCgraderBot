@@ -25,11 +25,15 @@ main{flex:1;overflow-y:auto;padding:16px}
 .panel{display:none;max-width:560px;margin:0 auto}
 .panel.on{display:block;animation:pin .3s ease}
 @keyframes pin{from{opacity:0;transform:translateY(10px)}}
-nav{position:relative;display:grid;grid-template-columns:repeat(6,1fr);background:var(--bg);border-top:1px solid var(--line)}
-nav button{background:none;border:0;color:var(--mut);padding:8px 0 7px;font:500 10px Onest,sans-serif;cursor:pointer;transition:color .2s}
+nav{position:relative;display:flex;background:var(--bg);border-top:1px solid var(--line)}
+nav button{flex:1 1 0;min-width:0;background:none;border:0;color:var(--mut);padding:8px 0 7px;font:500 10px Onest,sans-serif;cursor:pointer;transition:color .2s}
+nav button[data-tab=sell]{overflow:hidden;white-space:nowrap;transition:color .2s,flex-grow .4s cubic-bezier(.4,0,.2,1),opacity .28s ease,transform .4s cubic-bezier(.4,0,.2,1)}
+nav.nosell button[data-tab=sell]{flex-grow:0;opacity:0;transform:scale(.4);pointer-events:none}
+nav.nt,nav.nt *{transition:none!important}
 nav button span{display:block;font-size:19px;transition:transform .25s}
 nav button.on{color:var(--tx)}nav button.on span{transform:translateY(-2px) scale(1.15)}
-#ind{position:absolute;top:0;left:0;width:16.6667%;height:3px;transition:transform .3s cubic-bezier(.5,1.4,.5,1)}
+#ind{position:absolute;top:0;left:0;width:calc(100%/var(--nc,6));height:3px;transition:transform .3s cubic-bezier(.5,1.4,.5,1),width .4s cubic-bezier(.4,0,.2,1)}
+nav.nt #ind{transition:none}
 #ind::after{content:"";display:block;width:40%;height:100%;margin:0 auto;background:var(--cy);border-radius:0 0 3px 3px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
 h2{font-size:14px;margin:18px 0 10px;color:var(--mut)}
@@ -327,6 +331,8 @@ header{background:color-mix(in srgb,var(--bg) 94%,transparent)}nav{background:co
 :root[data-fcap="20"] *,:root[data-fcap="20"] *::before,:root[data-fcap="20"] *::after,:root[data-fcap="30"] *,:root[data-fcap="30"] *::before,:root[data-fcap="30"] *::after{animation-iteration-count:1!important}
 :root[data-gfx="low"] .card,:root[data-gfx="low"] .row,:root[data-gfx="min"] .card,:root[data-gfx="min"] .row{contain:layout paint}
 .sbtn{margin-top:8px;width:100%}.sbtn.give{background:linear-gradient(135deg,var(--grn),#2a9d68);color:#06150d}
+.offer>.btn[data-n^="so|"],.offer>.btn[data-n^="sgv|"]{min-width:104px;align-self:center;text-align:center;line-height:1.2}
+.offer>.btn.give{background:linear-gradient(135deg,var(--grn),#2a9d68);color:#06150d}
 .pbtn{border-color:color-mix(in srgb,var(--gold) 55%,var(--line));animation:pglow 2.6s ease-in-out infinite}
 @keyframes pglow{50%{box-shadow:0 0 14px -2px var(--gold)}}
 #pwin{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:#000a;opacity:0;transition:opacity .3s}
@@ -1132,7 +1138,7 @@ function sellTo(o,x){let SATR=null;
   addCoins(x.v);let tt=TT('Продано: +'+fmt(x.v)+' PC COIN','Sold: +'+fmt(x.v)+' PC COIN');if(SATR!=null){rpUpd('pc',SATR);const f=satFace(SATR);tt+=TT(' · клиент ',' · customer ')+f[0]+' '+Math.round(SATR*100)+'%'}toast(tt);save();
   setTimeout(()=>{S.offers=S.offers.filter(z=>z.id!==o.id);if(tab==='sell')renderSell();save()},350)}
 const NAMES=['click','con','upg','inv','sell'];
-function go(n){if(n!==tab)sfx('tab');tab=n;$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+n));
+function go(n){if(S.mine&&n==='sell')n='con';if(n!==tab)sfx('tab');tab=n;$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+n));
   $$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===n));
   $('#ind').style.transform='translateX('+NAMES.indexOf(n)*100+'%)';
   ({con:renderCon,upg:renderUpg,inv:renderInv,sell:renderSell})[n]?.();afford()}
@@ -1207,8 +1213,10 @@ function renderGSell(){let h=marketHTML()+'<h2>Покупатели</h2>';
 function sellG(o,x){if(x.kit){const ki=S.kits.findIndex(k=>k.id===x.kit);if(ki<0)return;S.kits.splice(ki,1)}else{const g=S.goods[x.s];if(!(g&&g[x.i]>0))return;g[x.i]--}
   const card=$('[data-offer="'+o.id+'"]');card&&card.classList.add('sold');addCoins(x.v);toast('Продано: +'+fmt(x.v)+' PC COIN');save();
   setTimeout(()=>{S.og=S.og.filter(z=>z.id!==o.id);if(tab==='sell')renderGSell();save()},350)}
+let NAVINIT=0;
+function navSell(){const nv=$('nav');if(!nv)return;const on=!!S.mine,first=!NAVINIT;NAVINIT=1;if(first)nv.classList.add('nt');nv.classList.toggle('nosell',on);nv.style.setProperty('--nc',on?5:6);const b=nv.querySelector('[data-tab=sell]');if(b)b.disabled=on;if(first){void nv.offsetWidth;nv.classList.remove('nt')}}
 function setMode(){if(S.mode!=='st')ST_AUTO_OPENED=false;$$('.modes button').forEach(b=>b.classList.toggle('on',b.dataset.mode===(S.mine?'mine':S.mode)));const pc=S.mode==='pc';
-  $('[data-tab=con]').innerHTML=S.mine?'<span>⛏️</span>Ферма':S.mode==='pc'?'<span>🛠️</span>Конструктор':'<span>🛍️</span>'+TT('Магазин','Shop');go(tab);save()}
+  $('[data-tab=con]').innerHTML=S.mine?'<span>⛏️</span>Ферма':S.mode==='pc'?'<span>🛠️</span>Конструктор':'<span>🛍️</span>'+TT('Магазин','Shop');navSell();if(S.mine&&tab==='sell')tab='con';go(tab);save()}
 /* delivery */
 function order(d,label){const t=5+rnd(6),now=Date.now();S.dq.push({id:S.nid++,d,l:label,st:now,eta:now+t*1000});toast('Заказ оформлен: '+label+' · доставка '+t+' с');dqUI();save()}
 function arrive(o){const d=o.d;
@@ -1747,7 +1755,7 @@ function renderSell(){if(S.mode==='st')return stSellHTML();if(S.mode!=='pc')retu
   let h=marketHTML()+repHTML('pc')+'<h2>Покупатели</h2>';
   h+=S.offers.map(o=>{const b=BOTS[o.b],L=elig(o),rem=Math.max(0,o.exp-Date.now()),SU=o.w==='pc'?S.setups.filter(z=>z.pc&&pcOk(o,z.pc)):[];
     const chips=Object.entries(o.req).map(([k,t])=>CAT[k]?`<span class="chip t${t}">${ic(k,t,1)}от ${nm(k,t)}</span>`:`<span class="chip">${k==='fps'?'⚡ от '+t+' FPS':k==='temp'?'🌡️ до '+t+'°C':'🔇 до '+t+' дБ'}</span>`).join('');
-    return `<div class="card offer" data-offer="${o.id}"><span class="av">${b.e}</span><div class="t"><b>${b.n}</b><span class="x">×${o.m}</span><i>«${b.q}»</i><div class="chips">${o.w==='pc'?'<span class="chip">🖥️ ПК:</span>':'<span class="chip">Деталь:</span>'}${chips}</div>${o.w==='pc'?`<button class="btn sm sbtn ${SU.length?'give':''}" data-n="sgv|${o.id}">${SU.length?'🤝 '+TT('Отдать сетап','Hand over setup')+' ('+SU.length+')':'🪑 '+TT('Собрать сетап','Build setup')}</button>`:''}</div><button class="btn" data-sell="${o.id}" ${L.length?'':'disabled'}>${L.length?'Выбрать ('+L.length+')':'Нет'}</button><div class="bar" style="animation-duration:${Math.round(rem/100)/10}s"></div></div>`}).join('');
+    return `<div class="card offer" data-offer="${o.id}"><span class="av">${b.e}</span><div class="t"><b>${b.n}</b><span class="x">×${o.m}</span><i>«${b.q}»</i><div class="chips">${o.w==='pc'?'<span class="chip">🖥️ ПК:</span>':'<span class="chip">Деталь:</span>'}${chips}</div></div><button class="btn" data-sell="${o.id}" ${L.length?'':'disabled'}>${L.length?'Выбрать ('+L.length+')':'Нет'}</button><div class="bar" style="animation-duration:${Math.round(rem/100)/10}s"></div></div>`}).join('');
   h+=`<div style="color:var(--mut);font-size:12px;margin:0 0 10px">Текущий охват: уровень ${S.marketLevel}/5 · ${['','подъезды','знакомые','Авито','WB и Ozon','завод'][S.marketLevel]}</div>`;$('#p-sell').innerHTML=h;
 }
 /* ================= PCgrader update: промокоды, комплекты, СЕТАП, музыка ================= */
@@ -1980,11 +1988,14 @@ function stShopHTML(){let h=`<div style="display:flex;justify-content:flex-end;m
     h+=`<details data-d="st${c[0]}" ${OP.has('st'+c[0])?'open':''}><summary>${sti(c[0],2)}${scn(c)}</summary><div class="shop">`+STI.filter(x=>x.c===c[0]).map(x=>`<button class="buy t${x.r}" data-n="sb|${x.id}" data-price="${stBuyP(x)}">${stthumb(x)}<div><b>${sname(x)}</b><span>${m(stBuyP(x))}</span><small>${TT(...RARN[x.r])} · ${TT('на складе','in stock')}: ${sgN(x.id)}</small></div></button>`).join('')+'</div></details>'})});
   $('#p-con').innerHTML=h;afford();if(!ST_AUTO_OPENED){ST_AUTO_OPENED=true;setTimeout(()=>{if(S.mode==='st'&&tab==='con'&&!SB)stOpenFree()},0)}}
 function stPcHTML(p){const z=metric(p.t);return `<div class="row t${pcCls(p.t)}">${thumb(ic('case',pcCls(p.t)),'pc'+p.id,250)}<span class="nm">${CLS[pcCls(p.t)]} ПК №${p.id}${p.rf?' · Рефаб':''}<small style="display:block;color:var(--mut)">${z.fps} FPS · ${z.temp}°C · ${z.noise} дБ · ${TT('оценка','value')} ${fmt(pcv(p))}</small></span></div>`}
-function stInvHTML(){let h=`<h2>${TT('Готовые сетапы','Completed setups')}</h2>`+(S.setups.length?S.setups.map(z=>`<div class="card"><b>${esc(z.name)}</b><div style="font-size:12px;color:var(--mut);margin:4px 0">${TT('Для покупателя','For buyer')}: ${esc(z.buyer)} · ${TT('Оценка','Value')}: ${fmt(z.value)}</div>${z.preview||''}<div style="font-size:11px;color:var(--mut);margin-top:8px">🤝 ${TT('Отдать сетап можно в разделе «Продажа» режима «ПК» — покупателю, которому подходит его компьютер.','Hand this setup over in the “Sell” tab of PC mode — to a buyer whose requirements its PC meets.')}</div></div>`).join(''):`<div class="empty">${TT('Готовых сетапов пока нет. Соберите заказ и сохраните его сюда.','No completed setups yet. Build an order and save it here.')}</div>`)+`<h2>${TT('Мои компьютеры (из основного режима)','My computers (from the main mode)')}</h2>`+(S.pcs.length?`<div class="card">${S.pcs.map(stPcHTML).join('')}</div>`:`<div class="empty">${TT('Готовых ПК нет. Соберите компьютер в режиме «ПК»: он понадобится для заказов.','No ready PCs. Build a computer in PC mode: you will need it for orders.')}</div>`);
+function stInvHTML(){let h=`<h2>${TT('Готовые сетапы','Completed setups')}</h2>`+(S.setups.length?S.setups.map(z=>`<div class="card"><b>${esc(z.name)}</b><div style="font-size:12px;color:var(--mut);margin:4px 0">${TT('Для покупателя','For buyer')}: ${esc(z.buyer)} · ${TT('Оценка','Value')}: ${fmt(z.value)}</div>${z.preview||''}<div style="font-size:11px;color:var(--mut);margin-top:8px">🤝 ${TT('Отдать сетап можно в разделе «Продажа» этого режима — покупателю, которому подходит его компьютер.','Hand this setup over in the “Sell” tab of this mode — to a buyer whose requirements its PC meets.')}</div></div>`).join(''):`<div class="empty">${TT('Готовых сетапов пока нет. Соберите заказ и сохраните его сюда.','No completed setups yet. Build an order and save it here.')}</div>`)+`<h2>${TT('Мои компьютеры (из основного режима)','My computers (from the main mode)')}</h2>`+(S.pcs.length?`<div class="card">${S.pcs.map(stPcHTML).join('')}</div>`:`<div class="empty">${TT('Готовых ПК нет. Соберите компьютер в режиме «ПК»: он понадобится для заказов.','No ready PCs. Build a computer in PC mode: you will need it for orders.')}</div>`);
   STG.forEach(g=>{h+=`<h2>${TT(...g[1])}</h2>`;let any=0;SC.filter(c=>c[2]===g[0]).forEach(c=>{const L=STI.filter(x=>x.c===c[0]&&sgN(x.id)>0);if(!L.length)return;any=1;
     h+=`<div class="card"><small style="color:var(--mut)">${scn(c)}</small>`+L.map(x=>`<div class="row t${x.r}">${stthumb(x)}<span class="nm">${sname(x)}<small style="display:block;color:var(--mut)">${TT(...RARN[x.r])}</small></span><span class="cnt">×${sgN(x.id)}</span></div>`).join('')+'</div>'});
     if(!any)h+=`<div class="empty">${TT('Пока пусто. Загляните в магазин сетапа.','Nothing yet. Visit the setup shop.')}</div>`});
   $('#p-inv').innerHTML=h}
+function stPcOffer(o){const b=BOTS[o.b],rem=Math.max(0,o.exp-Date.now()),SU=S.setups.filter(z=>z.pc&&pcOk(o,z.pc));
+  const chips=Object.entries(o.req).map(([k,t])=>CAT[k]?`<span class="chip t${t}">${ic(k,t,1)}от ${nm(k,t)}</span>`:`<span class="chip">${k==='fps'?'⚡ от '+t+' FPS':k==='temp'?'🌡️ до '+t+'°C':'🔇 до '+t+' дБ'}</span>`).join('');
+  return `<div class="card offer" data-offer="${o.id}"><span class="av">${b.e}</span><div class="t"><b>${b.n}</b><span class="x">×${o.m}</span><i>«${b.q}»</i><div class="chips"><span class="chip">🖥️ ПК:</span>${chips}</div></div><button class="btn ${SU.length?'give':''}" data-n="sgv|${o.id}">${SU.length?TT('Отдать сетап','Hand over setup')+' ('+SU.length+')':TT('Собрать сетап','Build setup')}</button><div class="bar" style="animation-duration:${Math.round(rem/100)/10}s"></div></div>`}
 function stSellHTML(){const n=S.sst.n,avg=n?S.sst.sum/n:0;
   let h=marketHTML()+`<h2>${TT('Сборка сетапа','Setup order')}</h2><div class="card" style="font-size:12px;color:var(--mut)">${TT('Репутация мастера сетапов','Setup master reputation')}: <b style="color:var(--gold2)">★ ${n?(avg*5).toFixed(1):'—'}</b> · ${TT('выполнено заказов','orders done')}: ${n}</div>`+repHTML('st');
   h+=S.so.map(o=>{const b=STB[o.b],rem=Math.max(0,o.exp-Date.now());
@@ -1992,6 +2003,7 @@ function stSellHTML(){const n=S.sst.n,avg=n?S.sst.sum/n:0;
     if(o.fps)ch.push(`<span class="chip">⚡ ${o.fps} FPS</span>`);if(o.cpu)ch.push(`<span class="chip">🧠 CPU ${o.cpu+1}+</span>`);if(o.ram)ch.push(`<span class="chip">🧩 RAM ${o.ram+1}+</span>`);
     b.per.forEach(k=>ch.push(`<span class="chip">${TT(...PERN[k])}</span>`));if(b.mons>1)ch.push(`<span class="chip">🖥️×2</span>`);if(b.rgb)ch.push(`<span class="chip">🌈 RGB ${b.rgb}+</span>`);if(b.deco)ch.push(`<span class="chip">🪴 ${b.deco}+</span>`);b.dk.forEach(k=>ch.push(`<span class="chip">${TT(...DKN[k])}</span>`));
     return `<div class="card offer" data-offer="${o.id}"><span class="av">${b.e}</span><div class="t"><b>${TT(...b.n)}</b><span class="x">×${o.m}</span><i>«${TT(...b.q)}»</i><div class="chips">${ch.join('')}</div></div><button class="btn" data-n="so|${o.id}">${TT('Собрать','Build')}</button><div class="bar" style="animation-duration:${Math.round(rem/100)/10}s"></div></div>`}).join('');
+  const po=S.offers.filter(o=>o.w==='pc');h+=`<h2>${TT('Покупатели сетапов','Setup buyers')}</h2>`+(po.length?po.map(stPcOffer).join(''):`<div class="empty">${TT('Покупателей пока нет. Скоро появятся новые.','No buyers yet. New ones will appear soon.')}</div>`);
   h+=`<div style="color:var(--mut);font-size:12px;margin:0 0 10px">${TT('Охват: уровень','Reach: level')} ${S.marketLevel}/5 · ${TT('общий для всех режимов','shared by all modes')}</div>`;$('#p-sell').innerHTML=h}
 /* ---------- конструктор сетапа ---------- */
 function stAvail(id,except){let used=0;const sel=SB.sel;SLOTS.forEach(s=>{if(s[0]!=='pc'&&sel[s[0]]===id&&s[0]!==except)used++});(sel.deco||[]).forEach((x,i)=>{if(x===id&&('d'+i)!==except)used++});return sgN(id)-used}
@@ -2217,7 +2229,7 @@ setInterval(()=>{
   guardTick();dqTick();avTick();salesTick();let g=false;const n1=S.og.length;S.og=S.og.filter(o=>o.exp>now);if(S.og.length!==n1)g=true;
   let so=false;const n2=S.so.length;S.so=S.so.filter(o=>o.exp>now||(SB&&SB.oid===o.id));if(S.so.length!==n2)so=true;const capS=offerCap('st');while(S.so.length>capS){let k=-1,ex=Infinity;S.so.forEach((z,i)=>{if(!(SB&&SB.oid===z.id)&&z.exp<ex){ex=z.exp;k=i}});if(k<0)break;S.so.splice(k,1);so=true}while(S.so.length<capS){S.so.push(newSO());so=true}
   ['ph','con'].forEach(md=>{while(S.og.filter(o=>o.mode===md).length<12){S.og.push(newGOffer(md));g=true}});
-  if((S.mode==='pc'?ch:S.mode==='st'?so:g)&&tab==='sell'&&!$('#sheet').classList.contains('on')&&!SB)renderSell();
+  if((S.mode==='pc'?ch:S.mode==='st'?(so||ch):g)&&tab==='sell'&&!$('#sheet').classList.contains('on')&&!SB)renderSell();
 },1000);
 setInterval(save,4000);
 afford();setMode();dqTick();initI18N();setFps();unlockAudio();loadTrack();if(OLDMINER)setTimeout(()=>toast('Старый майнер из кликера удалён, потраченные монеты возвращены'),700);
