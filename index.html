@@ -160,7 +160,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 #avito.on{display:flex;animation:up .3s}body.avon::before{background:#fff}
 .avh{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #e5e7eb}
 .avb{border:0;background:#f1f3f5;color:#111;border-radius:10px;width:36px;height:36px;font-size:18px;cursor:pointer}
-.avlogo{display:flex;align-items:center;gap:3px;font:700 20px Unbounded,Onest,sans-serif;color:#111}.avlogo i{width:10px;height:10px;border-radius:50%}
+.avlogo{display:flex;align-items:center;gap:3px;font:700 20px Unbounded,Onest,sans-serif;color:#111}.avlogo .avw{font:800 24px Unbounded,Onest,sans-serif;letter-spacing:-.03em;color:#04e061;line-height:1}.avlogo i{width:10px;height:10px;border-radius:50%}
 .avlogo i:nth-child(1){background:#04e061}.avlogo i:nth-child(2){background:#0af}.avlogo i:nth-child(3){background:#965eeb}.avlogo i:nth-child(4){background:#ff4053}.avlogo span{margin-left:4px}
 .avbal{margin-left:auto;font-weight:700;display:flex;align-items:center;gap:4px}
 .avtabs{display:flex;gap:8px;padding:10px 12px;overflow-x:auto;border-bottom:1px solid #eef0f2;flex:none}
@@ -393,7 +393,7 @@ header{background:color-mix(in srgb,var(--bg) 94%,transparent)}nav{background:co
 <button data-tab="sell"><span>💸</span>Продажа</button>
 <button data-av><span>🏷️</span>Авито</button></nav>
 <div id="sheet"><div class="sh"><h3 id="sht"></h3><div id="shb"></div><button class="btn" data-close style="width:100%;margin-top:6px">Закрыть</button></div></div>
-<div id="avito"><div class="avh"><button class="avb" data-avx aria-label="Назад">←</button><div class="avlogo"><i></i><i></i><i></i><i></i><span>Авито</span></div><div class="avbal"><span id="avbal"></span></div></div><div class="avtabs" id="avtabs"></div><div class="avg" id="avl"></div></div>
+<div id="avito"><div class="avh"><button class="avb" data-avx aria-label="Назад">←</button><div class="avlogo"><span class="avw">avito</span></div><div class="avbal"><span id="avbal"></span></div><button class="avb" data-avrf aria-label="Обновить" title="Обновить">↻</button></div><div class="avtabs" id="avtabs"></div><div class="avg" id="avl"></div></div>
 <div id="glock"></div><div id="rentb"><span id="rbt"></span><button class="btn sm" data-n="rpay">Оплатить</button></div>
 <div id="rst"><div class="rbox"><div class="rico">⚠️</div><h3>Сбросить весь прогресс?</h3><p>Будут удалены монеты, детали, компьютеры, майнинг-ферма, апгрейды и заказы. Тема, язык и звук сохранятся. Отменить это нельзя.</p><button class="rhold" id="rhold"><i></i><span>Удерживайте, чтобы сбросить</span></button><button class="btn alt" data-rcancel style="width:100%">Отмена</button></div></div>
 <div id="rfin"><div class="rspin">🔄</div><div>Прогресс сброшен</div><small>Загружаем новую игру…</small></div>
@@ -826,9 +826,10 @@ function avInfo(l){
   const x=GS[l.sec].it[l.i],defs=fdefs(l.sec,x),est=l.f.reduce((a,id)=>a+Math.round(x.p*defs.find(z=>z[0]===id)[2]),0);
   return{t:x.n+' · не работает',s:l.f.map(id=>defs.find(z=>z[0]===id)[1].split(':')[0]).join(', ')+'. Ремонт около '+fmt(est),ph:devIcon(x.n,0,l.f.includes('scr')?CRACK:'')}}
 function renderAv(a){
-  const T=[['all','Все'],['sell','💰 Продать'],['parts','Детали ПК'],['pcs','Готовые ПК'],['ph','Телефоны'],['con','Консоли'],['brk','Сломанные']];
+  const T=[['all','Все'],['lim','⭐ Лимит'],['sell','💰 Продать'],['parts','Детали ПК'],['pcs','Готовые ПК'],['ph','Телефоны'],['con','Консоли'],['brk','Сломанные']];
   $('#avtabs').innerHTML=T.map(x=>`<button data-avtab="${x[0]}" class="${AV.tab===x[0]?'on':''}">${x[1]}</button>`).join('');
   const top0=$('#avl').scrollTop;$('#avl').classList.toggle('still',!!a);
+  if(AV.tab==='lim'){S.limDot=false;const d=$('[data-av]');if(d)d.classList.remove('dot');$('#avl').innerHTML=window.limHTML();$('#avl').scrollTop=top0;afford();return}
   if(AV.tab==='sell'){$('#avl').innerHTML=avSellHTML();$('#avl').scrollTop=top0;afford();return}
   const f=l=>AV.tab==='all'||(AV.tab==='parts'&&l.k==='part')||(AV.tab==='pcs'&&l.k==='pc')||(AV.tab==='brk'&&l.k==='broken')||(AV.tab==='ph'&&l.k==='good'&&GS[l.sec].m==='ph')||(AV.tab==='con'&&l.k==='good'&&GS[l.sec].m==='con');
   $('#avl').innerHTML=AVL.filter(f).sort((a,b)=>b.d-a.d).map(l=>{const i=avInfo(l);
@@ -836,6 +837,13 @@ function renderAv(a){
   $('#avl').scrollTop=top0;afford()}
 function avBuy(id){const l=AVL.find(x=>x.id===id);if(!l)return toast('Уже купили до вас',1);if(S.c<l.price)return;S.c-=l.price;
   const nmm=avInfo(l).t;AVL=AVL.filter(x=>x.id!==id);order(l.k==='part'?{k:'part',c:l.c,t:l.t}:l.k==='good'?{k:'good',sec:l.sec,i:l.i}:l.k==='pc'?{k:'pc',t:l.t.slice()}:{k:'rep',sec:l.sec,i:l.i,f:l.f},nmm);afford();renderAv(1)}
+function avRefresh(manual){const now=Date.now();
+  if(manual){if(now-(S.lastRf||0)<10000)return toast(TT('Обновить можно раз в 10 секунд','You can refresh once every 10 seconds'),1);S.lastRf=now}
+  AVL=[];const n=28+Math.floor(Math.random()*10);for(let i=0;i<n;i++)AVL.push(newListing());
+  if($('#avito').classList.contains('on')){AV.dirty=0;AV.last=now;renderAv(1)}
+  if(window.limRoll)window.limRoll(manual?.08:.04);
+  sfx('pop');if(manual)toast(TT('Предложения обновлены','Listings refreshed'));save()}
+window.avRefresh=avRefresh;
 function avTick(){const now=Date.now(),n0=AVL.length;let ch=false;
   AVL=AVL.filter(l=>l.exp>now&&Math.random()>.012);if(AVL.length!==n0)ch=true;
   let add=0;while(AVL.length<28&&add<5){AVL.push(newListing());add++;ch=true}
@@ -1043,7 +1051,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b
 document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.d){d.open?OP.add(d.dataset.d):OP.delete(d.dataset.d)}},true);
 document.addEventListener('click',e=>{
   if(e.target.id==='sheet')return closeSheet();
-  const t=e.target.closest('[data-tab],[data-up],[data-b],[data-slot],[data-sell],[data-market],[data-cfgx],[data-mpick],[data-mclr],[data-cfg],[data-skin],[data-lg],[data-av],[data-avx],[data-avtab],[data-avbuy],[data-rfix],[data-mode],[data-gb],[data-gsell],[data-usel],[data-utgt],[data-umult],[data-uch],[data-ugo],[data-ufil],[data-si],[data-us],[data-upc],[data-close],[data-snd],[data-mus],[data-fps],[data-gfx],[data-trash],[data-reset],[data-rcancel],[data-mslot],[data-rbuy],[data-rfill],[data-rclr],[data-rsell],[data-pcedit],[data-avlist],[data-avcancel],#build');if(!t)return;
+  const t=e.target.closest('[data-tab],[data-up],[data-b],[data-slot],[data-sell],[data-market],[data-cfgx],[data-mpick],[data-mclr],[data-cfg],[data-skin],[data-lg],[data-av],[data-avx],[data-avrf],[data-avtab],[data-avbuy],[data-rfix],[data-mode],[data-gb],[data-gsell],[data-usel],[data-utgt],[data-umult],[data-uch],[data-ugo],[data-ufil],[data-si],[data-us],[data-upc],[data-close],[data-snd],[data-mus],[data-fps],[data-gfx],[data-trash],[data-reset],[data-rcancel],[data-mslot],[data-rbuy],[data-rfill],[data-rclr],[data-rsell],[data-pcedit],[data-avlist],[data-avcancel],[data-limbuy],#build');if(!t)return;
   const D=t.dataset;
   if(D.close!==undefined)return closeSheet();
   if(D.cfgx!==undefined)return closeCfg();
@@ -1068,6 +1076,8 @@ document.addEventListener('click',e=>{
     takeItem(k,1);S.won[k]--;if(S.won[k]<=0)delete S.won[k];
     S.sales.push({id:S.nid++,k,n:it.n,v:Math.round(it.p*o[0]*rr(.95,1.05)),at:Date.now()+(o[1]+rnd(o[2]-o[1]+1))*1000,by:SELL[rnd(SELL.length)][1]});
     toast('Выставлено на Авито: '+it.n);save();afford();renderAv(1);return}
+  if(D.avrf!==undefined){window.avRefresh(1);return}
+  if(D.limbuy){window.limBuy(D.limbuy);return}
   if(D.avcancel){const s=S.sales.find(x=>x.id==D.avcancel);if(!s)return;S.sales=S.sales.filter(x=>x!==s);giveItem(s.k);S.won[s.k]=(S.won[s.k]||0)+1;toast('Снято с продажи');save();renderAv(1);return}
   if(D.snd!==undefined){SND=!SND;LSset('pcg_snd',SND?'1':'0');cfgRefresh();sfx('ok');return}
   if(D.mus!==undefined){MUS=!MUS;LSset('pcg_mus',MUS?'1':'0');musicSync();cfgRefresh();return}
@@ -2264,12 +2274,14 @@ function ownedMap(){const m=new Map();
   const add=(ci,ti)=>{const c=CATS[ci],x=c&&c.it[ti];if(!x)return;const key=c.k+':'+ti;m.set(key,{key,k:c.k,n:x[0],p:x[1],t:rar(x[1])})};
   CATS.forEach((c,ci)=>{const a=S.stock[c.k]||[];a.forEach((q,ti)=>{if(q>0)add(ci,ti)})});
   (S.pcs||[]).forEach(pc=>(pc.t||[]).forEach((ti,ci)=>{if(ti>=0)add(ci,ti)}));
+  Object.keys(S.goods||{}).forEach(k=>{const sec=GS[k];if(!sec)return;const g=S.goods[k]||{};Object.keys(g).forEach(i=>{const x=sec.it[+i];if(g[i]>0&&x){const key='g:'+k+':'+i;m.set(key,{key,k:'g',ico:x.i||sec.ic,n:x.n,p:x.p,t:rar(x.p)})}})});
+  (S.lim||{}).constructor===Object&&Object.keys(S.lim||{}).forEach(id=>{const it=LIM.find(z=>z.id===id);if(it&&S.lim[id]>0)m.set('l:'+id,{key:'l:'+id,k:'lim',ico:it.ic,n:it.n,p:it.pr,t:rar(it.pr)})});
   return m}
 function shKeys(m){if(Array.isArray(S.showx))return S.showx.filter(k=>m.has(k)).slice(0,3);
   return [...m.values()].sort((a,b)=>b.p-a.p).slice(0,3).map(x=>x.key)}
 function showcase(){const m=ownedMap();return shKeys(m).map(k=>m.get(k)).filter(Boolean)}
 function shPick(){const m=ownedMap(),cur=shKeys(m),items=[...m.values()].sort((a,b)=>b.p-a.p).map(x=>{const on=cur.includes(x.key);
-    return{c:'t'+x.t,h:`${ic(x.k,x.t)}<span class="g">${esc(x.n)}<small style="display:block;color:var(--mut)">${on?'✓ '+TT('на витрине','on display'):TT('нажмите, чтобы выставить','tap to display')}</small></span>`,
+    return{c:'t'+x.t,h:`${ic(x.ico||x.k,x.t)}<span class="g">${esc(x.n)}<small style="display:block;color:var(--mut)">${on?'✓ '+TT('на витрине','on display'):TT('нажмите, чтобы выставить','tap to display')}</small></span>`,
       fn:()=>{let arr=cur.slice();if(on)arr=arr.filter(k=>k!==x.key);else{if(arr.length>=3)return toast(TT('На витрине максимум 3 предмета','Showcase holds at most 3 items'),1);arr.push(x.key)}
         S.showx=arr;save();sfx('tab');profRefresh();setTimeout(shPick,260)}}});
   if(!items.length)return toast(TT('Пока нечего выставлять: купите или соберите детали','Nothing to show yet: buy or build parts'),1);
@@ -2303,21 +2315,59 @@ const ACH=[
  {id:'show3',e:'🖼️',n:['Витрина','Showcase'],d:['Выставьте 3 предмета на витрину','Put 3 items on the showcase'],r:1000,c:s=>Array.isArray(s.showx)&&s.showx.length>=3},
  {id:'trust',e:'🤍',n:['Доверие клиентов','Customer trust'],d:['Поднимите рейтинг доверия до 90%','Raise trust rating to 90%'],r:4000,c:s=>!!(s.rp&&s.rp.pc>=0.9)}
 ];
-let ACHX=false;
+let ACHX=false,ACHO=false;
 function achDone(){return Object.keys(S.achd||{}).length}
+const ACHQ=[];let ACHRUN=false;
+function achPop(a){ACHQ.push(a);if(!ACHRUN)achNext()}
+function achNext(){const a=ACHQ.shift();if(!a){ACHRUN=false;return}ACHRUN=true;
+  const el=document.createElement('div');el.className='achpop';
+  el.innerHTML=`<div class="ap-e">${a.e}</div><b>${TT('Достижение','Achievement')}</b><b class="ap-n">${TT(a.n[0],a.n[1])}</b><small>+${fmt(a.r)} PC COIN</small>`;
+  document.body.appendChild(el);sfx('win');
+  setTimeout(()=>el.remove(),3800);setTimeout(achNext,700)}
 function achCheck(){S.achd=S.achd||{};const got=[];
   ACH.forEach(a=>{if(S.achd[a.id])return;let ok=false;try{ok=!!a.c(S)}catch(e){}if(ok){S.achd[a.id]=1;S.c+=a.r;got.push(a)}});
-  if(got.length){$('#coins').textContent=fmt(S.c);got.forEach(a=>toast('🏆 '+TT(a.n[0],a.n[1])+' +'+fmt(a.r)+' PC COIN'))}
+  if(got.length){$('#coins').textContent=fmt(S.c);got.forEach(a=>achPop(a))}
   return got}
-setInterval(()=>{try{achCheck()}catch(e){console.error(e)}},1000);
+setInterval(()=>{try{achCheck()}catch(e){console.error(e)}try{limTick()}catch(e){console.error(e)}},1000);
+const LIM=[
+ {id:'ps4ss',n:'PS 4 Slim Spider-Man Edition',ic:'cons',pr:185000},
+ {id:'intelgold',n:'Intel Gold',ic:'cpu',pr:95000},
+ {id:'rtx9090',n:'RTX 9090',ic:'gpu',pr:1500000},
+ {id:'asm',n:'Диск The Amazing Spider-Man',ic:'disc',pr:70000},
+ {id:'tlou3',n:'Диск The Last of Us (PS3)',ic:'disc',pr:88000}];
+window.limRoll=p=>{S.limAv=S.limAv||[];const now=Date.now();if(S.limAv.length>=2||Math.random()>=p)return;
+  const ids=LIM.map(x=>x.id).filter(id=>!S.limAv.some(x=>x.id===id));if(!ids.length)return;
+  const id=ids[Math.floor(Math.random()*ids.length)];S.limAv.push({id,exp:now+240000});S.limDot=true;
+  const it=LIM.find(x=>x.id===id);toast('⭐ '+TT('На Авито появился лимитированный товар: ','Limited item on Avito: ')+it.n,0);sfx('win')};
+function limOn(){return (S.limAv||[]).filter(x=>x.exp>Date.now())}
+function limTick(){S.limAv=S.limAv||[];const now=Date.now(),n0=S.limAv.length;S.limAv=S.limAv.filter(x=>x.exp>now);let ch=S.limAv.length!==n0;
+  if(!S.nextAvRf)S.nextAvRf=now+75000;
+  if(now>=S.nextAvRf){S.nextAvRf=now+(60+Math.random()*30)*1000;if(window.avRefresh)window.avRefresh(0)}
+  const d=$('[data-av]');if(d)d.classList.toggle('dot',!!S.limDot&&S.limAv.length>0);
+  if($('#avito').classList.contains('on')&&AV.tab==='lim')renderAv(1);
+  return ch}
+function limHTML(){const av=limOn();
+  return `<div class="avsec">⭐ ${TT('Лимитированные товары','Limited items')}</div><div class="tnote" style="margin:0 0 8px">${TT('Нельзя продать покупателю или использовать в сборке ПК. Только для витрины.','Cannot be sold to customers or used in PC builds. Showcase only.')}</div>`+
+    (av.length?av.map(x=>{const it=LIM.find(z=>z.id===x.id);const sec=Math.max(0,Math.round((x.exp-Date.now())/1000));return `<div class="avc lim"><div class="avp">${ic(it.ic,rar(it.pr))}<span class="avd">${TT('Лимит','Limited')}</span></div><div class="avt">${it.n}</div><div class="avpr">${fmt(it.pr)} ${COIN(16)}</div><div class="avx">${TT('Осталось','Left')} ${sec} ${TT('с','s')}</div><button class="avbuy" data-limbuy="${it.id}">${TT('Купить','Buy')}</button></div>`}).join(''):`<div class="avempty" style="padding:20px 10px">${TT('Сейчас лимитированных товаров нет. Они появляются на Авито неожиданно.','No limited items right now. They appear on Avito unexpectedly.')}</div>`)}
+function limBuy(id){const it=LIM.find(x=>x.id===id),av=limOn().find(x=>x.id===id);
+  if(!it||!av)return toast(TT('Товар уже недоступен','This item is gone'),1);
+  if(S.c<it.pr)return toast(TT('Не хватает монет','Not enough coins'),1);
+  S.c-=it.pr;S.lim=S.lim||{};S.lim[id]=(S.lim[id]||0)+1;S.limAv=S.limAv.filter(x=>x.id!==id);
+  toast(TT('Куплено: ','Bought: ')+it.n+TT('. Выставить можно только на витрине','. Showcase only'));save();afford();renderAv(1)}
+window.limHTML=limHTML;window.limBuy=limBuy;
 function achHTML(){const en=LANG==='en';S.achd=S.achd||{};
   const row=a=>{const ok=!!S.achd[a.id];return `<div class="ach${ok?' ok':''}"><span class="ai">${ok?a.e:'🔒'}</span><span class="at"><b>${en?a.n[1]:a.n[0]}</b><small>${en?a.d[1]:a.d[0]}</small></span><span class="ar">${ok?'✓':'+'+fmt(a.r)}</span></div>`};
-  const open=ACH.filter(a=>S.achd[a.id]),shut=ACH.filter(a=>!S.achd[a.id]);
-  return `<div class="card achc"><div class="pgt">🏆 ${TT('Достижения','Achievements')} ${open.length}/${ACH.length}</div>`+
-    (open.map(row).join('')||`<div class="ach"><span class="at"><small>${TT('Пока ничего. Начните с первого тапа!','Nothing yet. Start with the first tap!')}</small></span></div>`)+
-    (shut.length?`<button class="btn sm achx" data-n="achx" style="width:100%;margin-top:8px">${ACHX?'▴ '+TT('Скрыть закрытые','Hide locked'):'▾ '+TT('Показать закрытые','Show locked')} (${shut.length})</button>`+(ACHX?shut.map(row).join(''):''):'')+`</div>`}
+  const all=[...ACH.filter(a=>S.achd[a.id]),...ACH.filter(a=>!S.achd[a.id])];
+  return `<div class="card achc"><button class="achrow" data-n="achxo"><span class="achT">🏆 ${TT('Достижения','Achievements')}</span><span class="achn">${achDone()}/${ACH.length}</span><span class="achar">${ACHO?'▴':'▾'}</span></button>`+(ACHO?all.map(row).join(''):'')+`</div>`}
 document.head.insertAdjacentHTML('beforeend',`<style>
-.achc{margin-bottom:12px}.ach{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.ach:last-child{border:0}
+.achpop{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;width:128px;height:128px;z-index:95;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px;box-sizing:border-box;border-radius:18px;background:var(--card);border:1px solid var(--gold2);box-shadow:0 14px 32px -10px #000d,0 0 26px -8px var(--gold);text-align:center;pointer-events:none;animation:apin .55s cubic-bezier(.2,.9,.2,1) both,apout .45s ease-in 3.25s forwards}
+.achpop .ap-e{font-size:34px;line-height:1}.achpop b{font-size:10px;line-height:1.2;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}.achpop b.ap-n{font-size:12px;color:var(--tx);text-transform:none;letter-spacing:0}.achpop small{color:var(--gold2);font-weight:700;font-size:11px}
+@keyframes apin{from{transform:translateX(150%) rotate(14deg);opacity:0}60%{transform:translateX(-4%) rotate(-2deg);opacity:1}to{transform:none;opacity:1}}
+@keyframes apout{to{transform:translateY(-24px) scale(.82);opacity:0}}
+nav button.dot{position:relative}nav button.dot::after{content:'';position:absolute;top:5px;right:calc(50% - 17px);width:9px;height:9px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 8px #ff3b5c;animation:dotp 1.4s ease-in-out infinite}
+@keyframes dotp{50%{transform:scale(1.35)}}
+.avc.lim{border-color:var(--gold2)}
+.achc{margin-bottom:12px}.achrow{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:inherit;font:inherit;padding:4px 0;cursor:pointer;text-align:left}.achT{font-weight:700;font-size:15px}.achn{margin-left:auto;font-weight:700;color:var(--gold2)}.achar{width:22px;text-align:center;color:var(--cy);font-size:16px}.ach{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.ach:last-child{border:0}
 .ach:not(.ok){opacity:.55}.ach .ai{width:28px;text-align:center;font-size:18px;flex:none}.ach .at{flex:1;min-width:0;display:flex;flex-direction:column}
 .ach .at small{color:var(--mut);font-size:11px;line-height:1.3}.ach .ar{font-weight:700;color:var(--mut);font-size:12px;flex:none}
 .ach.ok .at b{color:var(--gold2)}.ach.ok .ar{color:var(--grn)}
@@ -2332,7 +2382,7 @@ function profHTML(){const earn=S.earn||0,lv=lvlOf(earn),lo=300*(lv-1)*(lv-1),hi=
 ${PK?`<div class="card" style="margin-top:12px"><div class="pgt">${TT('Аватарка','Avatar')}</div><div class="pgrid">${AVS.map(a=>`<button data-n="pset|${a.id}" class="${P.av===a.id?'on':''}" aria-label="${a.n[en?1:0]}">${avTile(a)}</button>`).join('')}</div><div class="prow"><button class="btn" data-n="pgal">🖼️ ${TT('Из галереи','From gallery')}</button>${TU&&TU.photo_url?`<button class="btn" data-n="ptg">✈️ ${TT('Из Telegram','From Telegram')}</button>`:''}</div></div>`:''}
 ${achHTML()}<div class="pst"><div class="card"><small>PC COIN ${TT('заработано','earned')}</small><b>${fmt(earn)}</b></div><div class="card"><small>${TT('Рейтинг доверия','Trust rating')}</small><b>${trust}/100</b></div><div class="card"><small>${TT('Достижения','Achievements')}</small><b>${ach}</b></div><div class="card"><small>${TT('Продано товаров','Items sold')}</small><b>${fmt(S.sold||0)}</b></div></div>
 <h2>${TT('Витрина коллекции','Collection showcase')}</h2>
-<button class="btn sm" data-n="shpick" style="margin:0 0 8px">✎ ${TT('Выбрать витрину','Choose showcase')}</button>${sh.length?`<div class="pshow">${sh.map(x=>`<div class="psi t${x.t}"><div class="pic">${ic(x.k,x.t)}</div><b>${esc(x.n)}</b><span class="prar">${RARN[x.t][en?1:0]}</span></div>`).join('')}</div>`:`<div class="card" style="color:var(--mut);font-size:13px">${TT('Покупайте и собирайте детали: самые редкие появятся здесь.','Buy and collect parts: the rarest ones will appear here.')}</div>`}`}
+<button class="btn sm" data-n="shpick" style="margin:0 0 8px">✎ ${TT('Выбрать витрину','Choose showcase')}</button>${sh.length?`<div class="pshow">${sh.map(x=>`<div class="psi t${x.t}"><div class="pic">${ic(x.ico||x.k,x.t)}</div><b>${esc(x.n)}</b><span class="prar">${RARN[x.t][en?1:0]}</span></div>`).join('')}</div>`:`<div class="card" style="color:var(--mut);font-size:13px">${TT('Покупайте и собирайте детали: самые редкие появятся здесь.','Buy and collect parts: the rarest ones will appear here.')}</div>`}`}
 function profRefresh(){const b=$('#profb');if(!b)return;const st=b.scrollTop;b.innerHTML=profHTML();b.scrollTop=st;profBtn()}
 function openProf(){PK=false;profRefresh();const o=$('#prof');o.classList.remove('out');o.classList.add('on','ent');setTimeout(()=>o.classList.remove('ent'),900);sfx('open')}
 function closeProf(){const o=$('#prof');if(!o||!o.classList.contains('on')||o.classList.contains('out'))return;o.classList.add('out');sfx('close');setTimeout(()=>o.classList.remove('on','out'),280)}
@@ -2341,7 +2391,7 @@ document.body.insertAdjacentHTML('beforeend',`<div id="prof"><div class="cfgh"><
 document.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(!t||t.disabled)return;const a=t.dataset.n.split('|'),A=a[0];
   if(A==='prof')return openProf();if(A==='profx')return closeProf();
   if(A==='pav'){PK=!PK;sfx('tab');return profRefresh()}
-  if(A==='shpick')return shPick();if(A==='achx'){ACHX=!ACHX;sfx('tab');return profRefresh()}if(A==='pset'){P.av=a[1];savP();sfx('tab');return profRefresh()}
+  if(A==='shpick')return shPick();if(A==='achx'){ACHX=!ACHX;sfx('tab');return profRefresh()}if(A==='achxo'){ACHO=!ACHO;sfx('tab');return profRefresh()}if(A==='pset'){P.av=a[1];savP();sfx('tab');return profRefresh()}
   if(A==='ptg'){P.av='tg';savP();sfx('tab');return profRefresh()}
   if(A==='pgal'){const f=$('#pfile');if(f){f.value='';f.click()}}
 });
