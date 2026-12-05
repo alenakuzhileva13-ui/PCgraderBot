@@ -530,7 +530,7 @@ document.addEventListener('visibilitychange',musicSync);
 let FR=0,fpsF=0,fpsT=0;
 function fpsLoop(t){if(!FPS){FR=0;return}fpsF++;if(!fpsT)fpsT=t;if(t-fpsT>=500){$('#fps').textContent=Math.round(fpsF*1000/(t-fpsT))+' FPS';fpsF=0;fpsT=t}requestAnimationFrame(fpsLoop)}
 function setFps(){$('#fps').style.display=FPS?'block':'none';if(FPS&&!FR){FR=1;fpsT=0;requestAnimationFrame(fpsLoop)}}
-let LASTTAP=0;
+let LASTTAP=0,AVOT=0;
 const CATS=[
 {k:'cpu',n:'Процессор',it:[['Celeron G6900',90],['Core i3-12100',210],['Ryzen 5 5600',480],['Core i7-13700K',1100],['Ryzen 9 7950X',2400]]},
 {k:'mb',n:'Материнская плата',it:[['H610 mATX',70],['B450 ATX',160],['B550 Gaming',340],['Z690 Pro',720],['X670E Extreme',1500]]},
@@ -880,8 +880,9 @@ function renderAv(a){
   $('#avl').innerHTML=AVL.filter(f).sort((a,b)=>b.d-a.d).map(l=>{const i=avInfo(l);
     return `<div class="avc"><div class="avp">${i.ph}<span class="avd">−${Math.round(l.d*100)}%</span>${l.k==='broken'?'<span class="avk">Требует ремонта</span>':''}</div><div class="avpr">${fmt(l.price)} ${COIN(16)}</div><s>${fmt(l.base)}</s><div class="avt">${i.t}</div><div class="avsub">${i.s}</div><div class="avs">${l.s[0]} ${l.s[1]} · ★ ${l.rt}</div><div class="avx" data-exp="${l.exp}">Осталось ${Math.max(0,Math.round((l.exp-Date.now())/1000))} с</div><button class="avbuy" data-avbuy="${l.id}" data-price="${l.price}">Купить</button></div>`}).join('')||'<div class="avempty">Пока пусто. Боты скоро выложат новое.</div>';
   $('#avl').scrollTop=top0;afford()}
+function avExit(id){const b=document.querySelector(`[data-avbuy="${id}"]`),c=b&&b.closest('.avc');if(!c)return renderAv(1);c.classList.add('bought');setTimeout(()=>renderAv(1),420)}
 function avBuy(id){const l=AVL.find(x=>x.id===id);if(!l)return toast('Уже купили до вас',1);if(S.c<l.price)return;S.c-=l.price;S.avb=(S.avb||0)+1;
-  const nmm=avInfo(l).t;AVL=AVL.filter(x=>x.id!==id);order(l.k==='part'?{k:'part',c:l.c,t:l.t}:l.k==='good'?{k:'good',sec:l.sec,i:l.i}:l.k==='pc'?{k:'pc',t:l.t.slice()}:{k:'rep',sec:l.sec,i:l.i,f:l.f},nmm);afford();renderAv(1)}
+  const nmm=avInfo(l).t;AVL=AVL.filter(x=>x.id!==id);order(l.k==='part'?{k:'part',c:l.c,t:l.t}:l.k==='good'?{k:'good',sec:l.sec,i:l.i}:l.k==='pc'?{k:'pc',t:l.t.slice()}:{k:'rep',sec:l.sec,i:l.i,f:l.f},nmm);afford();avExit(id)}
 function avRefresh(manual){const now=Date.now();
   if(manual){if(now-(S.lastRf||0)<10000)return toast(TT('Обновить можно раз в 10 секунд','You can refresh once every 10 seconds'),1);S.lastRf=now}
   AVL=[];const n=28+Math.floor(Math.random()*10);for(let i=0;i<n;i++)AVL.push(newListing());
@@ -895,7 +896,7 @@ function avTick(){const now=Date.now(),n0=AVL.length;let ch=false;
   if(AVL.length<46&&Math.random()<.9){AVL.push(newListing());ch=true;if($('#avito').classList.contains('on'))sfx('pop')}
   if($('#avito').classList.contains('on')){if(ch&&AV.tab!=='sell')AV.dirty=1;
     if(AV.dirty&&now-(AV.last||0)>4000){AV.dirty=0;AV.last=now;renderAv(1)}
-    else $$('[data-exp]').forEach(e=>{e.textContent='Осталось '+Math.max(0,Math.round((+e.dataset.exp-now)/1000))+' с'})}}
+    else $$('[data-exp]').forEach(e=>{const lf=Math.max(0,Math.round((+e.dataset.exp-now)/1000));e.textContent='Осталось '+lf+' с';e.classList.toggle('urg',lf<=10)})}}
 const AVOPT=[[.85,3,6,'⚡ Быстро'],[1,8,15,'🏷️ По рынку'],[1.2,20,35,'💎 Дорого']];
 function rawIc(k){const a=k.split(':');if(a[0]==='p')return ic(a[1],+a[2]);const s=GS[a[1]],x=s.it[+a[2]];return ic(x.i||s.ic,rar(x.p))}
 function avSellHTML(){const L=mine(),now=Date.now(),own=[];let h='';
@@ -1042,12 +1043,12 @@ function mineAct(D){
 const GU={ts:[],xy:[],hold:[],dn:new Map(),until:0,strikes:0,last:0};
 function guardBot(){const n=GU.ts.length;if(n<10)return false;const iv=[];for(let i=1;i<n;i++)iv.push(GU.ts[i]-GU.ts[i-1]);
   const med=a=>{const q=a.slice().sort((x,y)=>x-y),h=q.length>>1;return q.length%2?q[h]:(q[h-1]+q[h])/2};
-  const mean=iv.reduce((a,b)=>a+b,0)/iv.length;if(mean>600)return false;
+  const mean=iv.reduce((a,b)=>a+b,0)/iv.length;if(mean>700)return false;
   const sd=Math.sqrt(iv.reduce((a,b)=>a+(b-mean)*(b-mean),0)/iv.length),cv=sd/mean,m0=med(iv),r=med(iv.map(x=>Math.abs(x-m0)))/m0;
   const still=GU.xy.every(q=>Math.abs(q[0]-GU.xy[0][0])<=1&&Math.abs(q[1]-GU.xy[0][1])<=1);
-  const fastHold=GU.hold.length>=8&&med(GU.hold.slice(-8))<15;
-  return mean<80||fastHold||(n>=16&&cv<.03&&r<.03)||(n>=12&&still&&cv<.05&&r<.05)}
-function guardLock(){const now=performance.now();if(now-GU.last>600000)GU.strikes=0;GU.strikes++;const sec=Math.min(180,30*GU.strikes);GU.until=now+sec*1000;GU.last=GU.until;GU.ts=[];GU.xy=[];GU.hold=[];
+  const fastHold=GU.hold.length>=8&&med(GU.hold.slice(-8))<18;
+  return mean<100||fastHold||(n>=12&&m0<120)||(n>=14&&cv<.05&&r<.05)||(n>=10&&still&&cv<.08&&r<.08)}
+function guardLock(){const now=performance.now();if(now-GU.last>600000)GU.strikes=0;GU.strikes++;GU.spam=0;const sec=Math.min(240,45*GU.strikes);GU.until=now+sec*1000;GU.last=GU.until;GU.ts=[];GU.xy=[];GU.hold=[];
   $('#coin').classList.add('locked');toast('🤖 Обнаружен автокликер. Клики заблокированы на '+sec+' с',1);clearTimeout(GU.tm);GU.tm=setTimeout(guardTick,sec*1000+60);guardTick()}
 function guardTick(){const g=$('#glock'),left=Math.ceil((GU.until-performance.now())/1000);if(left>0){g.textContent='🤖 Автокликер? Подождите '+left+' с';g.classList.add('on')}else{g.classList.remove('on');const c=$('#coin');c.classList.remove('locked');c.classList.remove('deny')}}
 function guardOK(e){if(!e.isTrusted)return false;const now=e.timeStamp;if(GU.until&&performance.now()>=GU.until&&$('#coin').classList.contains('locked'))guardTick();
@@ -1082,7 +1083,39 @@ const metricHTML=t=>{const z=metric(t);return `<div class="metric-grid"><div cla
 const UC=[75,60,45,30],upFee=(k,t)=>Math.round(price(k,t+1)*.4);
 let tab='click';
 const OP=new Set();
-function toast(x,bad){sfx(bad?'bad':/Продано|Авито:/.test(x)?'sell':/Успех|Получено|Починено|Восстановлено/.test(x)?'win':/Заказ оформлен|Куплено/.test(x)?'buy':/Доставлено/.test(x)?'deliver':/Компьютер собран/.test(x)?'build':/Площадка открыта/.test(x)?'level':'ok');const d=document.createElement('div');d.className='toast'+(bad?' bad':'');d.textContent=x;$('#toast').appendChild(d);setTimeout(()=>d.remove(),2400)}
+const NTF_ICO={ach:'🏆',rent:'🏠',lim:'⭐',sell:'💰',buy:'🛒',deliver:'🚚',bot:'🤖',bad:'⚠️',ok:'🔔',win:'✨'};
+function ntfClose(el){if(!el||el._c)return;el._c=1;el.classList.add('out');setTimeout(()=>el.remove(),380)}
+function ntf(o){const box=$('#toast');if(!box)return;const k=o.k||'ok',el=document.createElement('div');
+  el.className='ntf k-'+k+(o.go?' go':'');
+  el.innerHTML=`<div class="ap-e">${o.e||NTF_ICO[k]||'🔔'}</div><b>${esc(o.t||'')}</b><b class="ap-n">${esc(o.x||'')}</b>${o.sub?`<small>${esc(o.sub)}</small>`:''}${o.go?`<em class="ntfh">${TT('Нажмите, чтобы открыть','Tap to open')} ›</em>`:''}<i class="ntfb" style="animation-duration:${o.ttl||4200}ms"></i>`;
+  el.addEventListener('click',()=>{ntfClose(el);if(o.go){try{o.go()}catch(e){console.error(e)}}});
+  box.appendChild(el);
+  const live=[...box.children].filter(c=>!c._c);while(live.length>4)ntfClose(live.shift());
+  setTimeout(()=>ntfClose(el),o.ttl||4200)}
+function ntfHL(el){if(!el)return;try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}el.classList.remove('ntfhl');void el.offsetWidth;el.classList.add('ntfhl');setTimeout(()=>el.classList.remove('ntfhl'),3400)}
+function ntfCloseAll(keep){closeSheet();closeCfg();closePromo();if(keep!=='prof')closeProf();
+  if(keep!=='av'){clearTimeout(AVOT);const a=$('#avito');a.classList.remove('on','out');document.body.classList.remove('avon')}}
+function goAch(id){ntfCloseAll('prof');ACHO=true;const o=$('#prof');if(o&&o.classList.contains('on')&&!o.classList.contains('out'))profRefresh();else openProf();
+  setTimeout(()=>ntfHL(document.querySelector('#profb [data-ach="'+id+'"]')),520)}
+function goRent(){ntfCloseAll();S.mine=true;S.mode='pc';tab='con';setMode();setTimeout(()=>ntfHL(document.querySelector('.rentc')),380)}
+function goAv(t,sel){ntfCloseAll('av');clearTimeout(AVOT);const a=$('#avito');a.classList.remove('out');if(!a.classList.contains('on')){document.body.classList.add('avon');a.classList.add('on')}AV.tab=t;renderAv();setTimeout(()=>ntfHL(document.querySelector(sel)),420)}
+const goLim=()=>goAv('lim','#avl .lc'),goAvSell=()=>goAv('sell','#avtabs [data-avtab="sell"]');
+function goInv(){ntfCloseAll();go('inv')}
+function goClick(){ntfCloseAll();go('click');setTimeout(()=>ntfHL($('#coin')),250)}
+function toast(x,bad,go){x=String(x);
+  sfx(bad?'bad':/Продано|Авито:/.test(x)?'sell':/Успех|Получено|Починено|Восстановлено/.test(x)?'win':/Заказ оформлен|Куплено/.test(x)?'buy':/Доставлено/.test(x)?'deliver':/Компьютер собран/.test(x)?'build':/Площадка открыта/.test(x)?'level':'ok');
+  let e=null;const m=x.match(/^(\p{Extended_Pictographic}️?)\s*/u);if(m){e=m[1];x=x.slice(m[0].length)}
+  let k=bad?'bad':'ok',t=bad?TT('Внимание','Warning'):TT('Уведомление','Notification'),sub='',sw=0;
+  if(/лимитирован|Limited item/i.test(x)){k='lim';t=TT('Лимитка на Авито','Limited on Avito');go=go||goLim;sw=1}
+  else if(/аренд|\brent\b|premises|выселили|evicted/i.test(x)){k=bad?'bad':'rent';t=TT('Аренда','Rent');go=go||goRent}
+  else if(/автокликер|auto-?clicker/i.test(x)){k='bot';t=TT('Антиавтокликер','Anti-autoclicker');go=go||goClick}
+  else if(/^(Авито:|Avito:)/.test(x)){k='sell';t=TT('Авито','Avito');x=x.replace(/^(Авито|Avito):\s*/,'');go=go||goAvSell}
+  else if(/^(Продано|Sold)/.test(x)){k='sell';t=TT('Продажа','Sale')}
+  else if(/Доставлено|Delivered/.test(x)){k='deliver';t=TT('Доставка','Delivery');go=go||goInv}
+  else if(/Заказ оформлен|Куплено|Order placed|Bought/.test(x)){k=bad?'bad':'buy';t=TT('Покупка','Purchase')}
+  else if(/Успех|Получено|Починено|Восстановлено|Компьютер собран|Success|собран|Установлено/.test(x)&&!bad){k='win';t=TT('Успех','Success')}
+  const p=x.indexOf(': ');if(p>0&&p<46){const a=x.slice(0,p),b=x.slice(p+2);if(sw){sub=a;x=b}else{x=a;sub=b}}
+  ntf({k,e,t,x,sub,go,ttl:go?5600:bad?3800:4200})}
 var BUMP=null;
 function addCoins(n){S.c+=n;if(n>0)S.earn=(S.earn||0)+n;const e=$('#coins');e.textContent=fmt(S.c);if(BUMP)BUMP.cancel();if(GFX!=='min')BUMP=e.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:200});afford()}
 var AFR=0,AFC={};
@@ -1106,7 +1139,7 @@ function burst(e){if(GFX==='min')return;const n=GFX==='ultra'?10:GFX==='low'?3:5
 function fxText(e){const f=FXP.pop()||Object.assign(document.createElement('div'),{className:'fx'});f.textContent='+'+power();f.style.left=(e.clientX-14+rnd(30)-15)+'px';f.style.top=(e.clientY-30)+'px';document.body.appendChild(f);
   const an=f.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-64px)',opacity:0}],{duration:780,easing:'ease-out'});an.onfinish=()=>{f.remove();FXP.push(f)}}
 let FLIP=null;
-$('#coin').addEventListener('pointerdown',e=>{if(!guardOK(e))return;const nw=performance.now();if(nw-LASTTAP<250)return;if(!tap(e))return;S.taps=(S.taps||0)+1;LASTTAP=nw;sfx('tap');burst(e);
+$('#coin').addEventListener('pointerdown',e=>{if(!guardOK(e))return;const nw=performance.now();if(nw-LASTTAP<330){GU.spam=(GU.spam||0)+1;if(GU.spam>=20)guardLock();return}if(!tap(e))return;GU.spam=Math.max(0,(GU.spam||0)-3);S.taps=(S.taps||0)+1;LASTTAP=nw;sfx('tap');burst(e);
   if(GFX!=='min'){const sv=e.currentTarget.firstElementChild;let cx=1,cy=1;try{const mt=new DOMMatrix(getComputedStyle(sv).transform);cx=mt.a||1;cy=mt.d||1}catch(_){}
     if(FLIP)FLIP.cancel();
     FLIP=sv.animate([{transform:`scale(${cx},${cy})`,easing:'cubic-bezier(.4,0,.3,1)'},{transform:'scale(.62,.97)',offset:.38,easing:'cubic-bezier(.3,0,.2,1)'},{transform:'scale(1.025,1.01)',offset:.78,easing:'ease-out'},{transform:'scale(1,1)'}],{duration:440})}
@@ -1146,7 +1179,7 @@ document.addEventListener('click',e=>{
     takeItem(k,1);S.won[k]--;if(S.won[k]<=0)delete S.won[k];
     S.sales.push({id:S.nid++,k,n:it.n,v:Math.round(it.p*o[0]*rr(.95,1.05)),at:Date.now()+(o[1]+rnd(o[2]-o[1]+1))*1000,by:SELL[rnd(SELL.length)][1]});
     toast('Выставлено на Авито: '+it.n);save();afford();renderAv(1);return}
-  if(D.avrf!==undefined){window.avRefresh(1);return}
+  if(D.avrf!==undefined){const rb=t;rb.classList.remove('spin');void rb.offsetWidth;rb.classList.add('spin');setTimeout(()=>rb.classList.remove('spin'),700);window.avRefresh(1);return}
   if(D.limbuy){window.limBuy(D.limbuy);return}
   if(D.avcancel){const s=S.sales.find(x=>x.id==D.avcancel);if(!s)return;S.sales=S.sales.filter(x=>x!==s);giveItem(s.k);S.won[s.k]=(S.won[s.k]||0)+1;toast('Снято с продажи');save();renderAv(1);return}
   if(D.snd!==undefined){SND=!SND;LSset('pcg_snd',SND?'1':'0');cfgRefresh();sfx('ok');return}
@@ -1156,9 +1189,9 @@ document.addEventListener('click',e=>{
   if(D.cfg!==undefined){openCfg();return}
   if(D.skin){THEME=D.skin;try{localStorage.setItem('pcg_theme',D.skin)}catch(e){}document.documentElement.dataset.theme=D.skin;musicSync();cfgRefresh();return}
   if(D.lg){try{localStorage.setItem('pcg_lang',D.lg)}catch(e){}save();location.reload();return}
-  if(D.av!==undefined){document.body.classList.add('avon');$('#avito').classList.add('on');renderAv();return}
-  if(D.avx!==undefined){document.body.classList.remove('avon');$('#avito').classList.remove('on');if(!(tab==='upg'&&UP.spin))go(tab);return}
-  if(D.avtab){AV.tab=D.avtab;$('#avl').scrollTop=0;renderAv();return}
+  if(D.av!==undefined){clearTimeout(AVOT);document.body.classList.add('avon');$('#avito').classList.remove('out');$('#avito').classList.add('on');renderAv();return}
+  if(D.avx!==undefined){const av=$('#avito');if(!av.classList.contains('on')||av.classList.contains('out'))return;av.classList.add('out');sfx('close');AVOT=setTimeout(()=>{av.classList.remove('on','out');document.body.classList.remove('avon');if(!(tab==='upg'&&UP.spin))go(tab)},300);return}
+  if(D.avtab){AV.tab=D.avtab;$('#avl').scrollTop=0;renderAv();const pb=document.querySelector('#avtabs .on');if(pb)pb.classList.add('pop');return}
   if(D.avbuy){avBuy(+D.avbuy);return}
   if(D.rfix){const[rid,fid]=D.rfix.split(':'),r=S.rep.find(x=>x.id==rid);if(!r)return;const x=GS[r.sec].it[r.i],d=fdefs(r.sec,x).find(z=>z[0]===fid),cost=Math.round(x.p*d[2]),key=r.id+':'+fid;if(RUN[key]||S.c<cost)return;S.c-=cost;RUN[key]=Date.now()+d[3]*1000;afford();renderCon();setTimeout(()=>rfin(r.id,fid),d[3]*1000);return}
   if(D.mode){if(D.mode==='mine'){S.mine=true;S.mode='pc'}else{S.mine=false;S.mode=D.mode}setMode();return}
@@ -2422,13 +2455,9 @@ const ACH=[
 ];
 let ACHX=false,ACHO=false;
 function achDone(){return Object.keys(S.achd||{}).length}
-const ACHQ=[];let ACHRUN=false;
-function achPop(a){ACHQ.push(a);if(!ACHRUN)achNext()}
-function achNext(){const a=ACHQ.shift();if(!a){ACHRUN=false;return}ACHRUN=true;
-  const el=document.createElement('div');el.className='achpop';
-  el.innerHTML=`<div class="ap-e">${a.e}</div><b>${TT('Достижение','Achievement')}</b><b class="ap-n">${TT(a.n[0],a.n[1])}</b><small>+${fmt(a.r)} PC COIN</small>`;
-  document.body.appendChild(el);sfx('win');
-  setTimeout(()=>el.remove(),3800);setTimeout(achNext,700)}
+let ACHT=0;
+function achPop(a){const now=Date.now();ACHT=Math.max(ACHT,now);const d=ACHT-now;ACHT+=480;
+  setTimeout(()=>{ntf({k:'ach',e:a.e,t:TT('Достижение','Achievement'),x:TT(a.n[0],a.n[1]),sub:'+'+fmt(a.r)+' PC COIN',go:()=>goAch(a.id),ttl:5600});sfx('win')},d)}
 function achCheck(){S.achd=S.achd||{};const got=[];
   ACH.forEach(a=>{if(S.achd[a.id])return;let ok=false;try{ok=!!a.c(S)}catch(e){}if(ok){S.achd[a.id]=1;S.c+=a.r;got.push(a)}});
   if(got.length){$('#coins').textContent=fmt(S.c);got.forEach(a=>achPop(a))}
@@ -2469,7 +2498,7 @@ const LS=[
  {e:'🧙',n:'Хранитель Раритетов',v:1},{e:'🕶️',n:'Серёга Перекуп',v:0},{e:'🧑‍🚀',n:'Космо-Лот',v:1},{e:'🦊',n:'Лис Retro',v:0},
  {e:'🎩',n:'Мистер Лимит',v:1},{e:'👩‍💼',n:'Ольга, музей техники',v:1},{e:'🐲',n:'DragonShop',v:0},{e:'🧑‍🔬',n:'Лаборатория Ретро',v:1}];
 const limName=it=>TT(it.n,it.en||it.n);
-const LRNG=[.88,1.12];
+const LRNG=[.8,1.2];
 function limFix(x){const R=Math.random,now=Date.now();
   if(x.si==null)x.si=Math.floor(R()*LS.length);
   const v=LS[x.si].v;
@@ -2479,46 +2508,56 @@ function limFix(x){const R=Math.random,now=Date.now();
   if(x.f==null)x.f=.93+R()*.14;
   if(x.tr==null)x.tr=0;
   if(x.w==null)x.w=4+Math.floor(R()*20);
-  if(x.nx==null)x.nx=now+2500+R()*4000;
+  if(x.nx==null)x.nx=now+1200+R()*1800;
   return x}
 function limStep(x,now){const old=x.f;
-  x.f+=(Math.random()-.5)*.05+(1-x.f)*.04;x.f=Math.max(LRNG[0],Math.min(LRNG[1],x.f));
+  x.f+=(Math.random()-.5)*.09+(1-x.f)*.03;if(Math.random()<.2)x.f-=.04+Math.random()*.06;x.f=Math.max(LRNG[0],Math.min(LRNG[1],x.f));
   x.tr=x.f>old?1:x.f<old?-1:0;
   x.w=Math.max(2,Math.min(60,x.w+Math.floor(Math.random()*5)-2));
-  x.nx=now+2500+Math.random()*4500}
+  x.nx=now+1300+Math.random()*2200}
 const limPrice=(x,it)=>Math.round(it.pr*x.f/10)*10;
 window.limRoll=p=>{S.limAv=S.limAv||[];const now=Date.now();if(S.limAv.length>=2||Math.random()>=p)return;
   const pool=LIM.filter(z=>!S.limAv.some(x=>x.id===z.id));if(!pool.length)return;
   let r=Math.random()*pool.reduce((a,z)=>a+(z.w||1),0),it=pool[pool.length-1];
   for(const z of pool){r-=(z.w||1);if(r<=0){it=z;break}}
-  S.limAv.push(limFix({id:it.id,exp:now+240000}));S.limDot=true;
+  const tot=40000+Math.floor(Math.random()*10000);S.limAv.push(limFix({id:it.id,exp:now+tot,tot}));S.limDot=true;
   toast('⭐ '+TT('На Авито появился лимитированный товар: ','Limited item on Avito: ')+limName(it),0);sfx('win')};
 function limOn(){return (S.limAv||[]).filter(x=>x.exp>Date.now())}
-let LSIG='';
+let LSIG='',LEXIT=0;
 const limSig=()=>limOn().map(x=>x.id).join(',')+'|'+Object.keys(S.lim||{}).map(k=>k+':'+S.lim[k]).join(',');
 function limPatch(now){
   limOn().forEach(x=>{const it=LIM.find(z=>z.id===x.id);if(!it)return;limFix(x);
-    const q=s=>document.querySelector(`[${s}="${x.id}"]`),p=limPrice(x,it),dl=(x.f-1)*100;
-    const a=q('data-lp');if(a)a.textContent=fmt(p);
-    const d=q('data-ld');if(d){d.textContent=(x.tr>0?'▲ ':x.tr<0?'▼ ':'● ')+(dl>=0?'+':'')+dl.toFixed(1)+'%';d.className='ltr '+(x.tr>0?'up':x.tr<0?'dn':'')}
+    const q=s=>document.querySelector(`[${s}="${x.id}"]`),p=limPrice(x,it),dl=(x.f-1)*100,pv=x.pp,chg=pv!=null&&pv!==p;
+    const a=q('data-lp'),card=a&&a.closest('.lc');
+    if(a){a.textContent=fmt(p);if(chg){a.classList.remove('pf-up','pf-dn');void a.offsetWidth;a.classList.add(p<pv?'pf-dn':'pf-up')}}
+    const d=q('data-ld');if(d){d.textContent=(x.tr>0?'▲ ':x.tr<0?'▼ ':'● ')+(dl>=0?'+':'')+dl.toFixed(1)+'%';const cl='ltr '+(x.tr>0?'up':x.tr<0?'dn':'');d.className=cl;if(chg){void d.offsetWidth;d.className=cl+(p<pv?' bd':' bu')}}
+    if(chg&&card){const host=card.querySelector('.lpr'),f=document.createElement('span');f.className='lfl '+(p<pv?'dn':'up');f.textContent=(p<pv?'▼ −':'▲ +')+fmt(Math.abs(p-pv));host.appendChild(f);setTimeout(()=>f.remove(),1200);
+      card.classList.add(p<pv?'cdn':'cup');setTimeout(()=>card.classList.remove('cdn','cup'),650)}
+    x.pp=p;
     const w=q('data-lw');if(w)w.textContent=x.w;
-    const t=q('data-lx');if(t)t.textContent=Math.max(0,Math.round((x.exp-now)/1000));
+    const left=Math.max(0,Math.round((x.exp-now)/1000)),t=q('data-lx');if(t)t.textContent=left;
+    const lt=q('data-lt');if(lt)lt.style.width=Math.max(0,Math.min(100,(x.exp-now)/(x.tot||45000)*100))+'%';
+    if(card)card.classList.toggle('urg',left<=10);
     const b=q('data-limbuy');if(b)b.dataset.price=p})}
-function limTick(){S.limAv=S.limAv||[];const now=Date.now(),n0=S.limAv.length;S.limAv=S.limAv.filter(x=>x.exp>now);let ch=S.limAv.length!==n0;
+function lExit(id,cls){const b=document.querySelector(`[data-limbuy="${id}"]`),c=b&&b.closest('.lc');if(!c)return renderAv(1);c.classList.add(cls||'gone');LEXIT=1;setTimeout(()=>{LEXIT=0;if($('#avito').classList.contains('on'))renderAv(1)},520)}
+function limTick(){S.limAv=S.limAv||[];const now=Date.now(),n0=S.limAv.length;
+  if(!LEXIT&&$('#avito').classList.contains('on')&&AV.tab==='lim'){const ex=S.limAv.filter(x=>x.exp<=now);if(ex.length){ex.forEach(x=>{const b=document.querySelector(`[data-limbuy="${x.id}"]`),c=b&&b.closest('.lc');c&&c.classList.add('gone')});LEXIT=1;setTimeout(()=>{LEXIT=0;if($('#avito').classList.contains('on')&&AV.tab==='lim')renderAv(1)},460)}}
+  S.limAv=S.limAv.filter(x=>x.exp>now);let ch=S.limAv.length!==n0;
   S.limAv.forEach(x=>{limFix(x);if(now>=x.nx)limStep(x,now)});
   if(!S.nextAvRf)S.nextAvRf=now+75000;
   if(now>=S.nextAvRf){S.nextAvRf=now+(60+Math.random()*30)*1000;if(window.avRefresh)window.avRefresh(0)}
   const d=$('[data-av]');if(d)d.classList.toggle('dot',!!S.limDot&&S.limAv.length>0);
-  if($('#avito').classList.contains('on')&&AV.tab==='lim'){if(ch||limSig()!==LSIG)renderAv(1);else limPatch(now)}
+  if(!LEXIT&&$('#avito').classList.contains('on')&&AV.tab==='lim'){if(ch||limSig()!==LSIG)renderAv(1);else limPatch(now)}
   return ch}
 function limStars(rt){return `<span class="stars" style="--p:${Math.round(rt/5*100)}%">★★★★★</span>`}
 function limCard(x){const it=LIM.find(z=>z.id===x.id);if(!it)return '';limFix(x);
-  const sl=LS[x.si],p=limPrice(x,it),dl=(x.f-1)*100,sec=Math.max(0,Math.round((x.exp-Date.now())/1000)),ref=it.pr;
-  return `<div class="lc tL"><div class="lct"><div class="avp"><span class="shn"></span>${ic(it.ic,'L')}<span class="avd rbd">${TT('Лимитка','Limited')}</span></div>
+  const sl=LS[x.si],p=limPrice(x,it),dl=(x.f-1)*100,sec=Math.max(0,Math.round((x.exp-Date.now())/1000)),ref=it.pr;x.pp=p;
+  return `<div class="lc tL${sec<=10?' urg':''}"><div class="lct"><div class="avp"><span class="shn"></span>${ic(it.ic,'L')}<span class="avd rbd">${TT('Лимитка','Limited')}</span></div>
 <div class="lci"><div class="lsl"><span class="lav" style="--h:${(x.si*37)%360}">${sl.e}</span><div class="lsm"><div class="lsn">${esc(sl.n)}${sl.v?`<span class="lvf" title="${TT('Проверенный продавец','Verified seller')}">✓</span>`:''}</div><div class="lrt">${limStars(x.rt)} <b>${x.rt.toFixed(1)}</b> · ${x.rv} ${TT('отзывов','reviews')}</div></div></div>
 <div class="avt">${esc(limName(it))}</div><div class="lmeta">${TT('На Авито с','On Avito since')} ${x.yr} · ${sl.v?TT('Проверенный продавец','Verified seller'):TT('Частное лицо','Private seller')}</div></div></div>
 <div class="lpr"><div><div class="avpr"><span data-lp="${it.id}">${fmt(p)}</span> ${COIN(16)}</div><div class="lref">${TT('Рыночная','Market')}: <s>${fmt(ref)}</s></div></div><span class="ltr ${x.tr>0?'up':x.tr<0?'dn':''}" data-ld="${it.id}">${x.tr>0?'▲ ':x.tr<0?'▼ ':'● '}${dl>=0?'+':''}${dl.toFixed(1)}%</span></div>
 <div class="lfoot"><span>👁 <b data-lw="${it.id}">${x.w}</b> ${TT('смотрят','watching')}</span><span>⏱ ${TT('Осталось','Left')} <b data-lx="${it.id}">${sec}</b> ${TT('с','s')}</span></div>
+<div class="ltm"><i data-lt="${it.id}" style="width:${Math.max(0,Math.min(100,(x.exp-Date.now())/(x.tot||45000)*100))}%"></i></div>
 <button class="avbuy rbbtn" data-limbuy="${it.id}" data-price="${p}">${TT('Купить лимитку','Buy limited item')}</button></div>`}
 function limHTML(){const av=limOn(),own=S.lim||{},have=LIM.filter(z=>own[z.id]>0),tot=Object.keys(own).reduce((a,k)=>a+(own[k]>0?own[k]:0),0);
   LSIG=limSig();
@@ -2532,13 +2571,83 @@ function limBuy(id){const it=LIM.find(x=>x.id===id),av=limOn().find(x=>x.id===id
   const p=limPrice(limFix(av),it);
   if(S.c<p)return toast(TT('Не хватает монет','Not enough coins'),1);
   S.c-=p;S.lim=S.lim||{};S.lim[id]=(S.lim[id]||0)+1;S.limAv=S.limAv.filter(x=>x.id!==id);
-  toast(TT('Куплено: ','Bought: ')+limName(it)+TT('. Выставить можно только на витрине','. Showcase only'));sfx('win');save();afford();renderAv(1)}
+  toast(TT('Куплено: ','Bought: ')+limName(it)+TT('. Выставить можно только на витрине','. Showcase only'));sfx('win');save();afford();lExit(id,'bought')}
 window.limHTML=limHTML;window.limBuy=limBuy;
 function achHTML(){const en=LANG==='en';S.achd=S.achd||{};
-  const row=a=>{const ok=!!S.achd[a.id];return `<div class="ach${ok?' ok':''}"><span class="ai">${ok?a.e:'🔒'}</span><span class="at"><b>${en?a.n[1]:a.n[0]}</b><small>${en?a.d[1]:a.d[0]}</small></span><span class="ar">${ok?'✓':'+'+fmt(a.r)}</span></div>`};
+  const row=a=>{const ok=!!S.achd[a.id];return `<div class="ach${ok?' ok':''}" data-ach="${a.id}"><span class="ai">${ok?a.e:'🔒'}</span><span class="at"><b>${en?a.n[1]:a.n[0]}</b><small>${en?a.d[1]:a.d[0]}</small></span><span class="ar">${ok?'✓':'+'+fmt(a.r)}</span></div>`};
   const all=[...ACH.filter(a=>S.achd[a.id]),...ACH.filter(a=>!S.achd[a.id])];
   return `<div class="card achc"><button class="achrow" data-n="achxo"><span class="achT">🏆 ${TT('Достижения','Achievements')}</span><span class="achn">${achDone()}/${ACH.length}</span><span class="achar">${ACHO?'▴':'▾'}</span></button>`+(ACHO?all.map(row).join(''):'')+`</div>`}
 document.head.insertAdjacentHTML('beforeend',`<style>
+/* === unified notifications === */
+#toast{left:auto;right:12px;top:calc(env(safe-area-inset-top,0px) + 12px);align-items:flex-end;gap:10px;z-index:96}
+.ntf{position:relative;width:min(172px,calc(100vw - 24px));min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:12px 10px 15px;box-sizing:border-box;border-radius:18px;background:var(--card);color:var(--tx);border:1px solid var(--nc,var(--cy));box-shadow:0 14px 32px -10px #000d,0 0 26px -8px var(--nc,var(--cy));text-align:center;overflow:hidden;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:top right;animation:apin .55s cubic-bezier(.2,.9,.2,1) both}
+.ntf.k-ach,.ntf.k-lim{--nc:var(--gold2)}.ntf.k-bad,.ntf.k-bot{--nc:var(--red)}.ntf.k-sell,.ntf.k-win{--nc:var(--grn)}
+.ntf.k-bad,.ntf.k-bot{animation:apin .55s cubic-bezier(.2,.9,.2,1) both,ntfsk .42s ease-in-out .5s}
+.ntf:active{transform:scale(.95)}
+.ntf .ap-e{font-size:34px;line-height:1;animation:ntfe 1.1s ease-in-out .45s}
+.ntf b{font-size:10px;line-height:1.2;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.ntf b.ap-n{font-size:12px;color:var(--tx);text-transform:none;letter-spacing:0;overflow-wrap:anywhere}
+.ntf small{color:var(--nc,var(--gold2));font-weight:700;font-size:11px;overflow-wrap:anywhere}
+.ntf .ntfh{font-style:normal;font-size:10px;color:var(--mut);margin-top:4px;animation:ntfhint 1.6s ease-in-out infinite}
+.ntf .ntfb{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--nc,var(--cy));transform-origin:left;animation:ntfbar linear forwards}
+.ntf::after{content:'';position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,#ffffff33,transparent);animation:ntfsh 1.1s ease-out .35s both;pointer-events:none}
+.ntf.out{animation:apout .38s ease-in forwards}
+@keyframes ntfe{30%{transform:scale(1.32) rotate(-10deg)}60%{transform:scale(.95) rotate(6deg)}}
+@keyframes ntfbar{to{transform:scaleX(0)}}
+@keyframes ntfsh{from{transform:translateX(-120%)}to{transform:translateX(380%)}}
+@keyframes ntfsk{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes ntfhint{50%{opacity:.45;transform:translateX(2px)}}
+.ntfhl,.ntfhl.ach,.ntfhl.lc{border-radius:14px;animation:ntfhl 3.4s ease-out!important}
+@keyframes ntfhl{0%,30%,60%{box-shadow:0 0 0 3px var(--gold2),0 0 30px 6px var(--gold)}15%,45%,75%{box-shadow:0 0 0 0 transparent}100%{box-shadow:0 0 0 0 transparent}}
+/* === Avito motion === */
+#avito.on{animation:avin .42s cubic-bezier(.2,.9,.2,1)}
+#avito.out{animation:avout .3s cubic-bezier(.5,0,.9,.4) forwards}
+@keyframes avin{from{transform:translateY(100%)}62%{transform:translateY(-1.6%)}to{transform:none}}
+@keyframes avout{to{transform:translateY(100%);opacity:.5}}
+#avito.on .avlogo svg{animation:avlg .7s cubic-bezier(.3,1.5,.5,1) .15s both}
+@keyframes avlg{from{transform:scale(.5) rotate(-12deg);opacity:0}}
+.avg:not(.still)>.avc{animation:avc .46s cubic-bezier(.2,.9,.2,1) both}
+.avg:not(.still)>.avc:nth-child(2){animation-delay:.04s}.avg:not(.still)>.avc:nth-child(3){animation-delay:.08s}.avg:not(.still)>.avc:nth-child(4){animation-delay:.12s}.avg:not(.still)>.avc:nth-child(5){animation-delay:.16s}.avg:not(.still)>.avc:nth-child(6){animation-delay:.2s}.avg:not(.still)>.avc:nth-child(7){animation-delay:.24s}.avg:not(.still)>.avc:nth-child(8){animation-delay:.28s}.avg:not(.still)>.avc:nth-child(n+9){animation-delay:.32s}
+@keyframes avc{from{opacity:0;transform:translateY(22px) scale(.93)}}
+.avg:not(.still)>.lc{animation:lcin .6s cubic-bezier(.2,.9,.2,1) both,limhue 6s linear infinite}
+@keyframes lcin{from{opacity:0;transform:translateY(28px) scale(.9) rotate(-1.2deg)}60%{transform:translateY(-4px) scale(1.02)}}
+.avtabs button{transition:background .2s,color .2s,border-color .2s,transform .12s}.avtabs button:active{transform:scale(.92)}
+.avtabs button.pop{animation:tabpop .38s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tabpop{40%{transform:scale(1.14)}}
+.avbuy{position:relative;overflow:hidden}.avbuy:not(:disabled):active{transform:scale(.94)}
+.avb[data-avrf].spin,[data-avrf].spin{animation:avspin .65s cubic-bezier(.4,0,.2,1)}
+@keyframes avspin{to{transform:rotate(360deg)}}
+.avc.bought{pointer-events:none;animation:avbought .45s ease-in forwards!important}
+.avc.bought .avp::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;background:#04e061d9;color:#fff;font:800 46px Onest,sans-serif;animation:avchk .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes avchk{from{opacity:0;transform:scale(.4)}}
+@keyframes avbought{30%{transform:scale(1.05)}100%{transform:translateY(-34px) scale(.8);opacity:0}}
+.avx.urg,.lfoot b.urgb{font-weight:700;animation:avurg .7s ease-in-out infinite}
+@keyframes avurg{50%{opacity:.4}}
+/* limited items */
+.lc{transition:box-shadow .5s,border-color .5s}
+.lc.cdn{box-shadow:0 0 0 3px #04e06199,0 10px 30px -10px #04e061}
+.lc.cup{box-shadow:0 0 0 3px #ff405388,0 10px 30px -10px #ff4053}
+.lc.urg{border-color:#ff4053}
+.lc.urg .lfoot b:last-child{color:#ff4053;animation:avurg .6s ease-in-out infinite}
+.lc.gone{pointer-events:none;animation:lgone .44s cubic-bezier(.5,0,.9,.4) forwards!important}
+.lc.bought{pointer-events:none;animation:lbought .52s ease-out forwards!important}
+@keyframes lgone{30%{transform:translateX(8px) scale(1.01)}100%{opacity:0;transform:translateX(-46px) scale(.92)}}
+@keyframes lbought{25%{transform:scale(1.05);box-shadow:0 0 0 4px #04e061,0 0 34px #04e061aa}100%{opacity:0;transform:translateY(-30px) scale(.88)}}
+[data-lp]{display:inline-block}
+.pf-dn{animation:pfdn .8s cubic-bezier(.3,1.4,.5,1)}.pf-up{animation:pfup .8s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pfdn{0%{color:#0a9d4a;transform:translateY(-12px) scale(1.22);opacity:.3}55%{transform:translateY(4px) scale(1.06);opacity:1}100%{transform:none}}
+@keyframes pfup{0%{color:#e5384f;transform:translateY(12px) scale(1.22);opacity:.3}55%{transform:translateY(-4px) scale(1.06);opacity:1}100%{transform:none}}
+.ltr.bd{animation:ltrbd .7s cubic-bezier(.3,1.5,.5,1)}.ltr.bu{animation:ltrbu .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes ltrbd{0%{transform:translateY(-12px) scale(1.25)}55%{transform:translateY(4px)}100%{transform:none}}
+@keyframes ltrbu{0%{transform:translateY(12px) scale(1.25)}55%{transform:translateY(-4px)}100%{transform:none}}
+.lpr{position:relative}
+.lfl{position:absolute;right:4px;top:-4px;font:800 14px Onest,sans-serif;pointer-events:none;animation:lfl 1.15s ease-out forwards;text-shadow:0 1px 0 #fff}
+.lfl.dn{color:#0a9d4a}.lfl.up{color:#e5384f}
+@keyframes lfl{from{opacity:0;transform:translateY(10px) scale(.8)}20%{opacity:1;transform:scale(1.1)}to{opacity:0;transform:translateY(-30px)}}
+.ltm{height:5px;border-radius:9px;background:#eceef1;overflow:hidden}
+.ltm i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#3be07a,#f5e642,#ff3b5c);background-size:100vw 100%;transition:width 1s linear}
+.lc.urg .ltm i{animation:avurg .6s ease-in-out infinite}
+
 .achpop{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;width:128px;height:128px;z-index:95;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px;box-sizing:border-box;border-radius:18px;background:var(--card);border:1px solid var(--gold2);box-shadow:0 14px 32px -10px #000d,0 0 26px -8px var(--gold);text-align:center;pointer-events:none;animation:apin .55s cubic-bezier(.2,.9,.2,1) both,apout .45s ease-in 3.25s forwards}
 .achpop .ap-e{font-size:34px;line-height:1}.achpop b{font-size:10px;line-height:1.2;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}.achpop b.ap-n{font-size:12px;color:var(--tx);text-transform:none;letter-spacing:0}.achpop small{color:var(--gold2);font-weight:700;font-size:11px}
 @keyframes apin{from{transform:translateX(150%) rotate(14deg);opacity:0}60%{transform:translateX(-4%) rotate(-2deg);opacity:1}to{transform:none;opacity:1}}
