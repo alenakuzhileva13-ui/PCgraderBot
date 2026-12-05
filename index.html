@@ -366,6 +366,50 @@ header{background:color-mix(in srgb,var(--bg) 94%,transparent)}nav{background:co
 :root[data-gfx="ultra"] .card:hover{box-shadow:0 12px 34px -12px #000d,0 0 26px -10px var(--cy)}
 :root[data-gfx="ultra"] header{box-shadow:0 8px 40px -16px var(--cy)}
 </style>
+<style id="lim-css">
+@property --lhue{syntax:'<number>';inherits:true;initial-value:0}
+@keyframes limhue{to{--lhue:360}}
+@keyframes rbm{to{background-position:300% 0}}
+@keyframes shnm{0%{transform:translateX(-130%) skewX(-20deg)}60%,100%{transform:translateX(330%) skewX(-20deg)}}
+:root{--tL:#c28bff}
+.tL{--tL:hsl(var(--lhue) 95% 62%);--c:var(--tL);animation:limhue 6s linear infinite}
+.rbt{font-style:normal;background:linear-gradient(90deg,#ff3b5c,#ffb23b,#f5e642,#3be07a,#3bb8ff,#8b5cff,#ff3b5c);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:rbm 3.5s linear infinite}
+.prar.rbp{background:#ffffff14;border:1px solid #ffffff2e}
+.psi.tL .pic{box-shadow:0 0 18px -5px var(--c),inset 0 0 14px -8px var(--c)}
+.pick.tL{box-shadow:0 0 14px -6px var(--c)}
+.avd.rbd{background:linear-gradient(90deg,#ff3b5c,#ffb23b,#f5e642,#3be07a,#3bb8ff,#8b5cff,#ff3b5c);background-size:300% 100%;animation:rbm 3.5s linear infinite;color:#fff;text-shadow:0 1px 2px #0007;z-index:2}
+.lhero{grid-column:1/-1;position:relative;border-radius:16px;padding:14px;color:#fff;background:linear-gradient(130deg,#150d2e,#2a1658 70%,#1d1040)}
+.lhero::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;border-radius:16px 16px 0 0;background:linear-gradient(90deg,#ff3b5c,#ffb23b,#f5e642,#3be07a,#3bb8ff,#8b5cff,#ff3b5c);background-size:300% 100%;animation:rbm 4s linear infinite}
+.lh1{font:700 16px Unbounded,Onest,sans-serif;margin-bottom:6px}.lh2{font-size:12px;line-height:1.4;color:#cfc4ee}
+.lstats{display:flex;gap:8px;margin-top:12px}.lstats span{flex:1;background:#ffffff14;border-radius:10px;padding:7px 4px;text-align:center;font-size:11px;color:#cfc4ee}.lstats b{display:block;font:700 16px Unbounded,Onest,sans-serif;color:#fff}
+.lcolw{grid-column:1/-1}
+.lcol{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px}
+.lt{position:relative;flex:none;width:54px;height:54px;border-radius:12px;display:grid;place-items:center;border:2px solid transparent;background:linear-gradient(#14102a,#241a44) padding-box,linear-gradient(110deg,#ff3b5c,#ffb23b,#f5e642,#3be07a,#3bb8ff,#8b5cff,#ff3b5c) border-box;background-size:100% 100%,300% 100%;animation:rbm 4s linear infinite,limhue 6s linear infinite}
+.lt .ic{width:32px;height:32px}.lt em{position:absolute;right:-3px;bottom:-4px;font:700 10px Onest;font-style:normal;background:#111;color:#fff;border-radius:99px;padding:0 5px}
+.lt.off{background:#f1f3f5;border:2px dashed #d5d9df;color:#aab0b8;font:700 18px Onest;animation:none}
+.lc{grid-column:1/-1;display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:18px;background:#fff;border:1px solid #e6e0f7;box-shadow:0 10px 26px -16px #7a5cffaa;animation:pin .3s,limhue 6s linear infinite}
+.lct{display:flex;gap:12px}
+.lc .avp{width:108px;flex:none;aspect-ratio:1;border:2px solid transparent;background:linear-gradient(135deg,#15102b,#2b1a52) padding-box,linear-gradient(110deg,#ff3b5c,#ffb23b,#f5e642,#3be07a,#3bb8ff,#8b5cff,#ff3b5c) border-box;background-size:100% 100%,300% 100%;animation:rbm 4s linear infinite;filter:drop-shadow(0 6px 14px color-mix(in srgb,var(--tL) 35%,transparent))}
+.lc .avp .ic{width:62%;height:62%;filter:drop-shadow(0 0 8px var(--tL))}
+.shn{position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,transparent,#ffffff55,transparent);animation:shnm 3.2s ease-in-out infinite;pointer-events:none;z-index:1}
+.lci{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.lsl{display:flex;align-items:center;gap:8px}
+.lav{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:19px;background:hsl(var(--h) 75% 90%);border:2px solid hsl(var(--h) 65% 70%)}
+.lsm{min-width:0}.lsn{display:flex;align-items:center;gap:4px;font:700 13px Onest,sans-serif;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvf{flex:none;width:15px;height:15px;border-radius:50%;background:#04e061;color:#fff;font:800 10px/15px Onest;text-align:center}
+.lrt{font-size:12px;color:#6b7280;display:flex;align-items:center;gap:4px;flex-wrap:wrap}.lrt b{color:#111}
+.stars{font-size:13px;letter-spacing:1px;background:linear-gradient(90deg,#ffb021 var(--p),#d8dbe0 var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.lmeta{font-size:11px;color:#8a8f98}
+.lpr{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lpr .avpr{font-size:22px}.lref{font-size:12px;color:#8a8f98}.lref s{font-size:12px}
+.ltr{flex:none;font:700 13px Onest,sans-serif;padding:5px 10px;border-radius:99px;background:#eef0f2;color:#6b7280;transition:background .3s,color .3s}
+.ltr.up{background:#ffe9ec;color:#e5384f}.ltr.dn{background:#e4fbee;color:#0a9d4a}
+.lfoot{display:flex;justify-content:space-between;font-size:12px;color:#6b7280}.lfoot b{color:#111}
+.avbuy.rbbtn:not(:disabled){background:linear-gradient(90deg,#ff3b5c,#ffb23b,#f5e642,#3be07a,#3bb8ff,#8b5cff,#ff3b5c);background-size:300% 100%;animation:rbm 4s linear infinite;color:#fff;text-shadow:0 1px 3px #0008;padding:12px}
+.lem{padding:26px 14px;border:1.5px dashed #d9d2f3;border-radius:16px;color:#6b7280;font-size:13px;line-height:1.45}.lemi{font-size:38px;margin-bottom:6px;animation:limhue 6s linear infinite;filter:hue-rotate(0)}
+.avlogo svg{display:block;height:30px;width:auto}
+.avg.still>.lc{animation:limhue 6s linear infinite}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="mpost" x1="0" x2="1"><stop offset="0" stop-color="#4b3d63"/><stop offset=".5" stop-color="#9285b5"/><stop offset="1" stop-color="#3a2e4f"/></linearGradient><pattern id="mmesh" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#0d0a14"/><path d="M0 6L6 0M-1 1L1 -1M5 7L7 5" stroke="#ffffff14" stroke-width=".8"/></pattern><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".5" stop-color="#d9ad4b"/><stop offset="1" stop-color="#c88a12"/></linearGradient><linearGradient id="gRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3bf"/><stop offset=".3" stop-color="#f2c14e"/><stop offset=".6" stop-color="#c98a14"/><stop offset=".82" stop-color="#f5cd63"/><stop offset="1" stop-color="#fff1b0"/></linearGradient><radialGradient id="gDisc" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ffe88a"/><stop offset=".5" stop-color="#f7c43c"/><stop offset="1" stop-color="#e0a21f"/></radialGradient><linearGradient id="gShine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".45" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="gTx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8d0"/><stop offset=".55" stop-color="#f2b732"/><stop offset="1" stop-color="#b57308"/></linearGradient><pattern id="gHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="5" height="5" fill="none"/><path d="M0 0H5" stroke="#7a4a00" stroke-opacity=".16" stroke-width=".9"/></pattern></defs></svg>
@@ -393,7 +437,7 @@ header{background:color-mix(in srgb,var(--bg) 94%,transparent)}nav{background:co
 <button data-tab="sell"><span>💸</span>Продажа</button>
 <button data-av><span>🏷️</span>Авито</button></nav>
 <div id="sheet"><div class="sh"><h3 id="sht"></h3><div id="shb"></div><button class="btn" data-close style="width:100%;margin-top:6px">Закрыть</button></div></div>
-<div id="avito"><div class="avh"><button class="avb" data-avx aria-label="Назад">←</button><div class="avlogo"><span class="avw">avito</span></div><div class="avbal"><span id="avbal"></span></div><button class="avb" data-avrf aria-label="Обновить" title="Обновить">↻</button></div><div class="avtabs" id="avtabs"></div><div class="avg" id="avl"></div></div>
+<div id="avito"><div class="avh"><button class="avb" data-avx aria-label="Назад">←</button><div class="avlogo" aria-label="Avito"><svg viewBox="0 0 118 36" xmlns="http://www.w3.org/2000/svg" role="img"><circle cx="12" cy="12" r="11" fill="#04e061"/><circle cx="30.5" cy="10.5" r="7.5" fill="#0af"/><circle cx="10" cy="30.5" r="5.5" fill="#965eeb"/><circle cx="28" cy="29" r="7" fill="#ff4053"/><text x="43" y="27" font-family="Onest,Unbounded,system-ui,sans-serif" font-size="27" font-weight="800" letter-spacing="-1" fill="#000">avito</text></svg></div><div class="avbal"><span id="avbal"></span></div><button class="avb" data-avrf aria-label="Обновить" title="Обновить">↻</button></div><div class="avtabs" id="avtabs"></div><div class="avg" id="avl"></div></div>
 <div id="glock"></div><div id="rentb"><span id="rbt"></span><button class="btn sm" data-n="rpay">Оплатить</button></div>
 <div id="rst"><div class="rbox"><div class="rico">⚠️</div><h3>Сбросить весь прогресс?</h3><p>Будут удалены монеты, детали, компьютеры, майнинг-ферма, апгрейды и заказы. Тема, язык и звук сохранятся. Отменить это нельзя.</p><button class="rhold" id="rhold"><i></i><span>Удерживайте, чтобы сбросить</span></button><button class="btn alt" data-rcancel style="width:100%">Отмена</button></div></div>
 <div id="rfin"><div class="rspin">🔄</div><div>Прогресс сброшен</div><small>Загружаем новую игру…</small></div>
@@ -401,6 +445,7 @@ header{background:color-mix(in srgb,var(--bg) 94%,transparent)}nav{background:co
 <input type="file" id="mfile" accept="audio/*" hidden>
 <div id="toast"></div>
 <script>
+(function(){
 const LANG=(()=>{try{return localStorage.getItem('pcg_lang')||'ru'}catch(e){return 'ru'}})();let THEME=(()=>{try{return localStorage.getItem('pcg_theme')||'ny'}catch(e){return 'ny'}})();
 document.documentElement.dataset.theme=THEME;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -835,13 +880,13 @@ function renderAv(a){
   $('#avl').innerHTML=AVL.filter(f).sort((a,b)=>b.d-a.d).map(l=>{const i=avInfo(l);
     return `<div class="avc"><div class="avp">${i.ph}<span class="avd">−${Math.round(l.d*100)}%</span>${l.k==='broken'?'<span class="avk">Требует ремонта</span>':''}</div><div class="avpr">${fmt(l.price)} ${COIN(16)}</div><s>${fmt(l.base)}</s><div class="avt">${i.t}</div><div class="avsub">${i.s}</div><div class="avs">${l.s[0]} ${l.s[1]} · ★ ${l.rt}</div><div class="avx" data-exp="${l.exp}">Осталось ${Math.max(0,Math.round((l.exp-Date.now())/1000))} с</div><button class="avbuy" data-avbuy="${l.id}" data-price="${l.price}">Купить</button></div>`}).join('')||'<div class="avempty">Пока пусто. Боты скоро выложат новое.</div>';
   $('#avl').scrollTop=top0;afford()}
-function avBuy(id){const l=AVL.find(x=>x.id===id);if(!l)return toast('Уже купили до вас',1);if(S.c<l.price)return;S.c-=l.price;
+function avBuy(id){const l=AVL.find(x=>x.id===id);if(!l)return toast('Уже купили до вас',1);if(S.c<l.price)return;S.c-=l.price;S.avb=(S.avb||0)+1;
   const nmm=avInfo(l).t;AVL=AVL.filter(x=>x.id!==id);order(l.k==='part'?{k:'part',c:l.c,t:l.t}:l.k==='good'?{k:'good',sec:l.sec,i:l.i}:l.k==='pc'?{k:'pc',t:l.t.slice()}:{k:'rep',sec:l.sec,i:l.i,f:l.f},nmm);afford();renderAv(1)}
 function avRefresh(manual){const now=Date.now();
   if(manual){if(now-(S.lastRf||0)<10000)return toast(TT('Обновить можно раз в 10 секунд','You can refresh once every 10 seconds'),1);S.lastRf=now}
   AVL=[];const n=28+Math.floor(Math.random()*10);for(let i=0;i<n;i++)AVL.push(newListing());
   if($('#avito').classList.contains('on')){AV.dirty=0;AV.last=now;renderAv(1)}
-  if(window.limRoll)window.limRoll(manual?.08:.04);
+  if(window.limRoll)window.limRoll(manual?.03:.012);
   sfx('pop');if(manual)toast(TT('Предложения обновлены','Listings refreshed'));save()}
 window.avRefresh=avRefresh;
 function avTick(){const now=Date.now(),n0=AVL.length;let ch=false;
@@ -864,14 +909,39 @@ function salesTick(){const now=Date.now(),done=S.sales.filter(s=>s.at<=now);if(!
   if($('#avito').classList.contains('on')&&AV.tab==='sell')renderAv(1)}
 const fresh=()=>({won:{},sales:[],farm:{racks:[]},mine:false,c:0,cl:0,stock:Object.fromEntries(CATS.map(c=>[c.k,Array(c.it.length).fill(0)])),pcs:[],slots:{},offers:[],nid:1,marketLevel:1,mode:'pc',goods:{},og:[],dq:[],used:[],kits:[],kb:{ph:{},con:{}},sg:{},so:[],sst:{n:0,sum:0},setups:[],rp:{pc:.6,st:.6}});
 let S=fresh();
-try{const r=localStorage.getItem('pcgrader2');if(r)S=Object.assign(fresh(),JSON.parse(r))}catch(e){}
+/* ===== ЗАЩИТА ХРАНИЛИЩА ===== */
+/* Настройки модерации. Telegram ID проблемных игроков вписывайте в zero и увеличивайте ver (1 -> 2), чтобы обнулить их при следующем заходе. */
+const BAN_CFG={zero:[],ver:1,remote:''};   /* remote: ссылка на JSON вида {"zero":[123,456],"ver":2}, например raw-файл на GitHub */
+const SEC={k:'_pcg_s3',b:'_pcg_b3',old:'pcgrader2',salt:['p9Qx','7vLm','Zt2R','eK4w'].join('-')};
+const tgId=(()=>{try{const u=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user;return u&&u.id?String(u.id):''}catch(e){return ''}})();
+function h53(str,seed){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+const secSig=b=>h53(b+SEC.salt+tgId,11)+h53(SEC.salt+tgId+b,29)+h53(b.length+SEC.salt,47);
+const secPack=o=>{const b=btoa(unescape(encodeURIComponent(JSON.stringify(o))));return 'v3.'+b+'.'+secSig(b)};
+function secUnpack(r){try{const a=String(r).split('.');if(a.length!==3||a[0]!=='v3'||secSig(a[1])!==a[2])return null;return JSON.parse(decodeURIComponent(escape(atob(a[1]))))}catch(e){return null}}
+let TAMPER=false,LEGACY=false;
+function secLoad(){const rd=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+  const m=rd(SEC.k),b=rd(SEC.b);
+  for(const r of [m,b]){if(r){const o=secUnpack(r);if(o)return o}}
+  if(m||b){TAMPER=true;return null}
+  const old=rd(SEC.old);
+  if(old){try{const o=JSON.parse(old);LEGACY=true;
+      if(!o||typeof o!=='object'||!(+o.c>=0)||o.c>3*(+o.earn||0)+5e6||(+o.taps||0)>2e6){TAMPER=true;return null}
+      return o}catch(e){TAMPER=true}}
+  return null}
+const zeroAcc=v=>{S.c=0;S.earn=0;S.taps=0;S.zv=v};
+{const o=secLoad();if(o)S=Object.assign(fresh(),o);else if(TAMPER)S=fresh()}
+if(tgId&&BAN_CFG.zero.map(String).includes(tgId)&&S.zv!==BAN_CFG.ver)zeroAcc(BAN_CFG.ver);
 CATS.forEach(c=>{if(!S.stock[c.k])S.stock[c.k]=[];while(S.stock[c.k].length<c.it.length)S.stock[c.k].push(0)});
 S.offers=[];S.og=[];S.so=[];S.used=Array.isArray(S.used)?S.used:[];S.kits=Array.isArray(S.kits)?S.kits:[];S.kb=S.kb||{ph:{},con:{}};S.sg=S.sg||{};S.sst=S.sst||{n:0,sum:0};S.setups=Array.isArray(S.setups)?S.setups:[];S.rp=(S.rp&&typeof S.rp==='object')?S.rp:{};S.rp.pc=S.rp.pc??.6;S.rp.st=S.rp.st??.6;S.goods=S.goods||{};S.rep=S.rep||[];S.dq=S.dq||[];S.won=S.won||{};S.sales=S.sales||[];S.pcs.forEach(p=>{while(p.t.length<CATS.length)p.t.push(-1)});
 S.farm=S.farm||{racks:[]};S.farm.racks=S.farm.racks||[];S.mine=!!S.mine;let OLDMINER=0;
 if(S.mi>0){S.c+=600*(Math.pow(2,S.mi)-1);OLDMINER=1}delete S.mi;
 if(S.rig){while(S.rig.t.length<CATS.length)S.rig.t.push(-1);S.pcs.push(S.rig);OLDMINER=1}delete S.rig;
 let RESETTING=false;
-const save=()=>{if(RESETTING)return;try{localStorage.setItem('pcgrader2',JSON.stringify(S))}catch(e){}};
+const save=()=>{if(RESETTING)return;try{const p=secPack(S);localStorage.setItem(SEC.k,p);localStorage.setItem(SEC.b,p);localStorage.removeItem(SEC.old)}catch(e){}};
+if(TAMPER)setTimeout(()=>{try{toast('Сохранение повреждено или изменено. Прогресс сброшен',1)}catch(e){}},900);
+if(LEGACY)save();
+if(BAN_CFG.remote)try{fetch(BAN_CFG.remote+(BAN_CFG.remote.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&Array.isArray(j.zero)&&tgId&&j.zero.map(String).includes(tgId)&&S.zv!==j.ver){zeroAcc(j.ver);save();location.reload()}}).catch(()=>{})}catch(e){}
 const R1=n=>String(Math.round(n*10)/10).replace('.',LANG==='en'?'.':',');
 const power=()=>1+S.cl,pps=()=>farmRate();
 const costCl=()=>Math.ceil(110*1.12*Math.pow(1.75,S.cl));
@@ -994,11 +1064,11 @@ const closeReset=()=>{holdStop(1);$('#rst').className=''};
 function holdStart(e){if(RESETTING||RH)return;e.preventDefault();const bar=$('#rhold i'),t0=performance.now(),DUR=1500;$('#rst').classList.add('hold');RH={raf:0};
   const step=t=>{const p=Math.min(1,(t-t0)/DUR);bar.style.width=p*100+'%';if(p>=1){holdStop(1);doReset();return}RH.raf=requestAnimationFrame(step)};RH.raf=requestAnimationFrame(step)}
 function holdStop(done){if(!RH)return;cancelAnimationFrame(RH.raf);RH=null;$('#rst').classList.remove('hold');if(!done){const b=$('#rhold i');b.style.transition='width .25s';b.style.width='0';setTimeout(()=>{b.style.transition=''},260)}}
-function doReset(){RESETTING=true;try{localStorage.removeItem('pcgrader2')}catch(e){}sfx('bad');const r=$('#rst');r.classList.add('boom');
+function doReset(){RESETTING=true;try{(localStorage.removeItem('pcgrader2'),localStorage.removeItem('_pcg_s3'),localStorage.removeItem('_pcg_b3'))}catch(e){}sfx('bad');const r=$('#rst');r.classList.add('boom');
   for(let i=0;i<46;i++){const d=document.createElement('div'),a=Math.random()*6.283,R=120+Math.random()*280;d.className='rcoin';d.innerHTML=COIN(18+rnd(16));d.style.cssText=`left:calc(50% - 10px);top:calc(50% - 10px);--dx:${Math.cos(a)*R}px;--dy:${Math.sin(a)*R+200}px;--r:${rnd(720)}deg;animation-delay:${rnd(300)}ms`;document.body.appendChild(d)}
   setTimeout(()=>{document.body.classList.add('wipe');r.className=''},500);
   setTimeout(()=>$('#rfin').classList.add('on'),1500);
-  setTimeout(()=>{try{localStorage.removeItem('pcgrader2')}catch(e){}location.reload()},2700)}
+  setTimeout(()=>{try{(localStorage.removeItem('pcgrader2'),localStorage.removeItem('_pcg_s3'),localStorage.removeItem('_pcg_b3'))}catch(e){}location.reload()},2700)}
 (()=>{const h=$('#rhold');['pointerdown'].forEach(ev=>h.addEventListener(ev,holdStart));['pointerup','pointerleave','pointercancel'].forEach(ev=>h.addEventListener(ev,()=>holdStop(0)));
   h.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')holdStart(e)});h.addEventListener('keyup',()=>holdStop(0));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#rst').classList.contains('on'))closeReset()})})();
@@ -1206,7 +1276,7 @@ function doUp(){
   const p=$('#ptr');p.style.transition='none';p.style.transform='rotate(0deg)';void p.getBoundingClientRect();
   p.style.transition='transform 4.2s cubic-bezier(.12,.6,.1,1)';p.style.transform='rotate('+(360*6+th)+'deg)';sfx('spin');
   $('[data-ugo]').disabled=true;
-  setTimeout(()=>{if(win){giveItem(t.key);S.won[t.key]=(S.won[t.key]||0)+1}UP.spin=false;UP.res={w:win,n:t.n};UP.sel={};UP.coins=0;UP.tgt=null;
+  setTimeout(()=>{S.upn=(S.upn||0)+1;if(win){S.upw=(S.upw||0)+1;giveItem(t.key);S.won[t.key]=(S.won[t.key]||0)+1}UP.spin=false;UP.res={w:win,n:t.n};UP.sel={};UP.coins=0;UP.tgt=null;
     toast(win?'Успех! Получено: '+t.n:'Не повезло, предметы сгорели',!win);save();afford();if(tab==='upg')renderUpg()},4400)}
 /* goods */
 function renderShop(){let h=trashBar()+kitHTML()+repairHTML()+'<h2>Магазин новых устройств</h2>';
@@ -2268,24 +2338,25 @@ function avTile(x){return`<div class="pav" style="width:100%;height:100%;border-
 function avBg(){const x=AVS.find(z=>z.id===P.av);return x?`linear-gradient(135deg,${x.bg[0]},${x.bg[1]})`:'var(--card)'}
 function avHTML(px,r){return`<div class="pav" style="width:${px}px;height:${px}px;border-radius:${r||Math.round(px*.28)}px;background:${avBg()}">${avInner()}</div>`}
 function profBtn(){const b=$('#profbtn');if(b)b.textContent='👤'}
-const lvlOf=e=>1+Math.floor(Math.sqrt(Math.max(0,e)/300));
+const lvT=l=>l<=1?0:Math.round(2500*Math.pow(l-1,2.35));
+const lvlOf=e=>{e=Math.max(0,+e||0);let l=1+Math.floor(Math.pow(e/2500,1/2.35));while(lvT(l+1)<=e)l++;while(l>1&&lvT(l)>e)l--;return l};
 const nick=()=>TU?[TU.first_name,TU.last_name].filter(Boolean).join(' ')||TU.username||'Игрок':(P.name||'');
 function ownedMap(){const m=new Map();
   const add=(ci,ti)=>{const c=CATS[ci],x=c&&c.it[ti];if(!x)return;const key=c.k+':'+ti;m.set(key,{key,k:c.k,n:x[0],p:x[1],t:rar(x[1])})};
   CATS.forEach((c,ci)=>{const a=S.stock[c.k]||[];a.forEach((q,ti)=>{if(q>0)add(ci,ti)})});
   (S.pcs||[]).forEach(pc=>(pc.t||[]).forEach((ti,ci)=>{if(ti>=0)add(ci,ti)}));
   Object.keys(S.goods||{}).forEach(k=>{const sec=GS[k];if(!sec)return;const g=S.goods[k]||{};Object.keys(g).forEach(i=>{const x=sec.it[+i];if(g[i]>0&&x){const key='g:'+k+':'+i;m.set(key,{key,k:'g',ico:x.i||sec.ic,n:x.n,p:x.p,t:rar(x.p)})}})});
-  (S.lim||{}).constructor===Object&&Object.keys(S.lim||{}).forEach(id=>{const it=LIM.find(z=>z.id===id);if(it&&S.lim[id]>0)m.set('l:'+id,{key:'l:'+id,k:'lim',ico:it.ic,n:it.n,p:it.pr,t:rar(it.pr)})});
+  (S.lim||{}).constructor===Object&&Object.keys(S.lim||{}).forEach(id=>{const it=LIM.find(z=>z.id===id);if(it&&S.lim[id]>0)m.set('l:'+id,{key:'l:'+id,k:'lim',ico:it.ic,n:limName(it),p:it.pr,t:'L'})});
   return m}
-function shKeys(m){if(Array.isArray(S.showx))return S.showx.filter(k=>m.has(k)).slice(0,3);
-  return [...m.values()].sort((a,b)=>b.p-a.p).slice(0,3).map(x=>x.key)}
+function shKeys(m){if(Array.isArray(S.showx))return S.showx.filter(k=>m.has(k)).slice(0,6);
+  return [...m.values()].sort((a,b)=>b.p-a.p).slice(0,6).map(x=>x.key)}
 function showcase(){const m=ownedMap();return shKeys(m).map(k=>m.get(k)).filter(Boolean)}
 function shPick(){const m=ownedMap(),cur=shKeys(m),items=[...m.values()].sort((a,b)=>b.p-a.p).map(x=>{const on=cur.includes(x.key);
     return{c:'t'+x.t,h:`${ic(x.ico||x.k,x.t)}<span class="g">${esc(x.n)}<small style="display:block;color:var(--mut)">${on?'✓ '+TT('на витрине','on display'):TT('нажмите, чтобы выставить','tap to display')}</small></span>`,
-      fn:()=>{let arr=cur.slice();if(on)arr=arr.filter(k=>k!==x.key);else{if(arr.length>=3)return toast(TT('На витрине максимум 3 предмета','Showcase holds at most 3 items'),1);arr.push(x.key)}
+      fn:()=>{let arr=cur.slice();if(on)arr=arr.filter(k=>k!==x.key);else{if(arr.length>=6)return toast(TT('На витрине максимум 6 предметов','Showcase holds at most 6 items'),1);arr.push(x.key)}
         S.showx=arr;save();sfx('tab');profRefresh();setTimeout(shPick,260)}}});
   if(!items.length)return toast(TT('Пока нечего выставлять: купите или соберите детали','Nothing to show yet: buy or build parts'),1);
-  sheet(TT('Витрина: выберите до 3','Showcase: pick up to 3'),items)}
+  sheet(TT('Витрина: выберите до 6','Showcase: pick up to 6'),items)}
 let PK=false;
 
 /* ===== ДОСТИЖЕНИЯ ===== */
@@ -2313,7 +2384,41 @@ const ACH=[
  {id:'rk3',e:'🗄️',n:['Серверная','Server room'],d:['Поставьте 3 стойки','Place 3 racks'],r:3000,c:s=>((s.farm&&s.farm.racks)||[]).length>=3},
  {id:'promo1',e:'🎟️',n:['Охотник за кодами','Code hunter'],d:['Активируйте промокод','Activate a promo code'],r:1000,c:s=>Array.isArray(s.used)&&s.used.length>=1},
  {id:'show3',e:'🖼️',n:['Витрина','Showcase'],d:['Выставьте 3 предмета на витрину','Put 3 items on the showcase'],r:1000,c:s=>Array.isArray(s.showx)&&s.showx.length>=3},
- {id:'trust',e:'🤍',n:['Доверие клиентов','Customer trust'],d:['Поднимите рейтинг доверия до 90%','Raise trust rating to 90%'],r:4000,c:s=>!!(s.rp&&s.rp.pc>=0.9)}
+ {id:'trust',e:'🤍',n:['Доверие клиентов','Customer trust'],d:['Поднимите рейтинг доверия до 90%','Raise trust rating to 90%'],r:4000,c:s=>!!(s.rp&&s.rp.pc>=0.9)},
+ {id:'tap25k',e:'🔥',n:['Тапатор','Tapper'],d:['Сделайте 25 000 тапов','Make 25,000 taps'],r:15000,c:s=>(s.taps||0)>=25000},
+ {id:'tap100k',e:'🌋',n:['Тап-легенда','Tap legend'],d:['Сделайте 100 000 тапов','Make 100,000 taps'],r:60000,c:s=>(s.taps||0)>=100000},
+ {id:'e10m',e:'🏛️',n:['Магнат','Tycoon'],d:['Заработайте 10 000 000 PC COIN','Earn 10,000,000 PC COIN'],r:80000,c:s=>(s.earn||0)>=10000000},
+ {id:'e100m',e:'👑',n:['Король рынка','Market king'],d:['Заработайте 100 000 000 PC COIN','Earn 100,000,000 PC COIN'],r:400000,c:s=>(s.earn||0)>=100000000},
+ {id:'s500',e:'🚚',n:['Торговая империя','Trade empire'],d:['Совершите 500 продаж','Make 500 sales'],r:30000,c:s=>(s.sold||0)>=500},
+ {id:'s1000',e:'🏆',n:['Тысячник','The thousand club'],d:['Совершите 1000 продаж','Make 1000 sales'],r:80000,c:s=>(s.sold||0)>=1000},
+ {id:'pc25',e:'🧱',n:['Конвейер','Assembly line'],d:['Соберите 25 ПК','Build 25 PCs'],r:40000,c:s=>(s.pcs||[]).length>=25},
+ {id:'mk3',e:'🌐',n:['Выход на Авито','Going on Avito'],d:['Откройте охват: Авито','Unlock the Avito reach level'],r:3000,c:s=>(s.marketLevel||1)>=3},
+ {id:'mk5',e:'🏗️',n:['Заводской охват','Factory reach'],d:['Откройте максимальный охват','Unlock the maximum reach level'],r:25000,c:s=>(s.marketLevel||1)>=5},
+ {id:'kit1',e:'📦',n:['Комплект','Bundle'],d:['Соберите первый комплект','Build your first bundle'],r:1500,c:s=>(s.kits||[]).length>=1},
+ {id:'kit5',e:'🎁',n:['Мастер комплектов','Bundle master'],d:['Соберите 5 комплектов','Build 5 bundles'],r:8000,c:s=>(s.kits||[]).length>=5},
+ {id:'stp1',e:'🪑',n:['Дизайнер сетапов','Setup designer'],d:['Соберите первый сетап','Build your first setup'],r:2000,c:s=>(s.setups||[]).length>=1},
+ {id:'stp5',e:'🛋️',n:['Интерьерщик','Interior pro'],d:['Соберите 5 сетапов','Build 5 setups'],r:10000,c:s=>(s.setups||[]).length>=5},
+ {id:'sst5',e:'🧑‍💼',n:['Сетап-мастер','Setup master'],d:['Продайте 5 сетапов','Sell 5 setups'],r:6000,c:s=>!!(s.sst&&s.sst.n>=5)},
+ {id:'up1',e:'🎰',n:['Первый выигрыш','First win'],d:['Выиграйте в апгрейдере','Win in the upgrader'],r:1000,c:s=>(s.upw||0)>=1},
+ {id:'up25',e:'🎲',n:['Азартный','High roller'],d:['Выиграйте 25 раз в апгрейдере','Win 25 times in the upgrader'],r:12000,c:s=>(s.upw||0)>=25},
+ {id:'upn100',e:'🌀',n:['Игрок','Gambler'],d:['Сделайте 100 попыток в апгрейдере','Make 100 upgrader attempts'],r:15000,c:s=>(s.upn||0)>=100},
+ {id:'avb10',e:'🛒',n:['Охотник за скидками','Bargain hunter'],d:['Купите 10 товаров на Авито','Buy 10 items on Avito'],r:2000,c:s=>(s.avb||0)>=10},
+ {id:'avb100',e:'💸',n:['Мастер торга','Haggle master'],d:['Купите 100 товаров на Авито','Buy 100 items on Avito'],r:20000,c:s=>(s.avb||0)>=100},
+ {id:'lim1',e:'⭐',n:['Коллекционер','Collector'],d:['Купите лимитированный товар','Buy a limited item'],r:10000,c:s=>Object.values(s.lim||{}).some(n=>n>0)},
+ {id:'lim3',e:'🌈',n:['Радужная коллекция','Rainbow collection'],d:['Соберите 3 разные лимитки','Collect 3 different limited items'],r:60000,c:s=>Object.values(s.lim||{}).filter(n=>n>0).length>=3},
+ {id:'lim10',e:'💠',n:['Хранитель лимиток','Limited keeper'],d:['Соберите 10 разных лимиток','Collect 10 different limited items'],r:250000,c:s=>Object.values(s.lim||{}).filter(n=>n>0).length>=10},
+ {id:'limall',e:'🦄',n:['Полная коллекция','Complete collection'],d:['Соберите все лимитки','Collect every limited item'],r:2000000,c:s=>LIM.every(z=>(s.lim||{})[z.id]>0)},
+ {id:'show6',e:'🏛️',n:['Музей','Museum'],d:['Выставьте 6 предметов на витрину','Put 6 items on the showcase'],r:3000,c:s=>Array.isArray(s.showx)&&s.showx.length>=6},
+ {id:'lv5',e:'🎖️',n:['Уровень 5','Level 5'],d:['Достигните 5 уровня профиля','Reach profile level 5'],r:3000,c:s=>lvlOf(s.earn||0)>=5},
+ {id:'lv10',e:'🥈',n:['Уровень 10','Level 10'],d:['Достигните 10 уровня профиля','Reach profile level 10'],r:15000,c:s=>lvlOf(s.earn||0)>=10},
+ {id:'lv20',e:'🥇',n:['Уровень 20','Level 20'],d:['Достигните 20 уровня профиля','Reach profile level 20'],r:70000,c:s=>lvlOf(s.earn||0)>=20},
+ {id:'lv30',e:'🏅',n:['Уровень 30','Level 30'],d:['Достигните 30 уровня профиля','Reach profile level 30'],r:200000,c:s=>lvlOf(s.earn||0)>=30},
+ {id:'trust95',e:'🛡️',n:['Безупречная репутация','Flawless reputation'],d:['Поднимите рейтинг доверия до 95/100','Raise trust rating to 95/100'],r:15000,c:s=>!!(s.rp&&((s.rp.pc||0)+(s.rp.st||0))/2>=.95)},
+ {id:'promo3',e:'🎫',n:['Коллекционер кодов','Code collector'],d:['Активируйте 3 промокода','Activate 3 promo codes'],r:3000,c:s=>Array.isArray(s.used)&&s.used.length>=3},
+ {id:'rich1',e:'🐷',n:['Кубышка','Piggy bank'],d:['Накопите 1 000 000 PC COIN на счёте','Hold 1,000,000 PC COIN at once'],r:5000,c:s=>(s.c||0)>=1000000},
+ {id:'leg1',e:'🟡',n:['Легендарка','Legendary find'],d:['Получите легендарный предмет','Own a legendary item'],r:8000,c:s=>{try{return [...ownedMap().values()].some(x=>x.t===4)}catch(e){return false}}},
+ {id:'leg5',e:'🔱',n:['Легендарная коллекция','Legendary hoard'],d:['Соберите 5 разных легендарных предметов','Own 5 different legendary items'],r:40000,c:s=>{try{return [...ownedMap().values()].filter(x=>x.t===4).length>=5}catch(e){return false}}},
+ {id:'rar5',e:'🎨',n:['Все цвета','Every color'],d:['Соберите предметы всех 5 редкостей','Own items of all 5 rarities'],r:6000,c:s=>{try{const t=new Set([...ownedMap().values()].map(x=>x.t));return [0,1,2,3,4].every(i=>t.has(i))}catch(e){return false}}},
 ];
 let ACHX=false,ACHO=false;
 function achDone(){return Object.keys(S.achd||{}).length}
@@ -2329,31 +2434,105 @@ function achCheck(){S.achd=S.achd||{};const got=[];
   if(got.length){$('#coins').textContent=fmt(S.c);got.forEach(a=>achPop(a))}
   return got}
 setInterval(()=>{try{achCheck()}catch(e){console.error(e)}try{limTick()}catch(e){console.error(e)}},1000);
+RARN.L=['Лимитка','Limited'];
 const LIM=[
- {id:'ps4ss',n:'PS 4 Slim Spider-Man Edition',ic:'cons',pr:185000},
- {id:'intelgold',n:'Intel Gold',ic:'cpu',pr:95000},
- {id:'rtx9090',n:'RTX 9090',ic:'gpu',pr:1500000},
- {id:'asm',n:'Диск The Amazing Spider-Man',ic:'disc',pr:70000},
- {id:'tlou3',n:'Диск The Last of Us (PS3)',ic:'disc',pr:88000}];
+ {id:'ps4ss',n:'PS 4 Slim Spider-Man Edition',ic:'cons',pr:185000,w:1},
+ {id:'intelgold',n:'Intel Gold',ic:'cpu',pr:95000,w:1.2},
+ {id:'rtx9090',n:'RTX 9090',ic:'gpu',pr:1500000,w:.25},
+ {id:'asm',n:'Диск The Amazing Spider-Man',en:'The Amazing Spider-Man disc',ic:'disc',pr:70000,w:1.3},
+ {id:'tlou3',n:'Диск The Last of Us (PS3)',en:'The Last of Us disc (PS3)',ic:'disc',pr:88000,w:1.2},
+ {id:'halo3',n:'Xbox 360 Halo 3 Legendary Edition',ic:'cons',pr:140000,w:1},
+ {id:'zeldaoled',n:'Switch OLED Zelda Edition',ic:'hand',pr:160000,w:.9},
+ {id:'gow5',n:'PS5 God of War Ragnarök Limited',ic:'cons',pr:320000,w:.6},
+ {id:'gbcpurple',n:'Game Boy Color Atomic Purple',ic:'hand',pr:120000,w:1},
+ {id:'dreamcast',n:'Sega Dreamcast Japan Edition',ic:'cons',pr:210000,w:.8},
+ {id:'zeldacart',n:'Картридж The Legend of Zelda Gold (1987)',en:'The Legend of Zelda Gold cartridge (1987)',ic:'disc',pr:260000,w:.7},
+ {id:'questfounder',n:'Meta Quest Founders Edition',ic:'vr',pr:175000,w:.9},
+ {id:'iphone2007',n:'iPhone 2007 4GB запечатанный',en:'iPhone 2007 4GB sealed',ic:'phone',pr:600000,w:.35},
+ {id:'nokia8800',n:'Nokia 8800 Gold Arte',ic:'phone',pr:240000,w:.7},
+ {id:'vertu',n:'Vertu Signature Touch',ic:'phone',pr:380000,w:.5},
+ {id:'radeongold',n:'AMD Radeon Founders Gold Edition',ic:'gpu',pr:480000,w:.5},
+ {id:'titanz',n:'NVIDIA Titan Z Black Collector',ic:'gpu',pr:900000,w:.3},
+ {id:'pentiumes',n:'Intel Pentium Engineering Sample',ic:'cpu',pr:130000,w:1},
+ {id:'zenproto',n:'AMD Zen Prototype',ic:'cpu',pr:410000,w:.5},
+ {id:'domgold',n:'Corsair Dominator Platinum Gold 128GB',ic:'ram',pr:150000,w:.9},
+ {id:'optanex',n:'Intel Optane Extreme Collector',ic:'ssd',pr:120000,w:1},
+ {id:'maximus',n:'ASUS ROG Maximus Black Ops',ic:'mb',pr:270000,w:.7},
+ {id:'g4cube',n:'Корпус Apple Power Mac G4 Cube (1999)',en:'Apple Power Mac G4 Cube case (1999)',ic:'case',pr:190000,w:.8},
+ {id:'noctuarb',n:'Noctua Rainbow Edition',ic:'cool',pr:85000,w:1.3},
+ {id:'yaroze',n:'PlayStation Net Yaroze (чёрная)',en:'PlayStation Net Yaroze (black)',ic:'cons',pr:450000,w:.4},
+ {id:'fw900',n:'Монитор Sony Trinitron GDM-FW900',en:'Sony Trinitron GDM-FW900 monitor',ic:'monitor',pr:230000,w:.7},
+ {id:'orpheus',n:'Наушники Sennheiser Orpheus HE-1',en:'Sennheiser Orpheus HE-1 headphones',ic:'audio',pr:700000,w:.3},
+ {id:'dsgold',n:'DualShock Gold Edition',ic:'pad',pr:95000,w:1.2}];
+const LS=[
+ {e:'🧑‍🎤',n:'Коллекционер Игорь',v:1},{e:'🏛️',n:'Антиквариат-Тех',v:1},{e:'👨‍🦳',n:'Дядя Миша',v:0},{e:'👩‍🎨',n:'Ксюша Retro',v:0},
+ {e:'🧙',n:'Хранитель Раритетов',v:1},{e:'🕶️',n:'Серёга Перекуп',v:0},{e:'🧑‍🚀',n:'Космо-Лот',v:1},{e:'🦊',n:'Лис Retro',v:0},
+ {e:'🎩',n:'Мистер Лимит',v:1},{e:'👩‍💼',n:'Ольга, музей техники',v:1},{e:'🐲',n:'DragonShop',v:0},{e:'🧑‍🔬',n:'Лаборатория Ретро',v:1}];
+const limName=it=>TT(it.n,it.en||it.n);
+const LRNG=[.88,1.12];
+function limFix(x){const R=Math.random,now=Date.now();
+  if(x.si==null)x.si=Math.floor(R()*LS.length);
+  const v=LS[x.si].v;
+  if(x.rt==null)x.rt=+(v?4.6+R()*.4:4.1+R()*.7).toFixed(1);
+  if(x.rv==null)x.rv=v?120+Math.floor(R()*1280):6+Math.floor(R()*175);
+  if(x.yr==null)x.yr=2012+Math.floor(R()*13);
+  if(x.f==null)x.f=.93+R()*.14;
+  if(x.tr==null)x.tr=0;
+  if(x.w==null)x.w=4+Math.floor(R()*20);
+  if(x.nx==null)x.nx=now+2500+R()*4000;
+  return x}
+function limStep(x,now){const old=x.f;
+  x.f+=(Math.random()-.5)*.05+(1-x.f)*.04;x.f=Math.max(LRNG[0],Math.min(LRNG[1],x.f));
+  x.tr=x.f>old?1:x.f<old?-1:0;
+  x.w=Math.max(2,Math.min(60,x.w+Math.floor(Math.random()*5)-2));
+  x.nx=now+2500+Math.random()*4500}
+const limPrice=(x,it)=>Math.round(it.pr*x.f/10)*10;
 window.limRoll=p=>{S.limAv=S.limAv||[];const now=Date.now();if(S.limAv.length>=2||Math.random()>=p)return;
-  const ids=LIM.map(x=>x.id).filter(id=>!S.limAv.some(x=>x.id===id));if(!ids.length)return;
-  const id=ids[Math.floor(Math.random()*ids.length)];S.limAv.push({id,exp:now+240000});S.limDot=true;
-  const it=LIM.find(x=>x.id===id);toast('⭐ '+TT('На Авито появился лимитированный товар: ','Limited item on Avito: ')+it.n,0);sfx('win')};
+  const pool=LIM.filter(z=>!S.limAv.some(x=>x.id===z.id));if(!pool.length)return;
+  let r=Math.random()*pool.reduce((a,z)=>a+(z.w||1),0),it=pool[pool.length-1];
+  for(const z of pool){r-=(z.w||1);if(r<=0){it=z;break}}
+  S.limAv.push(limFix({id:it.id,exp:now+240000}));S.limDot=true;
+  toast('⭐ '+TT('На Авито появился лимитированный товар: ','Limited item on Avito: ')+limName(it),0);sfx('win')};
 function limOn(){return (S.limAv||[]).filter(x=>x.exp>Date.now())}
+let LSIG='';
+const limSig=()=>limOn().map(x=>x.id).join(',')+'|'+Object.keys(S.lim||{}).map(k=>k+':'+S.lim[k]).join(',');
+function limPatch(now){
+  limOn().forEach(x=>{const it=LIM.find(z=>z.id===x.id);if(!it)return;limFix(x);
+    const q=s=>document.querySelector(`[${s}="${x.id}"]`),p=limPrice(x,it),dl=(x.f-1)*100;
+    const a=q('data-lp');if(a)a.textContent=fmt(p);
+    const d=q('data-ld');if(d){d.textContent=(x.tr>0?'▲ ':x.tr<0?'▼ ':'● ')+(dl>=0?'+':'')+dl.toFixed(1)+'%';d.className='ltr '+(x.tr>0?'up':x.tr<0?'dn':'')}
+    const w=q('data-lw');if(w)w.textContent=x.w;
+    const t=q('data-lx');if(t)t.textContent=Math.max(0,Math.round((x.exp-now)/1000));
+    const b=q('data-limbuy');if(b)b.dataset.price=p})}
 function limTick(){S.limAv=S.limAv||[];const now=Date.now(),n0=S.limAv.length;S.limAv=S.limAv.filter(x=>x.exp>now);let ch=S.limAv.length!==n0;
+  S.limAv.forEach(x=>{limFix(x);if(now>=x.nx)limStep(x,now)});
   if(!S.nextAvRf)S.nextAvRf=now+75000;
   if(now>=S.nextAvRf){S.nextAvRf=now+(60+Math.random()*30)*1000;if(window.avRefresh)window.avRefresh(0)}
   const d=$('[data-av]');if(d)d.classList.toggle('dot',!!S.limDot&&S.limAv.length>0);
-  if($('#avito').classList.contains('on')&&AV.tab==='lim')renderAv(1);
+  if($('#avito').classList.contains('on')&&AV.tab==='lim'){if(ch||limSig()!==LSIG)renderAv(1);else limPatch(now)}
   return ch}
-function limHTML(){const av=limOn();
-  return `<div class="avsec">⭐ ${TT('Лимитированные товары','Limited items')}</div><div class="tnote" style="margin:0 0 8px">${TT('Нельзя продать покупателю или использовать в сборке ПК. Только для витрины.','Cannot be sold to customers or used in PC builds. Showcase only.')}</div>`+
-    (av.length?av.map(x=>{const it=LIM.find(z=>z.id===x.id);const sec=Math.max(0,Math.round((x.exp-Date.now())/1000));return `<div class="avc lim"><div class="avp">${ic(it.ic,rar(it.pr))}<span class="avd">${TT('Лимит','Limited')}</span></div><div class="avt">${it.n}</div><div class="avpr">${fmt(it.pr)} ${COIN(16)}</div><div class="avx">${TT('Осталось','Left')} ${sec} ${TT('с','s')}</div><button class="avbuy" data-limbuy="${it.id}">${TT('Купить','Buy')}</button></div>`}).join(''):`<div class="avempty" style="padding:20px 10px">${TT('Сейчас лимитированных товаров нет. Они появляются на Авито неожиданно.','No limited items right now. They appear on Avito unexpectedly.')}</div>`)}
+function limStars(rt){return `<span class="stars" style="--p:${Math.round(rt/5*100)}%">★★★★★</span>`}
+function limCard(x){const it=LIM.find(z=>z.id===x.id);if(!it)return '';limFix(x);
+  const sl=LS[x.si],p=limPrice(x,it),dl=(x.f-1)*100,sec=Math.max(0,Math.round((x.exp-Date.now())/1000)),ref=it.pr;
+  return `<div class="lc tL"><div class="lct"><div class="avp"><span class="shn"></span>${ic(it.ic,'L')}<span class="avd rbd">${TT('Лимитка','Limited')}</span></div>
+<div class="lci"><div class="lsl"><span class="lav" style="--h:${(x.si*37)%360}">${sl.e}</span><div class="lsm"><div class="lsn">${esc(sl.n)}${sl.v?`<span class="lvf" title="${TT('Проверенный продавец','Verified seller')}">✓</span>`:''}</div><div class="lrt">${limStars(x.rt)} <b>${x.rt.toFixed(1)}</b> · ${x.rv} ${TT('отзывов','reviews')}</div></div></div>
+<div class="avt">${esc(limName(it))}</div><div class="lmeta">${TT('На Авито с','On Avito since')} ${x.yr} · ${sl.v?TT('Проверенный продавец','Verified seller'):TT('Частное лицо','Private seller')}</div></div></div>
+<div class="lpr"><div><div class="avpr"><span data-lp="${it.id}">${fmt(p)}</span> ${COIN(16)}</div><div class="lref">${TT('Рыночная','Market')}: <s>${fmt(ref)}</s></div></div><span class="ltr ${x.tr>0?'up':x.tr<0?'dn':''}" data-ld="${it.id}">${x.tr>0?'▲ ':x.tr<0?'▼ ':'● '}${dl>=0?'+':''}${dl.toFixed(1)}%</span></div>
+<div class="lfoot"><span>👁 <b data-lw="${it.id}">${x.w}</b> ${TT('смотрят','watching')}</span><span>⏱ ${TT('Осталось','Left')} <b data-lx="${it.id}">${sec}</b> ${TT('с','s')}</span></div>
+<button class="avbuy rbbtn" data-limbuy="${it.id}" data-price="${p}">${TT('Купить лимитку','Buy limited item')}</button></div>`}
+function limHTML(){const av=limOn(),own=S.lim||{},have=LIM.filter(z=>own[z.id]>0),tot=Object.keys(own).reduce((a,k)=>a+(own[k]>0?own[k]:0),0);
+  LSIG=limSig();
+  const hero=`<div class="lhero"><div class="lh1">⭐ ${TT('Лимитированные товары','Limited items')}</div><div class="lh2">${TT('Редкие лоты от коллекционеров: появляются нечасто и быстро исчезают. Цена на лот колеблется. Нельзя продать покупателю или использовать в сборке ПК, только для витрины.','Rare lots from collectors: they appear rarely and vanish fast. Lot prices fluctuate. Cannot be sold to customers or used in PC builds, showcase only.')}</div><div class="lstats"><span><b>${have.length}/${LIM.length}</b>${TT('собрано','collected')}</span><span><b>${av.length}</b>${TT('в продаже','on sale')}</span><span><b>${tot}</b>${TT('штук у вас','owned')}</span></div></div>`;
+  const col=`<div class="avsec">🌈 ${TT('Коллекция','Collection')}</div><div class="lcolw"><div class="lcol">${LIM.map(z=>own[z.id]>0?`<div class="lt tL" title="${esc(limName(z))}">${ic(z.ic,'L')}${own[z.id]>1?`<em>×${own[z.id]}</em>`:''}</div>`:`<div class="lt off" title="???">?</div>`).join('')}</div></div>`;
+  const sec=`<div class="avsec">${TT('Сейчас в продаже','On sale now')}</div>`;
+  const body=av.length?av.map(limCard).join(''):`<div class="avempty lem"><div class="lemi">🌈</div>${TT('Сейчас лимитированных товаров нет. Они появляются на Авито неожиданно и ненадолго: заглядывайте почаще и обновляйте ленту.','No limited items right now. They show up on Avito unexpectedly and briefly: check back often and refresh the feed.')}</div>`;
+  return hero+sec+body}
 function limBuy(id){const it=LIM.find(x=>x.id===id),av=limOn().find(x=>x.id===id);
   if(!it||!av)return toast(TT('Товар уже недоступен','This item is gone'),1);
-  if(S.c<it.pr)return toast(TT('Не хватает монет','Not enough coins'),1);
-  S.c-=it.pr;S.lim=S.lim||{};S.lim[id]=(S.lim[id]||0)+1;S.limAv=S.limAv.filter(x=>x.id!==id);
-  toast(TT('Куплено: ','Bought: ')+it.n+TT('. Выставить можно только на витрине','. Showcase only'));save();afford();renderAv(1)}
+  const p=limPrice(limFix(av),it);
+  if(S.c<p)return toast(TT('Не хватает монет','Not enough coins'),1);
+  S.c-=p;S.lim=S.lim||{};S.lim[id]=(S.lim[id]||0)+1;S.limAv=S.limAv.filter(x=>x.id!==id);
+  toast(TT('Куплено: ','Bought: ')+limName(it)+TT('. Выставить можно только на витрине','. Showcase only'));sfx('win');save();afford();renderAv(1)}
 window.limHTML=limHTML;window.limBuy=limBuy;
 function achHTML(){const en=LANG==='en';S.achd=S.achd||{};
   const row=a=>{const ok=!!S.achd[a.id];return `<div class="ach${ok?' ok':''}"><span class="ai">${ok?a.e:'🔒'}</span><span class="at"><b>${en?a.n[1]:a.n[0]}</b><small>${en?a.d[1]:a.d[0]}</small></span><span class="ar">${ok?'✓':'+'+fmt(a.r)}</span></div>`};
@@ -2372,17 +2551,17 @@ nav button.dot{position:relative}nav button.dot::after{content:'';position:absol
 .ach .at small{color:var(--mut);font-size:11px;line-height:1.3}.ach .ar{font-weight:700;color:var(--mut);font-size:12px;flex:none}
 .ach.ok .at b{color:var(--gold2)}.ach.ok .ar{color:var(--grn)}
 </style>`);
-function profHTML(){const earn=S.earn||0,lv=lvlOf(earn),lo=300*(lv-1)*(lv-1),hi=300*lv*lv,pr=Math.max(0,Math.min(1,(earn-lo)/(hi-lo))),
+function profHTML(){const earn=S.earn||0,lv=lvlOf(earn),lo=lvT(lv),hi=lvT(lv+1),pr=Math.max(0,Math.min(1,(earn-lo)/(hi-lo))),
   trust=Math.round(((S.rp&&S.rp.pc!=null?S.rp.pc:.6)+(S.rp&&S.rp.st!=null?S.rp.st:.6))/2*100),
   ach=(typeof ACH!=='undefined'&&Array.isArray(ACH)&&ACH.length)?(typeof achDone==='function'?achDone():0)+'/'+ACH.length:'—',
   un=TU&&TU.username?'@'+TU.username:'',sh=showcase(),en=LANG==='en';
-  const nm=TU?`<div class="pnick">${esc(nick())}</div>${un?`<div class="puser">${esc(un)}</div>`:''}`:`<input class="nin pnin" id="pnick" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="${TT('Ваш ник','Your nickname')}" value="${esc(P.name)}"><div class="puser">${TT('Откройте игру в Telegram, чтобы подтянуть ник автоматически','Open the game in Telegram to load your name automatically')}</div>`;
+  const nm=TU?`<div class="pnick">${esc(nick())}</div>${un?`<div class="puser">${esc(un)}</div>`:''}<div class="puser">ID ${esc(String(TU.id||''))}</div>`:`<input class="nin pnin" id="pnick" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="${TT('Ваш ник','Your nickname')}" value="${esc(P.name)}"><div class="puser">${TT('Откройте игру в Telegram, чтобы подтянуть ник автоматически','Open the game in Telegram to load your name automatically')}</div>`;
   return `<div class="card pcard2"><button class="pavb" data-n="pav" aria-label="${TT('Сменить аватарку','Change avatar')}">${avHTML(84,24)}<span class="pedit">✎</span></button><div class="pinfo">${nm}<span class="plvl">${TT('Уровень','Level')} ${lv}</span></div></div>
 <div class="plb"><i style="width:${Math.round(pr*100)}%"></i></div><div class="plbt">${fmt(Math.max(0,hi-earn))} ${COIN(12)} ${TT('до уровня','to level')} ${lv+1}</div>
 ${PK?`<div class="card" style="margin-top:12px"><div class="pgt">${TT('Аватарка','Avatar')}</div><div class="pgrid">${AVS.map(a=>`<button data-n="pset|${a.id}" class="${P.av===a.id?'on':''}" aria-label="${a.n[en?1:0]}">${avTile(a)}</button>`).join('')}</div><div class="prow"><button class="btn" data-n="pgal">🖼️ ${TT('Из галереи','From gallery')}</button>${TU&&TU.photo_url?`<button class="btn" data-n="ptg">✈️ ${TT('Из Telegram','From Telegram')}</button>`:''}</div></div>`:''}
 ${achHTML()}<div class="pst"><div class="card"><small>PC COIN ${TT('заработано','earned')}</small><b>${fmt(earn)}</b></div><div class="card"><small>${TT('Рейтинг доверия','Trust rating')}</small><b>${trust}/100</b></div><div class="card"><small>${TT('Достижения','Achievements')}</small><b>${ach}</b></div><div class="card"><small>${TT('Продано товаров','Items sold')}</small><b>${fmt(S.sold||0)}</b></div></div>
 <h2>${TT('Витрина коллекции','Collection showcase')}</h2>
-<button class="btn sm" data-n="shpick" style="margin:0 0 8px">✎ ${TT('Выбрать витрину','Choose showcase')}</button>${sh.length?`<div class="pshow">${sh.map(x=>`<div class="psi t${x.t}"><div class="pic">${ic(x.ico||x.k,x.t)}</div><b>${esc(x.n)}</b><span class="prar">${RARN[x.t][en?1:0]}</span></div>`).join('')}</div>`:`<div class="card" style="color:var(--mut);font-size:13px">${TT('Покупайте и собирайте детали: самые редкие появятся здесь.','Buy and collect parts: the rarest ones will appear here.')}</div>`}`}
+<button class="btn sm" data-n="shpick" style="margin:0 0 8px">✎ ${TT('Выбрать витрину','Choose showcase')}</button>${sh.length?`<div class="pshow">${sh.map(x=>`<div class="psi t${x.t}"><div class="pic">${ic(x.ico||x.k,x.t)}</div><b>${esc(x.n)}</b>${x.t==='L'?`<span class="prar rbp"><i class="rbt">${RARN.L[en?1:0]}</i></span>`:`<span class="prar">${RARN[x.t][en?1:0]}</span>`}</div>`).join('')}</div>`:`<div class="card" style="color:var(--mut);font-size:13px">${TT('Покупайте и собирайте детали: самые редкие появятся здесь.','Buy and collect parts: the rarest ones will appear here.')}</div>`}`}
 function profRefresh(){const b=$('#profb');if(!b)return;const st=b.scrollTop;b.innerHTML=profHTML();b.scrollTop=st;profBtn()}
 function openProf(){PK=false;profRefresh();const o=$('#prof');o.classList.remove('out');o.classList.add('on','ent');setTimeout(()=>o.classList.remove('ent'),900);sfx('open')}
 function closeProf(){const o=$('#prof');if(!o||!o.classList.contains('on')||o.classList.contains('out'))return;o.classList.add('out');sfx('close');setTimeout(()=>o.classList.remove('on','out'),280)}
@@ -2422,6 +2601,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .prar{display:inline-block;margin-top:5px;padding:3px 9px;border-radius:99px;font-size:10px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>`);
 profBtn();setTimeout(profBtn,400);
+})();
+
 })();
 </script>
 </body>
