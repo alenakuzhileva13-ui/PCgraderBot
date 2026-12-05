@@ -433,7 +433,7 @@ header{background:color-mix(in srgb,var(--bg) 94%,transparent)}nav{background:co
 <button class="on" data-tab="click"><span>🖱️</span>Кликер</button>
 <button data-tab="con"><span>🛠️</span>Конструктор</button>
 <button data-tab="upg"><span>⬆️</span>Апгрейдер</button>
-<button data-tab="inv"><span>📦</span>Инвентарь</button>
+<button data-tab="inv"><span>📦</span>Склад</button>
 <button data-tab="sell"><span>💸</span>Продажа</button>
 <button data-av><span>🏷️</span>Авито</button></nav>
 <div id="sheet"><div class="sh"><h3 id="sht"></h3><div id="shb"></div><button class="btn" data-close style="width:100%;margin-top:6px">Закрыть</button></div></div>
@@ -665,8 +665,20 @@ const GB=[
 {e:'🎁',n:'Дядя Коля',q:'Племяннику на день рождения, любую игру подешевле.',m:'con',s:['game'],lo:[100,250],pm:[.95,1.1]},
 {e:'📦',n:'Оптовик Шамиль',q:'Беру флагманы партиями для сети салонов.',m:'ph',s:['ph'],lo:[2500,5500],pm:[1.3,1.6]},
 {e:'🏬',n:'Сеть GameLand',q:'Закупаем консоли и хиты для всех магазинов сети.',m:'con',s:['con','game'],lo:[300,3500],pm:[1.3,1.6]}];
-const MK=[['Расклейки по подъездам','Бабушки · низкие требования',1,0,'👵'],['Знакомые','Школьники',2,3500,'🧑‍🎓'],['Авито','Геймеры и майнеры',3,18000,'📱'],['WB и Ozon','Высокие требования',4,65000,'🛍️'],['Поставщик с завода','Скидка 15% на все закупки и заказы от корпораций',5,100000,'🏭']];
-const marketHTML=()=>'<h2>Карточки товара и площадки</h2><div class="card"><p style="margin:0 0 8px;color:var(--mut);font-size:12px">Площадки общие для ПК, смартфонов и консолей: купили охват в одном режиме, он работает во всех. Чем выше уровень, тем больше и разнообразнее покупатели.</p><div class="market">'+MK.map(x=>`<div class="card"><b>${x[4]} ${x[0]}</b><small style="display:block;color:var(--mut)">${x[1]}</small><button class="btn sm" data-market="${x[2]}" data-price="${x[3]}" ${S.marketLevel>=x[2]?'disabled':''}>${S.marketLevel>=x[2]?'Куплено':x[3]===0?'Открыто':m(x[3])}</button></div>`).join('')+'</div></div>';
+const TIERS=[
+ {n:'Сборки на дому',en:'Home builds',e:'🏠',wh:'Домашний склад',whE:'Home storage',whI:'📦',cap:30,w:0,cf:.85,bc:.5,price:0,buy:'старики',buyE:'seniors'},
+ {n:'Компьютерный магазин',en:'Computer shop',e:'🏪',wh:'Склад магазина',whE:'Shop warehouse',whI:'🏬',cap:100,w:2,cf:1,bc:1,price:90000,buy:'школьники и геймеры',buyE:'students and gamers'},
+ {n:'Компания',en:'Company',e:'🏢',wh:'Большой склад',whE:'Large warehouse',whI:'🏭',cap:1000,w:5,cf:1.25,bc:1.6,price:420000,buy:'госучреждения и корпорации',buyE:'government and corporations'}];
+const tierOf=lv=>lv<=1?1:lv<=3?2:3;
+function curTier(){if(!S.tier){const ml=+S.marketLevel||1;S.tier=ml<=1?1:ml<=3?2:3}S.marketLevel=S.tier;return S.tier}
+const tierOk=lv=>tierOf(lv)===curTier();
+const TI=()=>TIERS[curTier()-1];
+const gCap=()=>Math.max(4,Math.round(12*TI().bc));
+function whsUsed(){let n=0;for(const k in S.stock)n+=S.stock[k].reduce((a,b)=>a+b,0);for(const k in S.goods)for(const i in S.goods[k])n+=S.goods[k][i]||0;for(const k in (S.sg||{}))n+=S.sg[k]||0;return n+S.pcs.length+S.kits.length+S.setups.length}
+function whsFull(){const t=TI();if(whsUsed()+S.dq.length>=t.cap){toast(TT('Склад заполнен ('+t.cap+' слотов). Продайте товар или улучшите бизнес','Warehouse is full ('+t.cap+' slots). Sell items or upgrade the business'),1);return true}return false}
+const marketHTML=()=>{const cur=curTier();let h='<h2>'+TT('Степени бизнеса','Business tiers')+'</h2><div class="card"><div class="market" style="grid-template-columns:1fr">'+TIERS.map((t,i)=>{const n=i+1;return `<div class="card" style="margin:0;${n===cur?'border-color:var(--gold)':''}"><b>${t.e} ${n}. ${TT(t.n,t.en)}</b><small style="display:block;color:var(--mut);margin:3px 0 6px">${TT('Покупатели: '+t.buy,'Buyers: '+t.buyE)}<br>${TT('Склад: '+t.cap+' слотов (лимитки не в счёт)','Warehouse: '+t.cap+' slots (limited items excluded)')}<br>${TT(t.w?'Рабочих: до '+t.w:'Без рабочих','Workers: '+(t.w?'up to '+t.w:'none'))}<br>${TT('Коэффициент продаж','Sale coefficient')}: ×${t.cf}</small>`+(n===cur?`<span class="badge">${TT('Ваш уровень','Your tier')}</span>`:n<cur?`<span class="badge">${TT('Пройдено','Done')}</span>`:`<button class="btn sm" data-n="tier|${n}" ${n===cur+1&&S.c>=t.price?'':'disabled'}>${n===cur+1?TT('Улучшить: ','Upgrade: ')+m(t.price):TT('Сначала предыдущий','Previous tier first')}</button>`)+'</div>'}).join('')+'</div></div>';
+ if(cur>=3)h+=`<div class="card"><b>🧾 ${TT('Индивидуальный предприниматель','Sole proprietor')}</b><small style="display:block;color:var(--mut);margin:3px 0 8px">${S.ip?'ИП «'+esc(S.ip)+'»':TT('Зарегистрируйте ИП со своим названием: +5% к коэффициенту продаж','Register a sole proprietorship with your own name: +5% sale coefficient')}</small><button class="btn sm" data-n="ipopen">${S.ip?TT('Сменить название','Rename'):TT('Зарегистрировать ИП · ','Register · ')+m(35000)}</button></div>`;
+ return h};
 GB.push(
  {e:'🧑‍🎓',n:'Студентка Маша',q:'Нужен недорогой смартфон, но чтобы камера была нормальная.',m:'ph',s:['ph'],lo:[250,900],pm:[.95,1.2],lv:1},
  {e:'👨‍🚒',n:'Пожарный Витя',q:'Любой надёжный, чтобы не боялся падений.',m:'ph',s:['ph'],lo:[300,1100],pm:[.95,1.15],lv:2},
@@ -691,7 +703,7 @@ GB.push(
  {e:'🧪',n:'Любитель Valve Саша',q:'Только Valve Index, и точка.',m:'con',s:['vr'],br:'Valve',lo:[5000,5500],pm:[1.15,1.4],lv:4},
  {e:'🕹️',n:'Клуб «ВР-Арена»',q:'Закупаем разные шлемы для клуба.',m:'con',s:['vr'],lo:[1000,7500],pm:[1.25,1.5],lv:4},
  {e:'🍎',n:'Эппл-гик Марк',q:'Только Apple Vision Pro!',m:'con',s:['vr'],br:'Apple',lo:[8000,9500],pm:[1.2,1.45],lv:5});
-function newGOffer(md){const pool=GB.map((b,i)=>i).filter(i=>GB[i].m===md&&GB[i].lv<=S.marketLevel),bi=pool[rnd(pool.length)],b=GB[bi];
+function newGOffer(md){const pool=GB.map((b,i)=>i).filter(i=>GB[i].m===md&&tierOk(GB[i].lv)),bi=pool[rnd(pool.length)],b=GB[bi];
   return{id:S.nid++,b:bi,mode:md,sec:b.s[rnd(b.s.length)],lo:Math.round((b.lo[0]+rnd(b.lo[1]-b.lo[0]+1))/10)*10,m:rr(...b.pm),exp:Date.now()+(75+rnd(66))*1000}}
 function gElig(o){const b=GB[o.b],s=GS[o.sec],L=[];
   s.it.forEach((x,i)=>{const n=(S.goods[s.k]||{})[i]||0;
@@ -726,7 +738,7 @@ function compat(T){const L=[],h=k=>T[k]!=null,add=(a,b,t)=>L.push({a,b,t});
 const spec=(k,t)=>({cpu:SOCKc[t],mb:SOCKm[t]+' · DDR'+DDRm[t]+' · '+(FFm[t]?'ATX':'mATX'),ram:'DDR'+DDRr[t],psu:PSWm[t]+' Вт',gpu:'БП от '+PSW[GNEED[tr(t)]]+' Вт',cool:['низкий','низкий','средний','крупный','СЖО 360'][tr(t)],case:['только mATX','ATX','ATX','Full ATX','Full ATX+'][tr(t)]}[k]||'');
 const bh=(n,d)=>/Ryzen|Radeon|Athlon/.test(n)?5:/Core|Intel|Arc |Pentium|Celeron/.test(n)?215:/RTX|GTX|GT /.test(n)?125:d;
 const bad=(k,i)=>{const T=toT(CATS.map(c=>S.slots[c.k]));T[k]=i;return compat(T).some(x=>x.a===k||x.b===k)};
-const buyP=v=>Math.ceil(v*1.12*(S.marketLevel>=5?.85:1));
+const buyP=v=>Math.ceil(v*1.12*(curTier()>=3?.85:1));
 let LP=null;
 const SH={
 
@@ -878,17 +890,18 @@ function avInfo(l){
   const x=GS[l.sec].it[l.i],defs=fdefs(l.sec,x),est=l.f.reduce((a,id)=>a+Math.round(x.p*defs.find(z=>z[0]===id)[2]),0);
   return{t:x.n+' · не работает',s:l.f.map(id=>defs.find(z=>z[0]===id)[1].split(':')[0]).join(', ')+'. Ремонт около '+fmt(est),ph:devIcon(x.n,0,l.f.includes('scr')?CRACK:'')}}
 function renderAv(a){
-  const T=[['all','Все'],['lim','⭐ Лимит'],['sell','💰 Продать'],['parts','Детали ПК'],['pcs','Готовые ПК'],['ph','Телефоны'],['con','Консоли'],['brk','Сломанные']];
+  const T=[['all','Все'],['serv','🧑‍💼 Услуги'],['lim','⭐ Лимит'],['sell','💰 Продать'],['parts','Детали ПК'],['pcs','Готовые ПК'],['ph','Телефоны'],['con','Консоли'],['brk','Сломанные']];
   $('#avtabs').innerHTML=T.map(x=>`<button data-avtab="${x[0]}" class="${AV.tab===x[0]?'on':''}">${x[1]}</button>`).join('');
   const top0=$('#avl').scrollTop;$('#avl').classList.toggle('still',!!a);
   if(AV.tab==='lim'){S.limDot=false;const d=$('[data-av]');if(d)d.classList.remove('dot');$('#avl').innerHTML=window.limHTML();$('#avl').scrollTop=top0;afford();return}
+  if(AV.tab==='serv'){$('#avl').innerHTML=(window.servHTML?window.servHTML():'');$('#avl').scrollTop=top0;afford();return}
   if(AV.tab==='sell'){$('#avl').innerHTML=avSellHTML();$('#avl').scrollTop=top0;afford();return}
   const f=l=>AV.tab==='all'||(AV.tab==='parts'&&l.k==='part')||(AV.tab==='pcs'&&l.k==='pc')||(AV.tab==='brk'&&l.k==='broken')||(AV.tab==='ph'&&l.k==='good'&&GS[l.sec].m==='ph')||(AV.tab==='con'&&l.k==='good'&&GS[l.sec].m==='con');
   $('#avl').innerHTML=AVL.filter(f).sort((a,b)=>b.d-a.d).map(l=>{const i=avInfo(l);
     return `<div class="avc"><div class="avp">${i.ph}<span class="avd">−${Math.round(l.d*100)}%</span>${l.k==='broken'?'<span class="avk">Требует ремонта</span>':''}</div><div class="avpr">${fmt(l.price)} ${COIN(16)}</div><s>${fmt(l.base)}</s><div class="avt">${i.t}</div><div class="avsub">${i.s}</div><div class="avs">${l.s[0]} ${l.s[1]} · ★ ${l.rt}</div><div class="avx" data-exp="${l.exp}">Осталось ${Math.max(0,Math.round((l.exp-Date.now())/1000))} с</div><button class="avbuy" data-avbuy="${l.id}" data-price="${l.price}">Купить</button></div>`}).join('')||'<div class="avempty">Пока пусто. Боты скоро выложат новое.</div>';
   $('#avl').scrollTop=top0;afford()}
 function avExit(id){const b=document.querySelector(`[data-avbuy="${id}"]`),c=b&&b.closest('.avc');if(!c)return renderAv(1);c.classList.add('bought');setTimeout(()=>renderAv(1),420)}
-function avBuy(id){const l=AVL.find(x=>x.id===id);if(!l)return toast('Уже купили до вас',1);if(S.c<l.price)return;S.c-=l.price;S.avb=(S.avb||0)+1;
+function avBuy(id){const l=AVL.find(x=>x.id===id);if(!l)return toast('Уже купили до вас',1);if(S.c<l.price||whsFull())return;S.c-=l.price;S.avb=(S.avb||0)+1;
   const nmm=avInfo(l).t;AVL=AVL.filter(x=>x.id!==id);order(l.k==='part'?{k:'part',c:l.c,t:l.t}:l.k==='good'?{k:'good',sec:l.sec,i:l.i}:l.k==='pc'?{k:'pc',t:l.t.slice()}:{k:'rep',sec:l.sec,i:l.i,f:l.f},nmm);afford();avExit(id)}
 function avRefresh(manual){const now=Date.now();
   if(manual){if(now-(S.lastRf||0)<10000)return toast(TT('Обновить можно раз в 10 секунд','You can refresh once every 10 seconds'),1);S.lastRf=now}
@@ -1170,7 +1183,7 @@ document.addEventListener('click',e=>{
   if(D.tab)return go(D.tab);
   if(D.si!==undefined){const it=SI[+D.si];if(it){closeSheet();it.fn()}return}
   if(D.up){const c=costCl();if(S.c<c)return;S.c-=c;S.cl++;toast('Мышь улучшена');afford();save();return}
-  if(D.b){const[k,i]=D.b.split(':'),p=buyP(price(k,+i));if(S.c<p)return;S.c-=p;order({k:'part',c:k,t:+i},nm(k,+i));afford();renderCon();return}
+  if(D.b){const[k,i]=D.b.split(':'),p=buyP(price(k,+i));if(S.c<p||whsFull())return;S.c-=p;order({k:'part',c:k,t:+i},nm(k,+i));afford();renderCon();return}
   if(D.slot){const k=D.slot,items=[];
     ORD(S.stock[k].length,i=>CAT[k].it[i][1]).forEach(i=>{const n=S.stock[k][i];if(n>0)items.push({c:'t'+i,h:`${ic(k,i)}<span class="g">${nm(k,i)}<small style="display:block;color:var(--mut)">${spec(k,i)}</small></span>${bad(k,i)?'<span style="color:var(--cy);font-weight:700">← не подходит</span>':''}<span>×${n}</span>`,fn:()=>{S.slots[k]=i;LP=k;renderCon()}})});
     if(S.slots[k]!=null)items.push({h:'<span class="g">Убрать из слота</span>',fn:()=>{delete S.slots[k];renderCon()}});
@@ -1202,7 +1215,7 @@ document.addEventListener('click',e=>{
   if(D.avbuy){avBuy(+D.avbuy);return}
   if(D.rfix){const[rid,fid]=D.rfix.split(':'),r=S.rep.find(x=>x.id==rid);if(!r)return;const x=GS[r.sec].it[r.i],d=fdefs(r.sec,x).find(z=>z[0]===fid),cost=Math.round(x.p*d[2]),key=r.id+':'+fid;if(RUN[key]||S.c<cost)return;S.c-=cost;RUN[key]=Date.now()+d[3]*1000;afford();renderCon();setTimeout(()=>rfin(r.id,fid),d[3]*1000);return}
   if(D.mode){if(D.mode==='mine'){S.mine=true;S.mode='pc'}else{S.mine=false;S.mode=D.mode}setMode();return}
-  if(D.gb){const[k,i]=D.gb.split(':'),x=GS[k].it[+i];const pp=buyP(x.p);if(S.c<pp)return;S.c-=pp;order({k:'good',sec:k,i:+i},x.n);afford();renderShop();return}
+  if(D.gb){const[k,i]=D.gb.split(':'),x=GS[k].it[+i];const pp=buyP(x.p);if(S.c<pp||whsFull())return;S.c-=pp;order({k:'good',sec:k,i:+i},x.n);afford();renderShop();return}
   if(D.gsell){const o=S.og.find(x=>x.id==D.gsell);if(!o)return;const L=gElig(o);
     sheet('Что продать: '+GB[o.b].n,L.map(x=>({c:'t'+rar(x.x.p),h:`${ic(x.x.i||GS[x.s].ic,rar(x.x.p))}<span class="g">${x.n}</span><span class="p">${m(x.v)}</span>`,fn:()=>sellG(o,x)})));return}
   if(D.usel||D.utgt||D.umult||D.uch||D.ufil||D.ugo!==undefined){if(UP.spin)return;
@@ -1330,7 +1343,7 @@ function renderGSell(){let h=marketHTML()+'<h2>Покупатели</h2>';
   h+=S.og.filter(o=>o.mode===S.mode).map(o=>{const b=GB[o.b],s=GS[o.sec],L=gElig(o),rem=Math.max(0,o.exp-Date.now());
     const ch=`<span class="chip">${ic(s.ic,2,1)}${s.n}</span>`+(b.br?`<span class="chip">${b.br}</span>`:'')+(o.lo?`<span class="chip">от ${fmt(o.lo)}</span>`:'')+(b.nm?`<span class="chip">«${b.nm.join('» / «')}»</span>`:'');
     return `<div class="card offer" data-offer="${o.id}"><span class="av">${b.e}</span><div class="t"><b>${b.n}</b><span class="x">×${o.m}</span><i>«${b.q}»</i><div class="chips">${ch}</div></div><button class="btn" data-gsell="${o.id}" ${L.length?'':'disabled'}>${L.length?'Выбрать ('+L.length+')':'Нет'}</button><div class="bar" style="animation-duration:${Math.round(rem/100)/10}s"></div></div>`}).join('');
-  h+=`<div style="color:var(--mut);font-size:12px;margin:0 0 10px">Охват: уровень ${S.marketLevel}/5 · общий для всех режимов</div>`;$('#p-sell').innerHTML=h}
+  h+=`<div style="color:var(--mut);font-size:12px;margin:0 0 10px">${TI().e} ${TT(TI().n,TI().en)} · ${TT('покупатели: '+TI().buy,'buyers: '+TI().buyE)}</div>`;$('#p-sell').innerHTML=h}
 function sellG(o,x){if(x.kit){const ki=S.kits.findIndex(k=>k.id===x.kit);if(ki<0)return;S.kits.splice(ki,1)}else{const g=S.goods[x.s];if(!(g&&g[x.i]>0))return;g[x.i]--}
   const card=$('[data-offer="'+o.id+'"]');card&&card.classList.add('sold');S.sold=(S.sold||0)+1;addCoins(x.v);toast('Продано: +'+fmt(x.v)+' PC COIN');save();
   setTimeout(()=>{S.og=S.og.filter(z=>z.id!==o.id);if(tab==='sell')renderGSell();save()},350)}
@@ -1862,7 +1875,7 @@ const BOTS=[
  {e:'🛰️',n:'Дата-центр Север',q:'Беру топовые узлы партией, цена не проблема.',r:{cpu:4,gpu:4,ram:4,ssd:4,psu:4,cool:4,temp:65},pm:[1.5,1.9],pc:['cpu','gpu','psu'],qm:[1.18,1.5],level:5},
  {e:'🎓',n:'Университет ИТ',q:'Оснащаем компьютерный класс: ИБП и Wi‑Fi обязательны.',r:{cpu:3,ram:3,ssd:3,ups:3,wifi:2,noise:44},pm:[1.4,1.75],pc:['ups','wifi','ssd'],qm:[1.12,1.42],level:5}
 ];
-function newOffer(){const pool=BOTS.map((b,i)=>({b,i})).filter(x=>x.b.level<=S.marketLevel&&!x.b.santa);const pick=pool[rnd(pool.length)],bi=pick.i,b=pick.b,id=S.nid++,exp=Date.now()+(75+rnd(66))*1000;if(Math.random()<.58)return{id,b:bi,w:'pc',req:{...b.r},m:rpm(rr(...b.pm)),exp};const k=b.pc[rnd(b.pc.length)],maxTier=b.level===1?1:b.level===2?2:4;return{id,b:bi,w:'part',req:{[k]:Math.min(maxTier,1+rnd(maxTier))},m:rpm(rr(...b.qm)),exp};}
+function newOffer(){const pool=BOTS.map((b,i)=>({b,i})).filter(x=>tierOk(x.b.level)&&!x.b.santa);const pick=pool[rnd(pool.length)],bi=pick.i,b=pick.b,id=S.nid++,exp=Date.now()+(75+rnd(66))*1000;if(Math.random()<.58)return{id,b:bi,w:'pc',req:{...b.r},m:rpm(rr(...b.pm)),exp};const k=b.pc[rnd(b.pc.length)],maxTier=b.level===1?1:b.level===2?2:4;return{id,b:bi,w:'part',req:{[k]:Math.min(maxTier,1+rnd(maxTier))},m:rpm(rr(...b.qm)),exp};}
 function elig(o){const L=[];if(o.santa){S.pcs.forEach(p=>{if(santaOk(p.t))L.push({v:o.pay,n:CLS[pcCls(p.t)]+' ПК №'+p.id+(p.rf?' · Рефаб':''),pc:p.id,pt:p.t})});return L}if(o.w==='pc')S.pcs.forEach(p=>{const z=metric(p.t),ok=CATS.every((c,i)=>o.req[c.k]==null||tr(p.t[i])>=o.req[c.k])&&(o.req.fps==null||z.fps>=o.req.fps)&&(o.req.temp==null||z.temp<=o.req.temp)&&(o.req.noise==null||z.noise<=o.req.noise);if(ok)L.push({v:Math.round(pcv(p)*o.m),n:CLS[pcCls(p.t)]+' ПК №'+p.id+(p.rf?' · Рефаб':''),pc:p.id,pt:p.t});});else{const k=Object.keys(o.req).find(k=>CAT[k]);if(k)S.stock[k].forEach((n,t)=>{if(n>0&&tr(t)>=o.req[k])L.push({v:Math.round(price(k,t)*o.m),n:nm(k,t)+' ×'+n,k,t})});}return L;}
 function pcOk(o,p){if(o.santa)return santaOk(p.t);const z=metric(p.t);return CATS.every((c,i)=>o.req[c.k]==null||tr(p.t[i])>=o.req[c.k])&&(o.req.fps==null||z.fps>=o.req.fps)&&(o.req.temp==null||z.temp<=o.req.temp)&&(o.req.noise==null||z.noise<=o.req.noise)}
 function setupOffer(oid){const o=S.offers.find(x=>x.id==oid);if(!o)return;const L=S.setups.filter(z=>z.pc&&pcOk(o,z.pc));
@@ -1877,7 +1890,7 @@ function renderSell(){if(S.mode==='st')return stSellHTML();if(S.mode!=='pc')retu
   h+=S.offers.map(o=>{if(o.santa)return santaCard(o);const b=BOTS[o.b],L=elig(o),rem=Math.max(0,o.exp-Date.now()),SU=o.w==='pc'?S.setups.filter(z=>z.pc&&pcOk(o,z.pc)):[];
     const chips=Object.entries(o.req).map(([k,t])=>CAT[k]?`<span class="chip t${t}">${ic(k,t,1)}от ${nm(k,t)}</span>`:`<span class="chip">${k==='fps'?'⚡ от '+t+' FPS':k==='temp'?'🌡️ до '+t+'°C':'🔇 до '+t+' дБ'}</span>`).join('');
     return `<div class="card offer" data-offer="${o.id}"><span class="av">${b.e}</span><div class="t"><b>${b.n}</b><span class="x">×${o.m}</span><i>«${b.q}»</i><div class="chips">${o.w==='pc'?'<span class="chip">🖥️ ПК:</span>':'<span class="chip">Деталь:</span>'}${chips}</div></div><button class="btn" data-sell="${o.id}" ${L.length?'':'disabled'}>${L.length?'Выбрать ('+L.length+')':'Нет'}</button><div class="bar" style="animation-duration:${Math.round(rem/100)/10}s"></div></div>`}).join('');
-  h+=`<div style="color:var(--mut);font-size:12px;margin:0 0 10px">Текущий охват: уровень ${S.marketLevel}/5 · ${['','подъезды','знакомые','Авито','WB и Ozon','завод'][S.marketLevel]}</div>`;$('#p-sell').innerHTML=h;
+  h+=`<div style="color:var(--mut);font-size:12px;margin:0 0 10px">${TI().e} ${TT(TI().n,TI().en)} · ${TT('покупатели: '+TI().buy,'buyers: '+TI().buyE)}</div>`;$('#p-sell').innerHTML=h;
 }
 /* ================= PCgrader update: промокоды, комплекты, СЕТАП, музыка ================= */
 const DICT2=`Сетап|Setup
@@ -2090,7 +2103,7 @@ const STB=[
 {e:'🏢',n:['Корпорация «Альфа»','Corporation “Alpha”'],q:['Эталонный премиум-офис для топ-менеджера.','A benchmark premium office for a top manager.'],kind:'work',st:'p',per:['monitor','kb','ms','cam','headset','speaker','mic'],mons:2,deco:3,dk:['lamp','plant'],tier:4,lv:5,m:[1.4,1.75],minq:{chair:4,desk:3,monitor:3}},
 {e:'🌱',n:['Любительница уюта Маша','Cozy lover Masha'],q:['Хочу играть в уюте: растения, гирлянды и мягкий свет.','I want to game in comfort: plants, fairy lights and soft light.'],kind:'game',st:'c',per:['monitor','headset'],deco:3,dk:['plant','light'],tier:1,lv:2,m:[1.15,1.4]},
 {e:'🧑‍🔬',n:['Инженер Олег','Engineer Oleg'],q:['Чертежи и расчёты: два монитора, органайзер и эргономика.','Drawings and calculations: two monitors, an organizer and ergonomics.'],kind:'work',st:'o',per:['monitor','kb','ms'],mons:2,deco:1,dk:['org'],tier:2,lv:3,m:[1.2,1.45],minq:{chair:2}}];
-function newSO(){const pool=STB.map((b,i)=>i).filter(i=>STB[i].lv<=S.marketLevel),bi=pool[rnd(pool.length)],b=STB[bi],T=b.tier;
+function newSO(){const pool=STB.map((b,i)=>i).filter(i=>tierOk(STB[i].lv)),bi=pool[rnd(pool.length)],b=STB[bi],T=b.tier;
   return{id:S.nid++,b:bi,B:Math.round(rr(BTR[T][0],BTR[T][1])/100)*100,fps:b.kind==='game'?Math.round(rr(FTR[T][0],FTR[T][1])/5)*5:0,cpu:b.kind==='work'&&T>=1?Math.min(4,T):0,ram:b.kind==='work'&&T>=1?Math.max(0,T-1):0,m:Math.round(rr(b.m[0],b.m[1])*rpMult('st')*100)/100,exp:Date.now()+(240+rnd(160))*1000}}
 const SLOTS=[['desk',['Стол','Desk'],'desk'],['chair',['Кресло','Chair'],'chair'],['pc',['Компьютер','Computer']],['kbm',['Набор клавиатура + мышь','Keyboard + mouse set'],'kbm'],['kb',['Клавиатура','Keyboard'],'kb'],['ms',['Мышь','Mouse'],'ms'],['pad',['Коврик','Mousepad'],'pad'],['monitor',['Монитор','Monitor'],'monitor'],['monitor2',['Второй монитор','2nd monitor'],'monitor'],['headset',['Наушники','Headphones'],'headset'],['mic',['Микрофон','Microphone'],'mic'],['speaker',['Колонки','Speakers'],'speaker'],['cam',['Веб-камера','Webcam'],'cam']];
 const DECO=['strip','poster','figure','plant','lamp','light','stand','org','other'],MAXDECO=10;
@@ -2141,7 +2154,7 @@ function stSellHTML(){const n=S.sst.n,avg=n?S.sst.sum/n:0;
     b.per.forEach(k=>ch.push(`<span class="chip">${TT(...PERN[k])}</span>`));if(b.mons>1)ch.push(`<span class="chip">🖥️×2</span>`);if(b.rgb)ch.push(`<span class="chip">🌈 RGB ${b.rgb}+</span>`);if(b.deco)ch.push(`<span class="chip">🪴 ${b.deco}+</span>`);b.dk.forEach(k=>ch.push(`<span class="chip">${TT(...DKN[k])}</span>`));
     return `<div class="card offer" data-offer="${o.id}"><span class="av">${b.e}</span><div class="t"><b>${TT(...b.n)}</b><span class="x">×${o.m}</span><i>«${TT(...b.q)}»</i><div class="chips">${ch.join('')}</div></div><button class="btn" data-n="so|${o.id}">${TT('Собрать','Build')}</button><div class="bar" style="animation-duration:${Math.round(rem/100)/10}s"></div></div>`}).join('');
   const po=S.offers.filter(o=>o.w==='pc'&&!o.santa);h+=`<h2>${TT('Покупатели сетапов','Setup buyers')}</h2>`+(po.length?po.map(stPcOffer).join(''):`<div class="empty">${TT('Покупателей пока нет. Скоро появятся новые.','No buyers yet. New ones will appear soon.')}</div>`);
-  h+=`<div style="color:var(--mut);font-size:12px;margin:0 0 10px">${TT('Охват: уровень','Reach: level')} ${S.marketLevel}/5 · ${TT('общий для всех режимов','shared by all modes')}</div>`;$('#p-sell').innerHTML=h}
+  h+=`<div style="color:var(--mut);font-size:12px;margin:0 0 10px">${TI().e} ${TT(TI().n,TI().en)} · ${TT('покупатели: '+TI().buy,'buyers: '+TI().buyE)}</div>`;$('#p-sell').innerHTML=h}
 /* ---------- конструктор сетапа ---------- */
 function stAvail(id,except){let used=0;const sel=SB.sel;SLOTS.forEach(s=>{if(s[0]!=='pc'&&sel[s[0]]===id&&s[0]!==except)used++});(sel.deco||[]).forEach((x,i)=>{if(x===id&&('d'+i)!==except)used++});return sgN(id)-used}
 function stClean(){const sel=SB.sel;SLOTS.forEach(s=>{if(s[0]==='pc'){if(sel.pc!=null&&!S.pcs.some(p=>p.id==sel.pc))delete sel.pc}else if(sel[s[0]]&&sgN(sel[s[0]])<=0)delete sel[s[0]]});
@@ -2164,7 +2177,7 @@ function stShow(){RM_PREV=null;const e=$('#stov');e.classList.remove('out');e.cl
 function stOpen(oid){const o=S.so.find(x=>x.id==oid);if(!o)return;SB={oid:o.id,free:false,sel:SEL0()};stShow()}
 function stOpenFree(){SB={oid:null,free:true,sel:SEL0()};stShow()}
 function stClose(){const e=$('#stov');if(!e.classList.contains('on')||e.classList.contains('out'))return;SB=null;e.classList.add('out');sfx('close');setTimeout(()=>e.classList.remove('on','out'),280);if(tab==='sell'&&S.mode==='st')stSellHTML();else if(tab==='con'&&S.mode==='st')stShopHTML();else if(tab==='sell'&&S.mode==='pc')renderSell()}
-function stBuyPick(x,after){const price=stBuyP(x);if(S.c<price)return toast(TT('Не хватает монет','Not enough coins'),1);$('#sheet').classList.remove('on');S.c-=price;order({k:'sg',id:x.id},sname(x));afford();if(after)after()}
+function stBuyPick(x,after){const price=stBuyP(x);if(S.c<price)return toast(TT('Не хватает монет','Not enough coins'),1);if(whsFull())return;$('#sheet').classList.remove('on');S.c-=price;order({k:'sg',id:x.id},sname(x));afford();if(after)after()}
 function stRandomItems(cat){let pool=STI.filter(x=>x.c===cat&&!x.ny);if(!pool.length&&cat==='kbm')pool=STI.filter(x=>x.c==='kb'||x.c==='ms');if(pool.length<=5)return pool;const out=[];while(out.length<5){const i=rnd(pool.length);if(!out.includes(pool[i]))out.push(pool[i])}return out}
 function stPick(slot){const s=SLOTS.find(z=>z[0]===slot),sel=SB.sel;
   if(slot==='pc'){const items=S.pcs.map(p=>({c:'t'+pcCls(p.t),h:`${ic('case',pcCls(p.t))}<span class="g">${CLS[pcCls(p.t)]} ПК №${p.id}<small style="display:block;color:var(--mut)">${metric(p.t).fps} FPS · ${metric(p.t).temp}°C · ${metric(p.t).noise} дБ</small></span><span class="p">${m(pcv(p))}</span>`,fn:()=>{sel.pc=p.id;stRender()}}));
@@ -2198,7 +2211,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(!t
   if(A==='fc'){FCAP=+a[1]||0;LSset('pcg_fcap',String(FCAP));document.documentElement.dataset.fcap=FCAP;if(typeof cfgRefresh==='function')cfgRefresh();return}if(A==='promo')return openPromo();if(A==='pclose')return closePromo();if(A==='pgo')return promoGo();
   if(A==='ks')return kPick(S.mode,a[1]);
   if(A==='rpay')return rentPay();if(A==='rlv')return rentLv(+a[1]);if(A==='kb')return kBuild(a[1]);if(A==='kd')return kDisband(a[1]);
-  if(A==='sb'){const x=STM[a[1]];if(!x)return;const p=stBuyP(x);if(S.c<p)return;S.c-=p;order({k:'sg',id:x.id},sname(x));afford();stShopHTML();return}
+  if(A==='sb'){const x=STM[a[1]];if(!x)return;const p=stBuyP(x);if(S.c<p||whsFull())return;S.c-=p;order({k:'sg',id:x.id},sname(x));afford();stShopHTML();return}
   if(A==='so')return stOpen(a[1]);if(A==='stfree')return stOpenFree();if(A==='sx')return stClose();if(A==='sgv')return setupOffer(a[1]);if(A==='sgp')return setupGive(a[1],a[2]);
   if(A==='ssl')return stPick(a[1]);if(A==='ssd')return stPickDeco();
   if(A==='ssr'){if(SB){SB.sel.deco.splice(+a[1],1);stRender()}return}
@@ -2248,8 +2261,8 @@ function promoFx(P,gi){
   const close=()=>{if(!o.classList.contains('on'))return;live=false;o.classList.remove('on');o.classList.add('out');sfx('close');setTimeout(()=>o.remove(),350)};
   o.addEventListener('click',close);setTimeout(close,9000)}
 /* ---------- репутация клиентов (ПК и СЕТАП) ---------- */
-const rpMult=md=>.8+.4*S.rp[md];
-const offerCap=md=>md==='pc'?Math.round(3+S.rp.pc*9):Math.round(2+S.rp.st*6);
+const rpMult=md=>(.8+.4*S.rp[md])*TI().cf*(S.ip&&curTier()>=3?1.05:1);
+const offerCap=md=>Math.max(2,Math.round((md==='pc'?3+S.rp.pc*9:2+S.rp.st*6)*TI().bc));
 const rpm=v=>Math.round(v*rpMult('pc')*100)/100;
 function rpUpd(md,r){const o=S.rp[md];S.rp[md]=Math.max(.05,Math.min(1,o*.75+r*.25));return S.rp[md]-o}
 function pcSat(o,p){const z=metric(p.t),sc=[];
@@ -2365,7 +2378,7 @@ setInterval(()=>{
   const SN=S.offers.filter(o=>o.santa);S.offers=S.offers.filter(o=>!o.santa);const capP=offerCap('pc');while(S.offers.length>capP){let k=0;S.offers.forEach((z,i)=>{if(z.exp<S.offers[k].exp)k=i});S.offers.splice(k,1);ch=true}while(S.offers.length<capP){S.offers.push(newOffer());ch=true}S.offers=SN.concat(S.offers);if(nyTick())ch=true;
   guardTick();dqTick();avTick();salesTick();let g=false;const n1=S.og.length;S.og=S.og.filter(o=>o.exp>now);if(S.og.length!==n1)g=true;
   let so=false;const n2=S.so.length;S.so=S.so.filter(o=>o.exp>now||(SB&&SB.oid===o.id));if(S.so.length!==n2)so=true;const capS=offerCap('st');while(S.so.length>capS){let k=-1,ex=Infinity;S.so.forEach((z,i)=>{if(!(SB&&SB.oid===z.id)&&z.exp<ex){ex=z.exp;k=i}});if(k<0)break;S.so.splice(k,1);so=true}while(S.so.length<capS){S.so.push(newSO());so=true}
-  ['ph','con'].forEach(md=>{while(S.og.filter(o=>o.mode===md).length<12){S.og.push(newGOffer(md));g=true}});
+  ['ph','con'].forEach(md=>{while(S.og.filter(o=>o.mode===md).length<gCap()){S.og.push(newGOffer(md));g=true}});
   if((S.mode==='pc'?ch:S.mode==='st'?(so||ch):g)&&tab==='sell'&&!$('#sheet').classList.contains('on')&&!SB)renderSell();
 },1000);
 setInterval(save,4000);
@@ -2451,8 +2464,8 @@ const ACH=[
  {id:'s500',e:'🚚',n:['Торговая империя','Trade empire'],d:['Совершите 500 продаж','Make 500 sales'],r:30000,c:s=>(s.sold||0)>=500},
  {id:'s1000',e:'🏆',n:['Тысячник','The thousand club'],d:['Совершите 1000 продаж','Make 1000 sales'],r:80000,c:s=>(s.sold||0)>=1000},
  {id:'pc25',e:'🧱',n:['Конвейер','Assembly line'],d:['Соберите 25 ПК','Build 25 PCs'],r:40000,c:s=>(s.pcs||[]).length>=25},
- {id:'mk3',e:'🌐',n:['Выход на Авито','Going on Avito'],d:['Откройте охват: Авито','Unlock the Avito reach level'],r:3000,c:s=>(s.marketLevel||1)>=3},
- {id:'mk5',e:'🏗️',n:['Заводской охват','Factory reach'],d:['Откройте максимальный охват','Unlock the maximum reach level'],r:25000,c:s=>(s.marketLevel||1)>=5},
+ {id:'mk3',e:'🌐',n:['Выход на Авито','Going on Avito'],d:['Откройте охват: Авито','Unlock the Avito reach level'],r:3000,c:s=>(s.tier||1)>=2},
+ {id:'mk5',e:'🏗️',n:['Заводской охват','Factory reach'],d:['Откройте максимальный охват','Unlock the maximum reach level'],r:25000,c:s=>(s.tier||1)>=3},
  {id:'kit1',e:'📦',n:['Комплект','Bundle'],d:['Соберите первый комплект','Build your first bundle'],r:1500,c:s=>(s.kits||[]).length>=1},
  {id:'kit5',e:'🎁',n:['Мастер комплектов','Bundle master'],d:['Соберите 5 комплектов','Build 5 bundles'],r:8000,c:s=>(s.kits||[]).length>=5},
  {id:'stp1',e:'🪑',n:['Дизайнер сетапов','Setup designer'],d:['Соберите первый сетап','Build your first setup'],r:2000,c:s=>(s.setups||[]).length>=1},
@@ -2851,17 +2864,15 @@ function nyDropToggle(on){const d=$('#sfdrop'),w=$('#sfw');if(!d)return;const op
   if(w)w.classList.toggle('open',open)}
 /* сноска «Новогодний патч» при первом запуске */
 function showNyPatch(){if($('#nypatch'))return;const li=(e,t,d)=>`<li><span class="nye">${e}</span><div><b>${t}</b><small>${d}</small></div></li>`;
-  document.body.insertAdjacentHTML('beforeend',`<div id="nypatch"><div class="nypb"><div class="nyph"><div class="nypi">🎄</div><h2>${TT('НОВОГОДНИЙ ПАТЧ','NEW YEAR PATCH')}</h2><small>${TT('Что нового в этом обновлении','What’s new in this update')}</small></div><ul>
-${li('❄️',TT('Новая валюта: Снежинки','New currency: Snowflakes'),TT('Счётчик в шапке. Стрелка ▾ рядом раскрывает быстрое меню: прогресс, обменник и вход в магазин.','Counter in the header. The ▾ arrow next to it opens a quick menu: progress, exchange and the shop.'))}
-${li('🎁',TT('Новогодний магазин','New Year shop'),TT('Подарки четырёх размеров за снежинки. Что внутри — сюрприз: чем крупнее подарок, тем интереснее награда.','Gifts of four sizes for snowflakes. What’s inside is a surprise: the bigger the gift, the better the reward.'))}
-${li('🏭',TT('Фабрика','Factory'),TT('Новый раздел в магазине: отдайте три детали ПК и получите сюрприз.','A new shop section: hand over three PC parts and get a surprise.'))}
-${li('🎅',TT('Дед Мороз — редкий покупатель','Santa Claus — a rare buyer'),TT('Заходит в «Продажу» режима «ПК» с уведомлением. Просит ПК с RTX 5090 и 32 ГБ ОЗУ, платит 200 000 PC COIN и 3 ❄️. Ждёт 4 минуты.','Visits the PC mode “Sell” tab with a notification. Wants a PC with RTX 5090 and 32 GB RAM, pays 200,000 PC COIN and 3 ❄️. Waits 4 minutes.'))}
-${li('👆',TT('Снежинки за тапы','Snowflakes for taps'),TT('Каждые 200 тапов по монете дают 1 ❄️.','Every 200 taps on the coin give 1 ❄️.'))}
-${li('🪙',TT('Обменник','Exchange'),TT('1000 монет = 1 ❄️. Доступен в магазине и в меню у значка снежинок.','1000 coins = 1 ❄️. Available in the shop and in the snowflake menu.'))}
-${li('⭐',TT('Лимитированные предметы','Limited items'),TT('Особая новогодняя коллекция. Попробуйте собрать её целиком: прогресс хранится в магазине.','A special New Year collection. Try to complete it: your progress is kept in the shop.'))}
-${li('📌',TT('Витрина профиля','Profile showcase'),TT('Выставляйте найденные новогодние предметы в витрину: нажмите на предмет в коллекции магазина или используйте «Выбрать витрину» в профиле.','Put found New Year items on your showcase: tap an item in the shop collection or use “Choose showcase” in your profile.'))}
+  document.body.insertAdjacentHTML('beforeend',`<div id="nypatch"><div class="nypb"><div class="nyph"><div class="nypi">🏢</div><h2>BUSINESS UPDATE</h2><small>${TT('Что нового в этом обновлении','What’s new in this update')}</small></div><ul>
+${li('🏪',TT('Три ступени бизнеса','Three business tiers'),TT('Сборки на дому → Компьютерный магазин (90 000) → Компания (420 000). Чем выше ступень, тем больше покупателей и выше коэффициенты продаж. Работает во всех режимах, кроме майнинга.','Home builds → Computer shop (90,000) → Company (420,000). Higher tiers bring more buyers and better sale coefficients. Works in all modes except mining.'))}
+${li('👵',TT('Покупатели по ступеням','Buyers by tier'),TT('1: старики. 2: школьники и геймеры. 3: госучреждения и корпорации. Карточки товара убраны.','1: seniors. 2: students and gamers. 3: government and corporations. Product cards are removed.'))}
+${li('🏬',TT('Склад вместо инвентаря','Warehouse instead of inventory'),TT('30, 100 и 1000 слотов по ступеням, склад растёт вместе с бизнесом. Лимитки в лимит не входят. Нажмите стрелку, чтобы раскрыть все предметы.','30, 100 and 1000 slots by tier; the warehouse grows with your business. Limited items do not count. Tap the arrow to expand all items.'))}
+${li('🧑‍💼',TT('Рабочие и «Услуги» на Авито','Workers and Avito “Services”'),TT('Найм за 30–70 тысяч, зарплата каждые 12 минут, на выплату 2 минуты, иначе рабочий уйдёт. Задачи: сборка ПК, продажа ПК, управление компанией. До 2 рабочих в магазине и до 5 в компании.','Hire for 30–70k, salary every 12 minutes with 2 minutes to pay or the worker quits. Tasks: PC assembly, PC sales, company management. Up to 2 workers in the shop and 5 in the company.'))}
+${li('📊',TT('Визуализация склада','Warehouse view'),TT('Слоты рабочих с их задачей и прогрессом работы, счётчик предметов вида 3/300.','Worker slots showing their task and work progress, plus an item counter like 3/300.'))}
+${li('🧾',TT('Свой ИП','Your own sole proprietorship'),TT('На ступени «Компания» можно зарегистрировать ИП с собственным названием за 35 000: +5% к коэффициенту продаж.','At the “Company” tier you can register a sole proprietorship with your own name for 35,000: +5% sale coefficient.'))}
 </ul><button class="btn nypok" data-n="nypatchok">${TT('Поехали!','Let’s go!')}</button></div></div>`);sfx('level')}
-function nyPatchClose(){LSset('pcg_nypatch','1');const o=$('#nypatch');if(!o)return;o.classList.add('out');setTimeout(()=>o.remove(),300)}
+function nyPatchClose(){LSset('pcg_bizpatch','1');const o=$('#nypatch');if(!o)return;o.classList.add('out');setTimeout(()=>o.remove(),300)}
 document.body.insertAdjacentHTML('beforeend','<div id="sfdrop"></div>');
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-n]');
@@ -2934,7 +2945,79 @@ header{padding:6px 10px}.logo{width:38px;height:38px;border-radius:12px}header h
 .nyfsl small{font-size:10px;line-height:1.15;text-align:center;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .nyfsl em{position:absolute;top:3px;right:6px;font-style:normal;font-size:11px;color:var(--mut)}
 </style>`);
-if(LS('pcg_nypatch','')!=='1')setTimeout(showNyPatch,1300);
+if(LS('pcg_bizpatch','')!=='1')setTimeout(showNyPatch,1300);
+(function(){
+const W_NAMES=[['👨','Тимофей'],['🧑‍🦱','Матвей'],['👩‍🦰','Алиса'],['🧑‍🦰','Ярослав'],['👨‍💻','Артём'],['👩‍💻','Мария'],['🧑‍🔧','Денис'],['👩‍🔧','Ксения'],['🧔','Игорь'],['👩‍💼','Анна'],['🧑‍💼','Сергей'],['👨‍🔬','Павел'],['👩‍🎓','Полина'],['🧑‍🏭','Виктор'],['👱‍♀️','Елена'],['🧑','Никита']];
+const TASKS={build:['🛠️','Сборка ПК','PC assembly'],sell:['💸','Продажа ПК','PC sales'],manage:['🏢','Управление компанией','Company management']};
+const SAL=12*60000,GRACE=2*60000,IP_FEE=35000;
+let POOL=[],FIRE=null;
+S.workers=Array.isArray(S.workers)?S.workers:[];curTier();
+const SPEC=[['build','Могу собирать ПК','I can assemble PCs'],['sell','Умею продавать ПК','I can sell PCs'],['manage','Могу управлять компанией','I can run the company']];
+const mkW=()=>{const[e,n]=W_NAMES[rnd(W_NAMES.length)],price=30000+rnd(81)*500,s3=price>=57000,sp=SPEC[rnd(curTier()>=3&&s3?3:2)];return{cid:Date.now()+rnd(1e6),e,n,price,sal:Math.round(price*.13/100)*100,st:price<43000?1:s3?3:2,task:sp[0],q:[sp[1],sp[2]]}};
+const fillPool=()=>{while(POOL.length<6)POOL.push(mkW())};fillPool();
+const fT=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const rv=()=>{if($('#avito').classList.contains('on')&&AV.tab==='serv')renderAv(1)};
+function applyTier(){const b=document.querySelector('nav [data-tab=inv]');if(b)b.innerHTML='<span>'+TI().whI+'</span>'+TT('Склад','Warehouse')}
+window.servHTML=function(){const t=TI(),cap=t.w,now=Date.now();
+ let h=`<div style="grid-column:1/-1;font-size:13px;color:#444;line-height:1.4">${TT('Рабочие: ','Workers: ')}<b>${S.workers.length}/${cap}</b> · ${t.e} ${TT(t.n,t.en)}<br>${TT('Зарплата каждые 12 минут, на выдачу даётся 2 минуты, иначе рабочий уйдёт. «Управление компанией» доступно в Компании.','Salary every 12 minutes, you have 2 minutes to pay or the worker quits. “Company management” needs the Company tier.')}</div>`;
+ if(!cap)h+=`<div class="avempty" style="grid-column:1/-1">${TT('Рабочих нанять нельзя: улучшите бизнес до «Компьютерного магазина» (вкладка «Продажа»).','You cannot hire yet: upgrade to “Computer shop” (Sell tab).')}</div>`;
+ if(S.workers.length){h+=`<div class="avsec" style="grid-column:1/-1">${TT('Мои рабочие','My workers')}</div>`+S.workers.map(w=>{
+  const st=w.due?`<div style="color:#e5384f;font-size:12px;margin:6px 0">⚠️ ${TT('Выдайте зарплату, осталось ','Pay salary, left ')}<b data-wcd="${w.due}">${fT(w.due-now)}</b></div><button class="avbuy" data-n="wpay|${w.id}">${TT('Выплатить ','Pay ')}${fmt(w.sal)} ${COIN(14)}</button>`
+   :`<div style="color:#6b7280;font-size:12px;margin:6px 0">💵 ${TT('Зарплата ','Salary ')}${fmt(w.sal)} ${COIN(12)} ${TT('через ','in ')}<b data-wcd="${w.next}">${fT(w.next-now)}</b></div>`;
+  return `<div class="avc" style="grid-column:1/-1;padding:12px"><div style="display:flex;gap:10px;align-items:center"><span style="font-size:34px">${w.e}</span><div><b>${esc(w.n)}</b> <span style="color:#f5a623">${stars(w.st)}</span><div style="font-size:12px;color:#6b7280">${TT('Задача: ','Task: ')}${TASKS[w.task][0]} ${TT(TASKS[w.task][1],TASKS[w.task][2])}</div></div></div>${st}<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${Object.keys(TASKS).map(k=>`<button class="avbuy${w.task===k?'':' alt'}" style="flex:1;min-width:90px;padding:8px 4px;font-size:12px" data-n="wtask|${w.id}|${k}">${TASKS[k][0]} ${TT(TASKS[k][1],TASKS[k][2])}</button>`).join('')}</div><button class="avbuy alt" style="margin-top:8px" data-n="wfire|${w.id}">${FIRE===w.id?TT('Точно уволить?','Really fire?'):TT('Уволить','Fire')}</button></div>`}).join('')}
+ h+=`<div class="avsec" style="grid-column:1/-1">${TT('Кандидаты','Candidates')}</div>`+POOL.map(c=>`<div class="avc"><div class="avp" style="font-size:44px;display:flex;align-items:center;justify-content:center">${c.e}</div><div class="avt"><b>${esc(c.n)}</b> <span style="color:#f5a623">${stars(c.st)}</span></div><div class="avpr">${fmt(c.price)} ${COIN(16)}</div><div class="avsub" style="font-style:italic">«${TT(c.q[0],c.q[1])}»</div><div class="avsub">${TT('Зарплата ','Salary ')}${fmt(c.sal)} / 12 ${TT('мин','min')}</div><button class="avbuy" data-n="whire|${c.cid}">${TT('Нанять','Hire')}</button></div>`).join('')
+ +`<button class="avbuy alt" style="grid-column:1/-1" data-n="wnew">🔄 ${TT('Новые кандидаты','New candidates')}</button>`;
+ return h};
+function wBuild(){const isReq=c=>PC_CATS.some(p=>p.k===c.k&&!p.opt),av=c=>{const r=[];S.stock[c.k].forEach((n,t)=>{if(n>0)r.push(t)});return r};
+ if(CATS.some(c=>isReq(c)&&!av(c).length))return false;
+ for(let a=0;a<8;a++){const sl=CATS.map(c=>{if(!isReq(c))return -1;const r=av(c);return a===0?r[0]:r[rnd(r.length)]});
+  if(!compat(toT(sl)).length){CATS.forEach((c,i)=>{if(sl[i]>=0)S.stock[c.k][sl[i]]--});S.pcs.push({id:S.nid++,t:sl});return true}}return false}
+function wSell(){let best=null;S.offers.filter(o=>!o.santa&&o.w==='pc').forEach(o=>{const L=elig(o);if(L.length){const x=L.reduce((a,b)=>b.v>a.v?b:a);if(!best||x.v>best.x.v)best={o,x}}});
+ if(!best)return false;const x={...best.x};x.v=Math.round(x.v*.92);sellTo(best.o,x);return true}
+function wTick(){const now=Date.now();let ch=false,inv=false;
+ S.workers=S.workers.filter(w=>{if(w.due&&now>w.due){toast('🚪 '+w.n+TT(' ушёл: не дождался зарплаты',' quit: salary was not paid'),1);ch=true;return false}return true});
+ S.workers.forEach(w=>{if(!w.due&&now>=w.next){w.due=w.next+GRACE;ch=true;toast('💼 '+w.n+TT(' ждёт зарплату: 2 минуты на выплату (Авито → Услуги)',' awaits salary: 2 minutes to pay (Avito → Services)'),1);return}
+  if(w.due)return;const iv=[30,24,18][w.st-1]*1000;if(now-(w.t||0)<iv)return;w.t=now;
+  if(w.task==='build'){if(wBuild()){inv=true;toast('🛠️ '+w.n+TT(': собран ПК',': PC assembled'))}}
+  else if(w.task==='sell'){wSell()}
+  else if(w.task==='manage'&&curTier()>=3){const g=Math.round(w.price*.008);addCoins(g)}});
+ if(inv){if(tab==='con')renderCon();if(tab==='inv')renderInv();save()}
+ document.querySelectorAll('[data-wprog]').forEach(el=>{const w=S.workers.find(x=>x.id==el.dataset.wprog);if(!w)return;const iv=[30,24,18][w.st-1]*1000;el.style.width=w.due?'0%':Math.min(100,(now-(w.t||now))/iv*100)+'%'});
+ document.querySelectorAll('[data-wcd]').forEach(el=>{el.textContent=fT(+el.dataset.wcd-now)});
+ if(ch){save();rv()}}
+function tierUp(n){const cur=curTier(),t=TIERS[n-1];if(!t||n!==cur+1)return;if(S.c<t.price)return toast(TT('Не хватает монет для улучшения','Not enough coins to upgrade'),1);
+ addCoins(-t.price);S.tier=n;S.marketLevel=n;S.offers=[];S.og=[];S.so=[];POOL=[];fillPool();applyTier();toast(TT('Бизнес улучшен: ','Business upgraded: ')+TT(t.n,t.en)+' · '+TT(t.wh,t.whE));sfx('level');if(tab==='sell')renderSell();if(tab==='inv')renderInv();save()}
+function ipDialog(){if(curTier()<3)return;const old=document.getElementById('ipov');if(old)old.remove();const first=!S.ip,o=document.createElement('div');o.id='ipov';
+ o.style.cssText='position:fixed;inset:0;z-index:300;background:#000b;display:flex;align-items:center;justify-content:center;padding:20px';
+ o.innerHTML=`<div style="background:var(--card);color:var(--tx);border:1px solid var(--gold);border-radius:18px;padding:18px;width:min(380px,100%)"><h3 style="margin:0 0 6px">🧾 ${TT('Регистрация ИП','Sole proprietor registration')}</h3><p style="font-size:12px;color:var(--mut);margin:0 0 10px">${first?TT('Взнос: ','Fee: ')+fmt(IP_FEE)+' · ':''}${TT('Придумайте название (2–24 символа)','Choose a name (2–24 characters)')}</p><input id="ipin" maxlength="24" value="${esc(S.ip||'')}" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);font:600 15px Onest,sans-serif"><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="ipok" style="flex:1">${first?TT('Зарегистрировать','Register'):TT('Сохранить','Save')}</button><button class="btn alt" id="ipno" style="flex:1">${TT('Отмена','Cancel')}</button></div></div>`;
+ document.body.appendChild(o);const inp=o.querySelector('#ipin');setTimeout(()=>inp.focus(),50);
+ o.querySelector('#ipno').onclick=()=>o.remove();
+ o.querySelector('#ipok').onclick=()=>{const nm=inp.value.replace(/\s+/g,' ').trim();if(nm.length<2||nm.length>24)return toast(TT('Название: от 2 до 24 символов','Name: 2 to 24 characters'),1);
+  if(first){if(S.c<IP_FEE)return toast(TT('Не хватает монет для регистрации','Not enough coins to register'),1);addCoins(-IP_FEE)}
+  S.ip=nm;o.remove();toast('🧾 ИП «'+nm+'»'+TT(' зарегистрирован',' registered'));sfx('level');if(tab==='sell')renderSell();if(tab==='inv')renderInv();save()}}
+const _ri=renderInv;let WH_OPEN=false;
+{const css=document.createElement('style');css.textContent='.wslots{display:grid;gap:6px;margin-top:10px}.wsl{border:1.5px dashed var(--line);border-radius:12px;padding:6px 2px;text-align:center;min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut)}.wsl.on{border-style:solid;border-color:var(--gold);color:var(--tx);background:var(--bg2)}.wse{font-size:24px;line-height:1}.wst{font-size:13px;animation:wbob .9s ease-in-out infinite alternate}@keyframes wbob{to{transform:translateY(-3px)}}.wsb{width:80%;height:4px;background:var(--line);border-radius:3px;overflow:hidden}.wsb i{display:block;height:100%;background:var(--gold);transition:width 1s linear}.wsl small{font-size:9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whrow{display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:10px;font-size:14px;padding:8px 10px;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}.whrow b{margin-left:auto}.warr{font-size:18px;color:var(--gold2);width:18px;text-align:center}';document.head.appendChild(css)}
+renderInv=function(){_ri.apply(this,arguments);const el=$('#p-inv');if(!el)return;const t=TI(),u=whsUsed(),old=el.innerHTML,sl=[];
+ for(let i=0;i<t.w;i++){const w=S.workers[i];sl.push(w?`<div class="wsl on"><span class="wse">${w.e}</span><span class="wst">${TASKS[w.task][0]}</span><div class="wsb"><i data-wprog="${w.id}" style="width:0%"></i></div><small>${esc(w.n)}</small></div>`:`<div class="wsl"><span class="wse">＋</span><small>${TT('свободно','free')}</small></div>`)}
+ el.innerHTML=`<div class="card"><div class="rkh"><b>${t.whI} ${TT(t.wh,t.whE)}</b><span class="badge">${TT('Ур. ','Lv ')}${curTier()}</span></div><div class="whrow" data-n="whtog"><span>📦 ${TT('Предметов на складе','Items in stock')}</span><b>${u}/${t.cap}</b><span class="warr">${WH_OPEN?'▾':'▸'}</span></div><div class="pbar" style="margin-top:8px"><i style="width:${Math.min(100,u/t.cap*100)}%"></i></div>${t.w?`<div class="wslots" style="grid-template-columns:repeat(${t.w},1fr)">${sl.join('')}</div>`:`<small style="display:block;margin-top:8px;color:var(--mut)">${TT('Рабочие доступны со 2 ступени бизнеса','Workers unlock at business tier 2')}</small>`}<small style="display:block;margin-top:8px;color:var(--mut)">${TT('Лимитки в лимит не входят.','Limited items do not count.')}${S.ip?' · ИП «'+esc(S.ip)+'»':''}</small></div><div style="display:${WH_OPEN?'block':'none'}">${old}</div>`};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(!t||t.disabled)return;const a=t.dataset.n.split('|'),A=a[0],now=Date.now();
+ if(A==='tier')return tierUp(+a[1]);
+ if(A==='ipopen')return ipDialog();
+ if(A==='whtog'){WH_OPEN=!WH_OPEN;if(tab==='inv')renderInv();return}
+ if(A==='wnew'){POOL=[];fillPool();return rv()}
+ if(A==='whire'){const i=POOL.findIndex(c=>c.cid==a[1]);if(i<0)return;const c=POOL[i],cap=TI().w;
+  if(!cap)return toast(TT('Нужен «Компьютерный магазин» или выше','Needs “Computer shop” or higher'),1);
+  if(S.workers.length>=cap)return toast(TT('Все места для рабочих заняты','All worker slots are taken'),1);
+  if(S.c<c.price)return toast(TT('Не хватает монет на взнос','Not enough coins for the fee'),1);
+  addCoins(-c.price);S.workers.push({id:S.nid++,e:c.e,n:c.n,price:c.price,sal:c.sal,st:c.st,task:(c.task==='manage'&&curTier()<3)?'build':c.task,next:now+SAL,due:0,t:now});POOL.splice(i,1);fillPool();toast('🤝 '+c.n+TT(' нанят(а)',' hired'));sfx('buy');save();return rv()}
+ if(A==='wpay'){const w=S.workers.find(x=>x.id==a[1]);if(!w||!w.due)return;if(S.c<w.sal)return toast(TT('Не хватает монет на зарплату','Not enough coins for salary'),1);
+  addCoins(-w.sal);w.next+=SAL;if(w.next<now)w.next=now+SAL;w.due=0;toast('💵 '+TT('Зарплата выплачена: ','Salary paid: ')+w.n);save();return rv()}
+ if(A==='wtask'){const w=S.workers.find(x=>x.id==a[1]);if(!w)return;if(a[2]==='manage'&&curTier()<3)return toast(TT('Управление компанией доступно на уровне «Компания»','Company management needs the “Company” tier'),1);w.task=a[2];save();return rv()}
+ if(A==='wfire'){const id=+a[1];if(FIRE!==id){FIRE=id;rv();setTimeout(()=>{if(FIRE===id){FIRE=null;rv()}},3000);return}FIRE=null;S.workers=S.workers.filter(x=>x.id!==id);save();return rv()}
+});
+applyTier();setInterval(()=>{try{wTick()}catch(err){console.error(err)}},1000);
+})();
 })();
 </script>
 </body>
