@@ -2261,7 +2261,7 @@ function promoFx(P,gi){
   const close=()=>{if(!o.classList.contains('on'))return;live=false;o.classList.remove('on');o.classList.add('out');sfx('close');setTimeout(()=>o.remove(),350)};
   o.addEventListener('click',close);setTimeout(close,9000)}
 /* ---------- репутация клиентов (ПК и СЕТАП) ---------- */
-const rpMult=md=>(.8+.4*S.rp[md])*TI().cf*(S.ip&&curTier()>=3?1.05:1);
+const rpMult=md=>(.8+.4*S.rp[md])*TI().cf*(S.ip&&curTier()>=3?1.05:1)+(S.mb||0);
 const offerCap=md=>Math.max(2,Math.round((md==='pc'?3+S.rp.pc*9:2+S.rp.st*6)*TI().bc));
 const rpm=v=>Math.round(v*rpMult('pc')*100)/100;
 function rpUpd(md,r){const o=S.rp[md];S.rp[md]=Math.max(.05,Math.min(1,o*.75+r*.25));return S.rp[md]-o}
@@ -2969,21 +2969,40 @@ window.servHTML=function(){const t=TI(),cap=t.w,now=Date.now();
  h+=`<div class="avsec" style="grid-column:1/-1">${TT('Кандидаты','Candidates')}</div>`+POOL.map(c=>`<div class="avc"><div class="avp" style="font-size:44px;display:flex;align-items:center;justify-content:center">${c.e}</div><div class="avt"><b>${esc(c.n)}</b> <span style="color:#f5a623">${stars(c.st)}</span></div><div class="avpr">${fmt(c.price)} ${COIN(16)}</div><div class="avsub" style="font-style:italic">«${TT(c.q[0],c.q[1])}»</div><div class="avsub">${TT('Зарплата ','Salary ')}${fmt(c.sal)} / 12 ${TT('мин','min')}</div><button class="avbuy" data-n="whire|${c.cid}">${TT('Нанять','Hire')}</button></div>`).join('')
  +`<button class="avbuy alt" style="grid-column:1/-1" data-n="wnew">🔄 ${TT('Новые кандидаты','New candidates')}</button>`;
  return h};
-function wBuild(){const isReq=c=>PC_CATS.some(p=>p.k===c.k&&!p.opt),av=c=>{const r=[];S.stock[c.k].forEach((n,t)=>{if(n>0)r.push(t)});return r};
- if(CATS.some(c=>isReq(c)&&!av(c).length))return false;
- for(let a=0;a<8;a++){const sl=CATS.map(c=>{if(!isReq(c))return -1;const r=av(c);return a===0?r[0]:r[rnd(r.length)]});
-  if(!compat(toT(sl)).length){CATS.forEach((c,i)=>{if(sl[i]>=0)S.stock[c.k][sl[i]]--});S.pcs.push({id:S.nid++,t:sl});return true}}return false}
-function wSell(){let best=null;S.offers.filter(o=>!o.santa&&o.w==='pc').forEach(o=>{const L=elig(o);if(L.length){const x=L.reduce((a,b)=>b.v>a.v?b:a);if(!best||x.v>best.x.v)best={o,x}}});
- if(!best)return false;const x={...best.x};x.v=Math.round(x.v*.92);sellTo(best.o,x);return true}
+const ivOf=w=>(w.task==='manage'?[60,50,40]:[30,24,18])[w.st-1]*1000;
+function wBuild(w){const isReq=c=>PC_CATS.some(p=>p.k===c.k&&!p.opt),now=Date.now();
+ const offs=S.offers.filter(o=>!o.santa&&o.w==='pc'&&!elig(o).length).sort(()=>Math.random()-.5).slice(0,4);
+ if(!offs.length)return false;
+ if(whsUsed()+S.dq.length>=TI().cap){if(now-(w.nm||0)>60000){w.nm=now;toast('📦 '+w.n+TT(': склад заполнен, ПК не собран',': warehouse is full, PC not built'),1)}return false}
+ let best=null;
+ offs.forEach(o=>{const cand=CATS.map(c=>{if(!isReq(c))return[];const need=o.req[c.k]??0,r=[];for(let t=0;t<S.stock[c.k].length;t++)if(tr(t)>=need)r.push(t);return r});
+  if(cand.some((r,i)=>isReq(CATS[i])&&!r.length))return;
+  for(let a=0;a<150;a++){const sl=CATS.map((c,i)=>{if(!isReq(c))return -1;const r=cand[i];if(a===0)return r[0];return r[a<60?Math.min(r.length-1,Math.floor(Math.pow(Math.random(),2)*r.length)):rnd(r.length)]});
+   if(compat(toT(sl)).length)continue;if(!pcOk(o,{t:sl}))continue;
+   let cost=0;CATS.forEach((c,i)=>{if(sl[i]>=0&&!(S.stock[c.k][sl[i]]>0))cost+=buyP(price(c.k,sl[i]))});
+   if(!best||cost<best.cost)best={o,sl,cost}}});
+ if(!best)return false;
+ if(S.c<best.cost){if(now-(w.nm||0)>60000){w.nm=now;toast('💸 '+w.n+TT(': не хватает монет на детали (',': not enough coins for parts (')+fmt(best.cost)+')',1)}return false}
+ CATS.forEach((c,i)=>{if(best.sl[i]>=0&&S.stock[c.k][best.sl[i]]>0)S.stock[c.k][best.sl[i]]--});
+ if(best.cost>0)addCoins(-best.cost);const id=S.nid++;S.pcs.push({id,t:best.sl});
+ toast('🛠️ '+w.n+TT(': собран ПК №',': PC assembled #')+id+TT(' для ',' for ')+BOTS[best.o.b].n+' · '+TT('потрачено ','spent ')+fmt(best.cost));return true}
+function wSell(w){let best=null;S.offers.filter(o=>!o.santa&&o.w==='pc').forEach(o=>{const L=elig(o);if(L.length){const x=L.reduce((a,b)=>b.v>a.v?b:a);if(!best||x.v>best.x.v)best={o,x}}});
+ if(!best)return false;const x={...best.x};x.v=Math.round(x.v*.92);sellTo(best.o,x);
+ toast('💸 '+w.n+TT(': продан ПК покупателю ',': PC sold to ')+BOTS[best.o.b].n+' · +'+fmt(x.v));return true}
+function wManage(w){if(curTier()<3)return;const r=Math.random();
+ if(r<.05){const d=Math.random()<.5?.01:.02;S.mb=Math.min(.3,Math.round(((S.mb||0)+d)*100)/100);toast('📈 '+w.n+TT(': коэффициент продаж +',': sale coefficient +')+d)}
+ else if(r<.06){addCoins(100000);toast('💰 '+w.n+TT(': закрыл выгодную сделку · +100 000',': closed a great deal · +100,000'))}
+ else if(r<.53){const g=power()*100;addCoins(g);toast('👆 '+w.n+TT(': сделал 100 тапов · +',': did 100 taps · +')+fmt(g))}
+ else toast('✅ '+w.n+TT(': решил свою задачу',': solved their task'))}
 function wTick(){const now=Date.now();let ch=false,inv=false;
  S.workers=S.workers.filter(w=>{if(w.due&&now>w.due){toast('🚪 '+w.n+TT(' ушёл: не дождался зарплаты',' quit: salary was not paid'),1);ch=true;return false}return true});
  S.workers.forEach(w=>{if(!w.due&&now>=w.next){w.due=w.next+GRACE;ch=true;toast('💼 '+w.n+TT(' ждёт зарплату: 2 минуты на выплату (Авито → Услуги)',' awaits salary: 2 minutes to pay (Avito → Services)'),1);return}
-  if(w.due)return;const iv=[30,24,18][w.st-1]*1000;if(now-(w.t||0)<iv)return;w.t=now;
-  if(w.task==='build'){if(wBuild()){inv=true;toast('🛠️ '+w.n+TT(': собран ПК',': PC assembled'))}}
-  else if(w.task==='sell'){wSell()}
-  else if(w.task==='manage'&&curTier()>=3){const g=Math.round(w.price*.008);addCoins(g)}});
+  if(w.due)return;const iv=ivOf(w);if(now-(w.t||0)<iv)return;w.t=now;
+  if(w.task==='build'){if(wBuild(w))inv=true}
+  else if(w.task==='sell'){wSell(w)}
+  else if(w.task==='manage'){wManage(w)}});
  if(inv){if(tab==='con')renderCon();if(tab==='inv')renderInv();save()}
- document.querySelectorAll('[data-wprog]').forEach(el=>{const w=S.workers.find(x=>x.id==el.dataset.wprog);if(!w)return;const iv=[30,24,18][w.st-1]*1000;el.style.width=w.due?'0%':Math.min(100,(now-(w.t||now))/iv*100)+'%'});
+ document.querySelectorAll('[data-wprog]').forEach(el=>{const w=S.workers.find(x=>x.id==el.dataset.wprog);if(!w)return;const iv=ivOf(w);el.style.width=w.due?'0%':Math.min(100,(now-(w.t||now))/iv*100)+'%'});
  document.querySelectorAll('[data-wcd]').forEach(el=>{el.textContent=fT(+el.dataset.wcd-now)});
  if(ch){save();rv()}}
 function tierUp(n){const cur=curTier(),t=TIERS[n-1];if(!t||n!==cur+1)return;if(S.c<t.price)return toast(TT('Не хватает монет для улучшения','Not enough coins to upgrade'),1);
