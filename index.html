@@ -1098,7 +1098,7 @@ function ntf(o){const box=$('#toast');if(!box)return;const k=o.k||'ok',el=docume
   el.addEventListener('click',()=>{ntfClose(el);if(o.go){try{o.go()}catch(e){console.error(e)}}});
   box.appendChild(el);
   const live=[...box.children].filter(c=>!c._c);while(live.length>4)ntfClose(live.shift());
-  setTimeout(()=>ntfClose(el),o.ttl||4200)}
+  setTimeout(()=>ntfClose(el),o.ttl||4200);return el}
 function ntfHL(el){if(!el)return;try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}el.classList.remove('ntfhl');void el.offsetWidth;el.classList.add('ntfhl');setTimeout(()=>el.classList.remove('ntfhl'),3400)}
 function ntfCloseAll(keep){closeSheet();closeCfg();closePromo();closeNys();if(keep!=='prof')closeProf();
   if(keep!=='av'){clearTimeout(AVOT);const a=$('#avito');a.classList.remove('on','out');document.body.classList.remove('avon')}}
@@ -2526,6 +2526,9 @@ LIM.push(
  {id:'nysanta',ny:1,n:'Платиновый Дед Мороз',en:'Platinum Santa',ic:'nysanta',pr:5500000,w:.7},
  {id:'nygarland',ny:1,n:'Гирлянда из бриллиантов',en:'Diamond garland',ic:'nygarland',pr:4800000,w:.8},
  {id:'nysock',ny:1,n:'Рождественский носок 1897 года',en:'Christmas stocking from 1897',ic:'nysock',pr:2400000,w:1.1},
+ {id:'nyps5',ny:1,n:'PS5 Holiday Snow Edition',ic:'cons',pr:3200000,w:.8},
+ {id:'nyswitch',ny:1,n:'Switch Winter Wonderland Edition',ic:'hand',pr:2600000,w:.9},
+ {id:'nydisc',ny:1,n:'Диск The Last of Us Новогодний выпуск',en:'The Last of Us Holiday Edition disc',ic:'disc',pr:2100000,w:1},
  {id:'nyrtx',ny:1,n:'RTX 5090 Snow Edition',ic:'gpu',pr:7500000,w:.5});
 const LS=[
  {e:'🧑‍🎤',n:'Коллекционер Игорь',v:1},{e:'🏛️',n:'Антиквариат-Тех',v:1},{e:'👨‍🦳',n:'Дядя Миша',v:0},{e:'👩‍🎨',n:'Ксюша Retro',v:0},
@@ -2895,20 +2898,27 @@ S.fac=(Array.isArray(S.fac)&&S.fac.length===3)?S.fac:[null,null,null];
 function facHTML(){const f=S.fac,full=f.every(Boolean);
   const slot=(x,i)=>{if(!x)return `<button class="nyfsl" data-n="facpick|${i}"><span class="nyfp">＋</span><small>${TT('Вставить','Insert')}</small></button>`;
     const t=tr(x.i);return `<button class="nyfsl f t${t}" data-n="facrm|${i}">${ic(x.k,t)}<small>${esc(CAT[x.k].it[x.i][0])}</small><em>✕</em></button>`};
-  return `<h2>🏭 ${TT('Фабрика','Factory')}</h2><div class="card nyfac"><div class="nyfd">${TT('Вставьте 3 детали ПК редкости «Редкий» (фиолетовая) и выше, и фабрика выдаст случайный лимитированный новогодний предмет. Детали сгорают.','Insert 3 PC parts of Rare (purple) rarity or higher, and the factory will give a random limited New Year item. The parts are consumed.')}</div><div class="nyfs">${f.map(slot).join('')}</div><button class="btn" data-n="facgo" ${full?'':'disabled'} style="width:100%">🏭 ${TT('Запустить фабрику','Start the factory')}</button></div>`}
+  return `<h2>🏭 ${TT('Фабрика','Factory')}</h2><div class="card nyfac"><div class="nyfd">${TT('Вставьте 3 детали ПК редкости «Редкий» (фиолетовая) и выше, и фабрика выдаст случайную лимитку. Чем дороже и круче детали, тем ценнее предмет. Детали сгорают.','Insert 3 PC parts of Rare (purple) rarity or higher, and the factory gives a random limited item. The better the parts, the more valuable the item. The parts are consumed.')}</div><div class="nyfs">${f.map(slot).join('')}</div><button class="btn" data-n="facgo" ${full?'':'disabled'} style="width:100%">🏭 ${TT('Запустить фабрику','Start the factory')}</button></div>`}
 function facPick(slot){const items=[];
   PC_CATS.forEach(c=>c.it.forEach((x,i)=>{const t=tr(i),n=(S.stock[c.k]||[])[i]||0;if(t>=FAC_MIN&&n>0)items.push({c:'t'+t,h:`${ic(c.k,t)}<span class="g">${esc(x[0])}<small style="display:block;color:var(--mut)">${c.n} · ×${n}</small></span>`,fn:()=>{if(!(S.stock[c.k][i]>0))return;S.stock[c.k][i]--;S.fac[slot]={k:c.k,i};save();sfx('tab');nyRefresh()}})}));
   if(!items.length)return toast(TT('На складе нет деталей редкости «Редкий» и выше','No Rare or higher parts in stock'),1);
   sheet(TT('Выберите деталь (Редкий и выше)','Pick a part (Rare or higher)'),items)}
 function facRemove(slot){const x=S.fac[slot];if(!x)return;S.stock[x.k][x.i]++;S.fac[slot]=null;save();sfx('tab');nyRefresh()}
-function facGo(){if(!S.fac.every(Boolean))return;const pool=STI.filter(x=>x.ny);if(!pool.length)return;
-  const it=pool[rnd(pool.length)];S.fac=[null,null,null];S.sg[it.id]=(S.sg[it.id]||0)+1;S.nyC[it.id]=(S.nyC[it.id]||0)+1;save();
+function facQ(){const all=[];PC_CATS.forEach(c=>c.it.forEach(x=>all.push(x[1])));all.sort((p,q)=>p-q);
+  const pct=x=>{const v=CAT[x.k].it[x.i][1];let n=0;for(const z of all)if(z<=v)n++;return n/all.length};
+  return S.fac.reduce((a,x)=>a+pct(x),0)/3}
+function facPickLim(q){const L=LIM.slice().sort((a,b)=>a.pr-b.pr),n=L.length;
+  const ws=L.map((it,r)=>(it.w||1)*Math.exp(-Math.pow(((r/(n-1))-q)/.2,2)/2)+.01);let x=Math.random()*ws.reduce((a,b)=>a+b,0);
+  for(let i=0;i<n;i++){x-=ws[i];if(x<=0)return L[i]}return L[n-1]}
+function facGo(){if(!S.fac.every(Boolean))return;const q=facQ(),it=facPickLim(q);
+  S.fac=[null,null,null];S.lim=S.lim||{};S.lim[it.id]=(S.lim[it.id]||0)+1;save();
   const box=$('#nyr');box.innerHTML=`<div class="nyrb"><div class="nyrg shake" style="font-size:96px;line-height:1.1">🏭</div><div class="nyrt">${TT('Фабрика работает…','The factory is working…')}</div></div>`;box.classList.add('on');sfx('spin');
-  setTimeout(()=>{const en=LANG==='en',t=it.r;
-    box.innerHTML=`<div class="nyrb rev"><div class="nyrglow" style="--c:var(--t${t})"></div><div class="nyrit t${t}">${sti(it.c,it.r)}</div><div class="nyrn">${esc(sname(it))}</div><span class="nyrar" style="--c:var(--t${t})">${RARN[t][en?1:0]}</span><div class="nyrk">⭐ ${TT('Лимитированный новогодний предмет · добавлен в инвентарь сетапа','Limited New Year item · added to your setup inventory')}</div><div class="nyra"><button class="btn" data-n="nyok">${TT('Забрать','Take it')}</button></div></div>`;
-    sfx('win');nyRefresh()},1600)}
+  setTimeout(()=>{const en=LANG==='en';
+    box.innerHTML=`<div class="nyrb rev"><div class="nyrglow" style="--c:var(--tL)"></div><div class="nyrit tL">${ic(it.ic,'L')}</div><div class="nyrn">${esc(limName(it))}</div><span class="nyrar" style="--c:var(--tL)">${RARN.L[en?1:0]}</span><div class="nyrk">⭐ ${TT('Лимитированный предмет · добавлен в коллекцию Авито, выставить можно только на витрине','Limited item · added to your Avito collection, showcase only')}</div><div class="nyra"><button class="btn" data-n="nyok">${TT('Забрать','Take it')}</button></div></div>`;
+    sfx('win');nyRefresh();try{achCheck()}catch(e){}},1600)}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(!t||t.disabled)return;const a=t.dataset.n.split('|'),A=a[0];
   if(A==='facpick')return facPick(+a[1]);if(A==='facrm')return facRemove(+a[1]);if(A==='facgo')return facGo()});
+let BALN=null;{const b=document.querySelector('.bal');if(b){b.style.cursor='pointer';b.addEventListener('click',()=>{if(BALN)ntfClose(BALN);BALN=ntf({k:'win',e:'🪙',t:TT('Баланс','Balance'),x:fmt(S.c)+' PC COIN',sub:(S.sf||0)+' ❄️',ttl:2800});sfx('tab')})}}
 /* плавающая кнопка снежинок вместо места в шапке */
 document.head.insertAdjacentHTML('beforeend',`<style>
 header{padding:6px 10px}.logo{width:38px;height:38px;border-radius:12px}header h1{font-size:12px;white-space:nowrap}.brand{gap:6px}
