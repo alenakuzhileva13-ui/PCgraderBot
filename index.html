@@ -3156,7 +3156,7 @@ function mkReq(){const[e,n]=pick(RN),m=3+rnd(5),exp=Date.now()+(4+rnd(5))*60000,
   if(r<68){let game;const gk=kits.flatMap(k=>k.parts.filter(z=>z.s==='game').map(z=>GS.game.it[z.i].n));game=gk.length&&rnd(10)<6?pick(gk):pick(Object.keys(GGEN).filter(g=>gameI(g)>=0));
     return{id,e,n,tp,kind:'con',game,m,exp,pay:pay(kitVal([{s:'con',i:devI('PS5 Slim')>=0?devI('PS5 Slim'):0}]),30,1)}}
   const w=rnd(100),cls=w<10?0:w<35?1:w<65?2:w<88?3:4;return{id,e,n,tp,kind:'pc',cls,m,exp,pay:pay(pcCl(cls),30,1)}}
-function reqText(q){const en=LANG==='en',P=K(q.pay),t=q.tp||0;
+function reqText(q){const en=LANG==='en',P=TT('30% от себестоимости','30% of cost'),t=q.tp||0;
   if(q.kind==='pc'){const c=en?CLSE[q.cls]:CLS[q.cls];
     if(q.cls===0)return en?[`Need any PC for ${q.m} min, paying ${P}`,`Any computer for ${q.m} min, I’ll pay ${P}`,`Lend me a PC for ${q.m} min, ${P}`][t]:[`Нужен любой ПК на ${q.m} мин, даю ${P}`,`Любой компьютер на ${q.m} мин, заплачу ${P}`,`Одолжите ПК на ${q.m} мин, плачу ${P}`][t];
     return en?[`Need a PC of class “${c}” or better for ${q.m} min, paying ${P}`,`Looking for a “${c}”+ PC for ${q.m} min, I’ll pay ${P}`,`Urgent: PC not weaker than “${c}” for ${q.m} min, ${P}`][t]:[`Нужен ПК класса не ниже «${c}» на ${q.m} мин, даю ${P}`,`Ищу ПК «${c}» и мощнее на ${q.m} мин, заплачу ${P}`,`Срочно нужен ПК не слабее «${c}» на ${q.m} мин, дам ${P}`][t]}
@@ -3174,7 +3174,7 @@ function rentHTML(){const now=Date.now(),sec=t=>`<div class="avsec">${t}</div>`,
   if(S.ro.length)h+=sec('⏳ '+TT('Сейчас в аренде','Currently rented'))+S.ro.map(r=>SV({e:r.e,title:esc(r.n),sub:esc(r.title),price:`+${fmt(r.pay)} ${COIN(16)}`,body:`⏳ ${TT('Вернёт через ','Returns in ')}<b data-wcd="${r.until}">${fT(r.until-now)}</b>`})).join('');
   h+=sec('📨 '+TT('Запросы на аренду','Rental requests')+' · '+S.rq.length);
   if(!S.rq.length)h+=`<div class="avempty">${TT('Новых запросов пока нет — загляните позже.','No requests yet — check back later.')}</div>`;
-  else h+=S.rq.map(q=>{const c=need(q).length;return SV({e:q.e,title:esc(q.n),sub:esc(reqText(q)),price:`${fmt(q.pay)} ${COIN(16)}`,body:`⏳ ${TT('Запрос актуален ещё ','Request open for ')}<b data-wcd="${q.exp}">${fT(q.exp-now)}</b>${c?'':' · '+esc(needText(q))}`,act:`<button class="avbuy" style="flex:1 1 100%" data-n="rrent|${q.id}" ${c?'':'disabled'}>${c?TT('Сдать в аренду','Rent out')+' ('+c+')':TT('Нет подходящего','Nothing suitable')}</button>`})}).join('');
+  else h+=S.rq.map(q=>{const c=need(q).length;return SV({e:q.e,title:esc(q.n),sub:esc(reqText(q)),price:`${TT('30% от стоимости','30% of value')}`,body:`⏳ ${TT('Запрос актуален ещё ','Request open for ')}<b data-wcd="${q.exp}">${fT(q.exp-now)}</b>${c?'':' · '+esc(needText(q))}`,act:`<button class="avbuy" style="flex:1 1 100%" data-n="rrent|${q.id}" ${c?'':'disabled'}>${c?TT('Сдать в аренду','Rent out')+' ('+c+')':TT('Нет подходящего','Nothing suitable')}</button>`})}).join('');
   return h}
 const _sv=window.servHTML;window.servHTML=function(){return (_sv?_sv():'')+rentHTML()};
 const rentCost=(kind,item)=>kind==='kit'?item.parts.reduce((sum,z)=>sum+(GS[z.s].it[z.i]?.p||0),0):item.t.reduce((sum,x,i)=>sum+(x>=0?(CATS[i].it[x]?.[1]||0):0),0);
