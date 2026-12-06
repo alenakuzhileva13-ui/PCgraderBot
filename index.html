@@ -1192,7 +1192,7 @@ document.addEventListener('click',e=>{
 },true);
 document.addEventListener('click',e=>{
   if(e.target.id==='sheet')return closeSheet();
-  const t=e.target.closest('[data-tab],[data-up],[data-b],[data-slot],[data-sell],[data-market],[data-cfgx],[data-mpick],[data-mclr],[data-cfg],[data-skin],[data-lg],[data-av],[data-avx],[data-avrf],[data-avtab],[data-avbuy],[data-rfix],[data-mode],[data-gb],[data-gsell],[data-usel],[data-utgt],[data-umult],[data-uch],[data-ugo],[data-ufil],[data-si],[data-us],[data-upc],[data-close],[data-snd],[data-mus],[data-fps],[data-gfx],[data-trash],[data-reset],[data-rcancel],[data-mslot],[data-rbuy],[data-rfill],[data-rclr],[data-rsell],[data-pcedit],[data-avlist],[data-avcancel],[data-limbuy],[data-ui],[data-root-issue],[data-root-clear],[data-root-give-part],[data-root-open],[data-root-back],[data-root-pin-submit],[data-root-pin-cancel],#build');if(!t)return;
+  const t=e.target.closest('[data-tab],[data-up],[data-b],[data-slot],[data-sell],[data-market],[data-cfgx],[data-mpick],[data-mclr],[data-cfg],[data-skin],[data-lg],[data-av],[data-avx],[data-avrf],[data-avtab],[data-avbuy],[data-rfix],[data-mode],[data-gb],[data-gsell],[data-usel],[data-utgt],[data-umult],[data-uch],[data-ugo],[data-ufil],[data-si],[data-us],[data-upc],[data-close],[data-snd],[data-mus],[data-fps],[data-gfx],[data-trash],[data-reset],[data-rcancel],[data-mslot],[data-rbuy],[data-rfill],[data-rclr],[data-rsell],[data-pcedit],[data-avlist],[data-avcancel],[data-limbuy],[data-ui],[data-root-issue],[data-root-clear],[data-root-give-part],[data-root-open],[data-root-back],[data-root-pin-submit],[data-root-pin-cancel],#build');if(!t||t===document.documentElement||t===document.body)return;
   const D=t.dataset;
   if(D.rootOpen!==undefined){if(!isRoot())return;showRootPin();return}
   if(D.rootPinCancel!==undefined){hideRootPin();return}
@@ -1447,7 +1447,8 @@ body.ui-left nav.nosell button[data-tab=sell],body.ui-right nav.nosell button[da
 #cfgov .cfgbody{min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important}
 #cfgov .root-entry,#cfgov .root-entry button{position:relative!important;z-index:2!important;pointer-events:auto!important}
 .root-input,.root-select{display:block!important;width:100%!important;min-height:44px!important;box-sizing:border-box!important;pointer-events:auto!important;touch-action:manipulation!important;opacity:1!important}
-@media(max-width:380px){body.ui-left,body.ui-right{grid-template-columns:56px minmax(0,1fr)!important}body.ui-left>nav,body.ui-right>nav{width:56px!important;min-width:56px!important;max-width:56px!important}}
+body.ui-right{grid-template-columns:minmax(0,1fr) 64px!important}
+@media(max-width:380px){body.ui-left,body.ui-right{grid-template-columns:56px minmax(0,1fr)!important}body.ui-right{grid-template-columns:minmax(0,1fr) 56px!important}body.ui-left>nav,body.ui-right>nav{width:56px!important;min-width:56px!important;max-width:56px!important}}
 </style>`);
 function rootCategories(){return [...CATS.map(c=>({k:c.k,n:'🧩 '+c.n,items:c.it.map((x,i)=>({i,n:x[0]}))})),...SECS.map(c=>({k:c.k,n:(c.m==='ph'?'📱 ':'🎮 ')+c.n,items:c.it.map((x,i)=>({i,n:x.n}))}))]}
 function rootPartOptions(){const a=rootCategories();return a.map(c=>`<option value="${c.k}">${c.n}</option>`).join('')}
