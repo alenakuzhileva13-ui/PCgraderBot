@@ -2956,9 +2956,23 @@ function facPickLim(q){const L=(window.PCG_LIM||[]).slice().sort((a,b)=>a.pr-b.p
 function facGo(){if(!S.fac.every(Boolean))return toast(TT('Сначала вставьте 3 детали','Insert 3 parts first'),1);if(!Array.isArray(window.PCG_LIM)||!window.PCG_LIM.length)return toast(TT('Список лимиток ещё не загружен','Limited items are not loaded yet'),1);const q=facQ(),it=facPickLim(q);if(!it)return toast(TT('Не удалось выбрать предмет','Could not select an item'),1);
   S.fac=[null,null,null];S.lim=S.lim||{};S.lim[it.id]=(S.lim[it.id]||0)+1;save();
   const box=$('#nyr');box.innerHTML=`<div class="nyrb"><div class="nyrg shake" style="font-size:96px;line-height:1.1">🏭</div><div class="nyrt">${TT('Фабрика работает…','The factory is working…')}</div></div>`;box.classList.add('on');sfx('spin');
-  setTimeout(()=>{const en=LANG==='en';
-    box.innerHTML=`<div class="nyrb rev"><div class="nyrglow" style="--c:var(--tL)"></div><div class="nyrit tL">${ic(it.ic,'L')}</div><div class="nyrn">${esc(limName(it))}</div><span class="nyrar" style="--c:var(--tL)">${RARN.L[en?1:0]}</span><div class="nyrk">⭐ ${TT('Лимитированный предмет · добавлен в коллекцию Авито, выставить можно только на витрине','Limited item · added to your Avito collection, showcase only')}</div><div class="nyra"><button class="btn" data-n="nyok">${TT('Забрать','Take it')}</button></div></div>`;
-    sfx('win');nyRefresh();try{achCheck()}catch(e){}},1600)}
+  setTimeout(()=>{
+    // Всегда завершаем анимацию даже если оформление карточки лимитки даст ошибку.
+    const resultBox=document.querySelector('#nyr');
+    if(!resultBox)return;
+    try{
+      const en=LANG==='en';
+      const rarity=(RARN&&RARN.L)?RARN.L[en?1:0]:(en?'Limited':'Лимитка');
+      const itemName=typeof limName==='function'?limName(it):(it.n||'Limited item');
+      resultBox.innerHTML=`<div class="nyrb rev"><div class="nyrglow" style="--c:var(--tL)"></div><div class="nyrit tL">${ic(it.ic||'periph','L')}</div><div class="nyrn">${esc(itemName)}</div><span class="nyrar" style="--c:var(--tL)">${rarity}</span><div class="nyrk">⭐ ${TT('Лимитированный предмет · добавлен в коллекцию Авито, выставить можно только на витрине','Limited item · added to your Avito collection, showcase only')}</div><div class="nyra"><button class="btn" data-n="nyok">${TT('Забрать','Take it')}</button></div></div>`;
+    }catch(err){
+      console.error('Factory result render failed:',err);
+      resultBox.innerHTML=`<div class="nyrb rev"><div class="nyrg">⭐</div><div class="nyrn">${esc(it.n||'Лимитированный предмет')}</div><div class="nyrk">${TT('Предмет добавлен в коллекцию Авито','Item added to Avito collection')}</div><div class="nyra"><button class="btn" data-n="nyok">${TT('Забрать','Take it')}</button></div></div>`;
+    }
+    try{sfx('win')}catch(e){}
+    try{nyRefresh()}catch(e){console.error('Factory refresh failed:',e)}
+    try{achCheck()}catch(e){console.error('Factory achievement check failed:',e)}
+  },1600)}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(!t||t.disabled)return;const a=t.dataset.n.split('|'),A=a[0];if(!['facpick','facrm','facgo'].includes(A))return;e.preventDefault();e.stopPropagation();if(A==='facpick')facPick(+a[1]);else if(A==='facrm')facRemove(+a[1]);else{if(!S.fac.every(Boolean))return toast(TT('Сначала вставьте 3 детали','Insert 3 parts first'),1);try{facGo()}catch(err){console.error(err);toast(TT('Ошибка фабрики. Попробуйте ещё раз','Factory error. Try again'),1)}}},true);
 let BALN=null;{const b=document.querySelector('.bal');if(b){b.style.cursor='pointer';b.addEventListener('click',()=>{if(BALN)ntfClose(BALN);BALN=ntf({k:'win',e:'🪙',t:TT('Баланс','Balance'),x:fmt(S.c)+' PC COIN',sub:(S.sf||0)+' ❄️',ttl:2800});sfx('tab')})}}
 /* плавающая кнопка снежинок вместо места в шапке */
