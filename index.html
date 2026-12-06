@@ -2564,12 +2564,9 @@ LIM.push(
  {id:'nyswitch',ny:1,n:'Switch Winter Wonderland Edition',ic:'hand',pr:2600000,w:.9},
  {id:'nydisc',ny:1,n:'Диск The Last of Us Новогодний выпуск',en:'The Last of Us Holiday Edition disc',ic:'disc',pr:2100000,w:1},
  {id:'nyrtx',ny:1,n:'RTX 5090 Snow Edition',ic:'gpu',pr:7500000,w:.5},
- {id:'nyaurora',ny:1,n:'RTX 5090 Arctic Aurora Edition',en:'RTX 5090 Arctic Aurora Edition',ic:'gpu',pr:8200000,w:.45},
  {id:'nyfrostcpu',ny:1,n:'Ryzen 9 9950X Frost Crystal',ic:'cpu',pr:3900000,w:.7},
  {id:'nyrogmb',ny:1,n:'ASUS ROG Strix Christmas Edition',ic:'mb',pr:3400000,w:.8},
  {id:'nyice_ram',ny:1,n:'Corsair Dominator Ice Garland 128GB',ic:'ram',pr:2900000,w:.9},
- {id:'nypolarps',ny:1,n:'PS5 Slim Polar Night Edition',ic:'cons',pr:3100000,w:.8},
- {id:'nyswitchaurora',ny:1,n:'Nintendo Switch OLED Northern Lights',ic:'hand',pr:2700000,w:.9},
  {id:'nytrinitron',ny:1,n:'Sony Trinitron Winter Glow',ic:'monitor',pr:2200000,w:1});
 const LS=[
  {e:'🧑‍🎤',n:'Коллекционер Игорь',v:1},{e:'🏛️',n:'Антиквариат-Тех',v:1},{e:'👨‍🦳',n:'Дядя Миша',v:0},{e:'👩‍🎨',n:'Ксюша Retro',v:0},
@@ -2818,11 +2815,17 @@ function giftSVG(t){const st=t>=3?'<circle cx="12" cy="14" r="2.2" fill="#fff"/>
 function nyRoll(g){let r=Math.random(),acc=0,t=g.tiers[0][0];for(const[x,p]of g.tiers){acc+=p;if(r<=acc){t=x;break}}
   if(Math.random()<g.ny){const pool=STI.filter(x=>x.ny&&x.r===t);if(pool.length){const it=pool[rnd(pool.length)];S.sg[it.id]=(S.sg[it.id]||0)+1;S.nyC[it.id]=(S.nyC[it.id]||0)+1;return{ny:1,it,t}}}
   const pool=[];PC_CATS.forEach(c=>c.it.forEach((x,i)=>{if(tr(i)===t)pool.push([c.k,i])}));const[k,i]=pool[rnd(pool.length)];S.stock[k][i]++;return{ny:0,k,i,t}}
+let NYLIM_OPEN=false;
+function nyLimHTML(){
+  const items=LIM.filter(x=>x.ny),own=S.lim||{},have=items.filter(x=>(own[x.id]||0)>0).length;
+  return `<section class="nylimcollection"><div class="nylimhead"><b>❄️ ${TT('Новогодние лимитки','New Year limited items')}</b><span>${have}/${items.length}</span></div><div class="nylimgrid">${items.map(x=>{const n=own[x.id]||0;return `<div class="nylimcard ${n?'owned':''}"><div class="nylimicon">${ic(x.ic,'L')}</div><b>${esc(limName(x))}</b><small>${n?TT('Получено','Collected')+' ×'+n:TT('Пока не найдено','Not found yet')}</small></div>`}).join('')}</div><div class="nylimfoot">${TT('Лимитки выдаются фабрикой и сохраняются в коллекции.','Limited items are awarded by the factory and saved in this collection.')}</div></section>`;
+}
 function nyHTML(){const en=LANG==='en',have=NYIDS.filter(id=>S.nyC[id]).length,cur=nyShowKeys();
   return `<div class="card nytop"><div class="nysf">❄️ <b>${fmt(S.sf||0)}</b></div><div class="nyhint">${TT('Снежинки приносит Дед Мороз, их дают за каждые 200 тапов, а ещё их можно обменять на монеты.','Santa brings snowflakes, you get one for every 200 taps, and you can also buy them with coins.')}</div></div>
 <h2>${TT('Как получить снежинки','Get snowflakes')}</h2><div class="card nyex">${nyExHTML()}</div><h2>${TT('Подарки','Gifts')}</h2><div class="nyg">${GIFTS.map((g,i)=>`<div class="card nygc"><div class="nygi">${giftSVG(g.c)}</div><b>${TT(...g.n)}</b><span class="nyrar" style="--c:var(--t${g.c})">${g.r[en?1:0]}</span><small>${TT('Деталь ПК этой редкости или лимитированный новогодний предмет','A PC part of this rarity or a limited New Year item')}</small><button class="btn ${(S.sf||0)>=g.price?'':'dis'}" data-n="nygift|${i}" ${(S.sf||0)>=g.price?'':'disabled'}>❄️ ${g.price}</button></div>`).join('')}</div>
-${facHTML()}<h2>${TT('Новогодняя коллекция','New Year collection')} · ${have}/${NYIDS.length}</h2><div class="nyc">${NYIDS.map(id=>{const x=STM[id],got=S.nyC[id];return `<div class="nyci ${got?'on':''} t${x.r}" ${got?`data-n="nypin|${id}"`:''}><div class="nycp">${got?sti(x.c,x.r):'<span>?</span>'}${got&&cur.includes('ny:'+id)?'<em class="nypin">📌</em>':''}</div><small>${got?esc(sname(x)):TT('Не найдено','Not found')}</small></div>`}).join('')}</div>
-<div class="nyfoot">${TT('Нажмите на найденный предмет, чтобы выставить его в витрину профиля (📌). Лимитированные предметы выпадают только из подарков.','Tap a found item to put it on your profile showcase (📌). Limited items drop only from gifts.')}</div>`}
+${facHTML()}<div class="nylimtab"><button class="btn alt" data-n="nylimtab" aria-expanded="${NYLIM_OPEN?'true':'false'}"><span>❄️ ${TT('Новогодняя коллекция','New Year collection')}</span><b>${LIM.filter(x=>x.ny).filter(x=>(S.lim||{})[x.id]>0).length}/${LIM.filter(x=>x.ny).length}</b><i>${NYLIM_OPEN?'⌃':'⌄'}</i></button></div>${NYLIM_OPEN?nyLimHTML():''}
+<h2>${TT('Коллекция предметов из подарков','Gift collection')} · ${have}/${NYIDS.length}</h2><div class="nyc">${NYIDS.map(id=>{const x=STM[id],got=S.nyC[id];return `<div class="nyci ${got?'on':''} t${x.r}" ${got?`data-n="nypin|${id}"`:''}><div class="nycp">${got?sti(x.c,x.r):'<span>?</span>'}${got&&cur.includes('ny:'+id)?'<em class="nypin">📌</em>':''}</div><small>${got?esc(sname(x)):TT('Не найдено','Not found')}</small></div>`}).join('')}</div>
+<div class="nyfoot">${TT('Нажмите на найденный предмет, чтобы выставить его в витрину профиля (📌). Предметы из подарков можно закрепить на витрине.','Tap a found item to put it on your profile showcase (📌). Gift items can be pinned to your showcase.')}</div>`}
 function nyRefresh(){const b=$('#nysb');if(b){const st=b.scrollTop;b.innerHTML=nyHTML();b.scrollTop=st}}
 function openNys(){const o=$('#nys');if(!o)return;nyRefresh();o.classList.remove('out');o.classList.add('on','ent');setTimeout(()=>o.classList.remove('ent'),900);sfx('tab')}
 function closeNys(){const o=$('#nys');if(!o||!o.classList.contains('on')||o.classList.contains('out'))return;const r=$('#nyr');if(r)r.classList.remove('on');o.classList.add('out');setTimeout(()=>o.classList.remove('on','out'),280)}
@@ -2838,6 +2841,7 @@ document.body.insertAdjacentHTML('beforeend',`<div id="nys"><div class="cfgh"><b
 document.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(!t||t.disabled)return;const a=t.dataset.n.split('|'),A=a[0];
   if(A==='nyshop')return openNys();if(A==='nyx')return closeNys();
   if(A==='nygift'||A==='nyagain')return nyOpen(+a[1]);
+  if(A==='nylimtab'){NYLIM_OPEN=!NYLIM_OPEN;nyRefresh();sfx('tab');return}
   if(A==='nyok'){const r=$('#nyr');if(r)r.classList.remove('on');sfx('tab')}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNys()});
@@ -2847,6 +2851,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .chip.sfc{background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold);font-weight:700}
 .nytop{text-align:center;padding:18px 14px}.nysf{font-size:34px;font-weight:800;letter-spacing:.5px}.nysf b{font-weight:800}.nyhint{color:var(--mut);font-size:12px;margin-top:8px;line-height:1.4}
 .nyg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nylimtab{margin:12px 0 16px}.nylimtab .btn{width:100%;margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:13px 15px;border:1px solid color-mix(in srgb,var(--gold) 48%,var(--line));background:linear-gradient(110deg,color-mix(in srgb,var(--gold) 13%,var(--card)),var(--card));}.nylimtab .btn b{margin-left:auto;color:var(--gold);font-variant-numeric:tabular-nums}.nylimtab .btn i{font-style:normal;color:var(--mut);font-size:17px}.nylimcollection{margin:0 0 18px;padding:13px;border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));border-radius:18px;background:color-mix(in srgb,var(--gold) 4%,var(--card))}.nylimhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.nylimhead span{color:var(--gold);font-weight:800;font-variant-numeric:tabular-nums}.nylimgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.nylimcard{min-width:0;padding:10px 8px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;opacity:.62}.nylimcard.owned{opacity:1;border-color:color-mix(in srgb,var(--gold) 55%,var(--line));background:color-mix(in srgb,var(--gold) 9%,var(--bg2))}.nylimicon{width:54px;height:54px;display:flex;align-items:center;justify-content:center}.nylimicon svg{width:100%;height:100%}.nylimcard b{font-size:11px;line-height:1.25;overflow-wrap:anywhere}.nylimcard small{font-size:10px;color:var(--mut)}.nylimcard.owned small{color:var(--gold)}.nylimfoot{font-size:10px;line-height:1.35;color:var(--mut);text-align:center;margin-top:12px}
 .nygc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:14px 10px;margin:0}.nygc small{color:var(--mut);font-size:11px;line-height:1.3}.nygc .btn{width:100%;margin-top:auto}.nygc .btn.dis{opacity:.5}
 .nygi{width:74px;height:74px;filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--g,#fff) 35%,transparent))}.nygi svg{width:100%;height:100%}
 .nyrar{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
