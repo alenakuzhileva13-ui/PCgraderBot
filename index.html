@@ -1069,19 +1069,26 @@ function mineAct(D){
   if(D.rclr){r.g.forEach((v,si)=>{if(v>=0){S.stock.gpu[v]++;r.g[si]=-1}});toast('Видеокарты сняты в склад');afford();save();renderMine();return}
   if(D.rsell){const val=Math.round(RT[r.lv][2]*.5);sheet('Продать «'+RT[r.lv][0]+'» за '+fmt(val)+'? Видеокарты вернутся на склад',[{c:'t4',h:'<span class="g">Продать стойку</span><span class="p">+'+fmt(val)+'</span>',fn:()=>{r.g.forEach(v=>{if(v>=0)S.stock.gpu[v]++});S.farm.racks=S.farm.racks.filter(x=>x!==r);addCoins(val);toast('Продано: стойка +'+fmt(val));save();renderMine()}},{h:'<span class="g">← Отмена</span>',fn:()=>{}}])}}
 /* ===== АНТИ-АВТОКЛИКЕР ===== */
-const GU={ts:[],xy:[],hold:[],dn:new Map(),until:0,strikes:0,last:0};
-function guardBot(){const n=GU.ts.length;if(n<10)return false;const iv=[];for(let i=1;i<n;i++)iv.push(GU.ts[i]-GU.ts[i-1]);
+const GU={ts:[],xy:[],hold:[],dn:new Map(),act:new Map(),cd:0,mf:0,until:0,strikes:0,last:0,fw:0};
+const TAP_CD=160,MAX_FINGERS=2;/* кд между тапами (мс) и макс. число одновременных пальцев */
+window.addEventListener('pointerdown',e=>{const now=e.timeStamp;GU.act.set(e.pointerId,now);if(e.pointerType==='mouse')return;GU.act.forEach((t,id)=>{if(now-t>3000)GU.act.delete(id)});
+  if(GU.act.size>MAX_FINGERS){GU.mf=now+700;if(performance.now()-GU.fw>1500){GU.fw=performance.now();try{toast(TT('Не больше двух пальцев','Two fingers max'),1)}catch(_){}}}},true);
+['pointerup','pointercancel'].forEach(ev=>window.addEventListener(ev,e=>GU.act.delete(e.pointerId),true));
+window.addEventListener('blur',()=>GU.act.clear());
+function guardBot(){const n=GU.ts.length;if(n<20)return false;const iv=[];for(let i=1;i<n;i++)iv.push(GU.ts[i]-GU.ts[i-1]);
   const med=a=>{const q=a.slice().sort((x,y)=>x-y),h=q.length>>1;return q.length%2?q[h]:(q[h-1]+q[h])/2};
   const mean=iv.reduce((a,b)=>a+b,0)/iv.length;if(mean>700)return false;
   const sd=Math.sqrt(iv.reduce((a,b)=>a+(b-mean)*(b-mean),0)/iv.length),cv=sd/mean,m0=med(iv),r=med(iv.map(x=>Math.abs(x-m0)))/m0;
   const still=GU.xy.every(q=>Math.abs(q[0]-GU.xy[0][0])<=1&&Math.abs(q[1]-GU.xy[0][1])<=1);
-  const fastHold=GU.hold.length>=8&&med(GU.hold.slice(-8))<18;
-  return mean<100||fastHold||(n>=12&&m0<120)||(n>=14&&cv<.05&&r<.05)||(n>=10&&still&&cv<.08&&r<.08)}
-function guardLock(){const now=performance.now();if(now-GU.last>600000)GU.strikes=0;GU.strikes++;GU.spam=0;const sec=Math.min(240,45*GU.strikes);GU.until=now+sec*1000;GU.last=GU.until;GU.ts=[];GU.xy=[];GU.hold=[];
+  const fastHold=GU.hold.length>=10&&med(GU.hold.slice(-10))<12;
+  return fastHold||(n>=20&&cv<.03&&r<.03)||(n>=20&&still&&cv<.05&&r<.05)}
+function guardLock(){const now=performance.now();if(now-GU.last>300000)GU.strikes=0;GU.strikes++;GU.spam=0;const sec=Math.min(60,15*GU.strikes);GU.until=now+sec*1000;GU.last=GU.until;GU.ts=[];GU.xy=[];GU.hold=[];
   $('#coin').classList.add('locked');toast('🤖 Обнаружен автокликер. Клики заблокированы на '+sec+' с',1);clearTimeout(GU.tm);GU.tm=setTimeout(guardTick,sec*1000+60);guardTick()}
 function guardTick(){const g=$('#glock'),left=Math.ceil((GU.until-performance.now())/1000);if(left>0){g.textContent='🤖 Автокликер? Подождите '+left+' с';g.classList.add('on')}else{g.classList.remove('on');const c=$('#coin');c.classList.remove('locked');c.classList.remove('deny')}}
 function guardOK(e){if(!e.isTrusted)return false;const now=e.timeStamp;if(GU.until&&performance.now()>=GU.until&&$('#coin').classList.contains('locked'))guardTick();
   if(performance.now()<GU.until){const c=$('#coin');c.classList.remove('deny');void c.offsetWidth;c.classList.add('deny');sfx('deny');return false}
+  if(now<GU.mf)return false;
+  if(now-GU.cd<TAP_CD)return false;GU.cd=now;
   GU.dn.set(e.pointerId,now);GU.ts.push(now);GU.xy.push([e.clientX,e.clientY]);if(GU.ts.length>20){GU.ts.shift();GU.xy.shift()}
   if(guardBot()){guardLock();return false}return true}
 setInterval(()=>{try{guardTick()}catch(e){}},300);
@@ -1168,10 +1175,10 @@ function burst(e){if(GFX==='min')return;const n=GFX==='ultra'?10:GFX==='low'?3:5
 function fxText(e){const f=FXP.pop()||Object.assign(document.createElement('div'),{className:'fx'});f.textContent='+'+power();f.style.left=(e.clientX-14+rnd(30)-15)+'px';f.style.top=(e.clientY-30)+'px';document.body.appendChild(f);
   const an=f.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-64px)',opacity:0}],{duration:780,easing:'ease-out'});an.onfinish=()=>{f.remove();FXP.push(f)}}
 let FLIP=null;
-$('#coin').addEventListener('pointerdown',e=>{if(!guardOK(e))return;const nw=performance.now();if(nw-LASTTAP<330){GU.spam=(GU.spam||0)+1;if(GU.spam>=20)guardLock();return}if(!tap(e))return;GU.spam=Math.max(0,(GU.spam||0)-3);S.taps=(S.taps||0)+1;LASTTAP=nw;sfx('tap');burst(e);
+$('#coin').addEventListener('pointerdown',e=>{if(!guardOK(e))return;const nw=performance.now();if(!tap(e))return;GU.spam=Math.max(0,(GU.spam||0)-3);S.taps=(S.taps||0)+1;LASTTAP=nw;sfx('tap');burst(e);
   if(GFX!=='min'){const sv=e.currentTarget.firstElementChild;let cx=1,cy=1;try{const mt=new DOMMatrix(getComputedStyle(sv).transform);cx=mt.a||1;cy=mt.d||1}catch(_){}
     if(FLIP)FLIP.cancel();
-    FLIP=sv.animate([{transform:`scale(${cx},${cy})`,easing:'cubic-bezier(.4,0,.3,1)'},{transform:'scale(.62,.97)',offset:.38,easing:'cubic-bezier(.3,0,.2,1)'},{transform:'scale(1.025,1.01)',offset:.78,easing:'ease-out'},{transform:'scale(1,1)'}],{duration:440})}
+    FLIP=sv.animate([{transform:`scale(${cx},${cy})`,easing:'cubic-bezier(.4,0,.3,1)'},{transform:'scale(.62,.97)',offset:.32,easing:'cubic-bezier(.3,0,.2,1)'},{transform:'scale(1.02,1.01)',offset:.7,easing:'ease-out'},{transform:'scale(1,1)'}],{duration:230})}
   fxText(e);addCoins(power());nyTapSf(e);
 });
 /* sheet */
