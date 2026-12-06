@@ -2570,12 +2570,12 @@ LIM.push(
  {id:'nypolarps',ny:1,n:'PS5 Slim Polar Night Edition',ic:'cons',pr:3100000,w:.8},
  {id:'nyswitchaurora',ny:1,n:'Nintendo Switch OLED Northern Lights',ic:'hand',pr:2700000,w:.9},
  {id:'nytrinitron',ny:1,n:'Sony Trinitron Winter Glow',ic:'monitor',pr:2200000,w:1});
-window.PCG_LIM=LIM;window.PCG_limName=limName;
 const LS=[
  {e:'🧑‍🎤',n:'Коллекционер Игорь',v:1},{e:'🏛️',n:'Антиквариат-Тех',v:1},{e:'👨‍🦳',n:'Дядя Миша',v:0},{e:'👩‍🎨',n:'Ксюша Retro',v:0},
  {e:'🧙',n:'Хранитель Раритетов',v:1},{e:'🕶️',n:'Серёга Перекуп',v:0},{e:'🧑‍🚀',n:'Космо-Лот',v:1},{e:'🦊',n:'Лис Retro',v:0},
  {e:'🎩',n:'Мистер Лимит',v:1},{e:'👩‍💼',n:'Ольга, музей техники',v:1},{e:'🐲',n:'DragonShop',v:0},{e:'🧑‍🔬',n:'Лаборатория Ретро',v:1}];
 const limName=it=>TT(it.n,it.en||it.n);
+window.PCG_LIM=LIM;window.PCG_limName=limName;
 const LRNG=[.8,1.2];
 function limFix(x){const R=Math.random,now=Date.now();
   if(x.si==null)x.si=Math.floor(R()*LS.length);
