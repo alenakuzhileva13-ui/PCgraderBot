@@ -1298,9 +1298,13 @@ function sellTo(o,x){let SATR=null;
   S.sold=(S.sold||0)+1;addCoins(x.v);let tt=TT('Продано: +'+fmt(x.v)+' PC COIN','Sold: +'+fmt(x.v)+' PC COIN');if(SATR!=null){rpUpd('pc',SATR);const f=satFace(SATR);tt+=TT(' · клиент ',' · customer ')+f[0]+' '+Math.round(SATR*100)+'%'}if(o.santa){S.sf=(S.sf||0)+o.sf;nySf();ntf({k:'win',e:'🎅',t:TT('Дед Мороз доволен!','Santa is delighted!'),x:'+'+fmt(x.v)+' PC COIN · +'+o.sf+' ❄️',sub:TT('Снежинки можно обменять на подарки','Trade snowflakes for gifts'),ttl:5600,go:()=>openNys()});sfx('win')}else toast(tt);save();
   setTimeout(()=>{S.offers=S.offers.filter(z=>z.id!==o.id);if(tab==='sell')renderSell();save()},350)}
 const NAMES=['click','con','upg','inv','sell'];
+function placeInd(){const i=document.getElementById('ind');if(!i)return;const side=document.body.classList.contains('ui-left')||document.body.classList.contains('ui-right');const b=document.querySelector('nav button[data-tab="'+tab+'"]');
+  if(side&&b&&b.offsetHeight){i.style.setProperty('height',b.offsetHeight+'px','important');i.style.transform='translateY('+b.offsetTop+'px)'}
+  else{i.style.removeProperty('height');i.style.transform='translateX('+Math.max(0,NAMES.indexOf(tab))*100+'%)'}}
+window.addEventListener('resize',()=>{try{placeInd()}catch(e){}});window.addEventListener('load',()=>{try{placeInd()}catch(e){}});
 function go(n){if(S.mine&&n==='sell')n='con';if(n!==tab)sfx('tab');tab=n;$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+n));
   $$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===n));
-  $('#ind').style.transform=(document.body.classList.contains('ui-left')||document.body.classList.contains('ui-right'))?'translateY('+NAMES.indexOf(n)*100+'%)':'translateX('+NAMES.indexOf(n)*100+'%)';
+  placeInd();
   ({con:renderCon,upg:renderUpg,inv:renderInv,sell:renderSell})[n]?.();afford()}
 /* constructor */
 function renderCon(){if(S.mine)return renderMine();if(S.mode==='st')return stShopHTML();if(S.mode!=='pc')return renderShop();
@@ -1374,7 +1378,7 @@ function sellG(o,x){if(x.kit){const ki=S.kits.findIndex(k=>k.id===x.kit);if(ki<0
   const card=$('[data-offer="'+o.id+'"]');card&&card.classList.add('sold');S.sold=(S.sold||0)+1;addCoins(x.v);toast('Продано: +'+fmt(x.v)+' PC COIN');save();
   setTimeout(()=>{S.og=S.og.filter(z=>z.id!==o.id);if(tab==='sell')renderGSell();save()},350)}
 let NAVINIT=0;
-function navSell(){const nv=$('nav');if(!nv)return;const on=!!S.mine,first=!NAVINIT;NAVINIT=1;if(first)nv.classList.add('nt');nv.classList.toggle('nosell',on);nv.style.setProperty('--nc',on?5:6);const b=nv.querySelector('[data-tab=sell]');if(b)b.disabled=on;if(first){void nv.offsetWidth;nv.classList.remove('nt')}}
+function navSell(){const nv=$('nav');if(!nv)return;const on=!!S.mine,first=!NAVINIT;NAVINIT=1;if(first)nv.classList.add('nt');nv.classList.toggle('nosell',on);nv.style.setProperty('--nc',on?5:6);try{placeInd()}catch(e){}const b=nv.querySelector('[data-tab=sell]');if(b)b.disabled=on;if(first){void nv.offsetWidth;nv.classList.remove('nt')}}
 function setMode(){if(S.mode!=='st')ST_AUTO_OPENED=false;$$('.modes button').forEach(b=>b.classList.toggle('on',b.dataset.mode===(S.mine?'mine':S.mode)));const pc=S.mode==='pc';
   $('[data-tab=con]').innerHTML=S.mine?'<span>⛏️</span>Ферма':S.mode==='pc'?'<span>🛠️</span>Конструктор':'<span>🛍️</span>'+TT('Магазин','Shop');navSell();if(S.mine&&tab==='sell')tab='con';go(tab);save()}
 /* delivery */
@@ -1424,7 +1428,7 @@ const gfxHTML=()=>`<div class="seg g4">${GFXS.map(x=>`<button data-gfx="${x[0]}"
 const volHTML=()=>`<div style="display:flex;justify-content:space-between;margin:2px 0 4px;font-size:13px"><span>🎵 ${TT('Громкость музыки','Music volume')}</span><b id="mvolv">${Math.round(MVOL*100)}%</b></div><input type="range" id="mvol" min="0" max="100" step="5" value="${Math.round(MVOL*100)}" style="margin-bottom:14px">`;
 document.addEventListener('input',e=>{if(e.target.id==='rootCoinAmount'){e.target.value=e.target.value.replace(/[^0-9]/g,'')}if(e.target.id==='mvol'){setMVol(+e.target.value);const v=$('#mvolv');if(v)v.textContent=Math.round(MVOL*100)+'%'}});
 let UI_LAYOUT=(()=>{try{return localStorage.getItem('pcg_ui_layout')||'bottom'}catch(e){return 'bottom'}})();
-function applyUILayout(){document.body.classList.remove('ui-top','ui-left','ui-right');if(UI_LAYOUT!=='bottom')document.body.classList.add('ui-'+UI_LAYOUT);}
+function applyUILayout(){document.body.classList.remove('ui-top','ui-left','ui-right');if(UI_LAYOUT!=='bottom')document.body.classList.add('ui-'+UI_LAYOUT);try{placeInd()}catch(e){}}
 applyUILayout();
 document.head.insertAdjacentHTML('beforeend',`<style id="pcg-layout-root-fix">
 /* Stable side layouts: header, mode bar and delivery occupy full-width rows; nav and content share the last row. */
