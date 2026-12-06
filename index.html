@@ -2568,6 +2568,10 @@ LIM.push(
  {id:'nyrogmb',ny:1,n:'ASUS ROG Strix Christmas Edition',ic:'mb',pr:3400000,w:.8},
  {id:'nyice_ram',ny:1,n:'Corsair Dominator Ice Garland 128GB',ic:'ram',pr:2900000,w:.9},
  {id:'nytrinitron',ny:1,n:'Sony Trinitron Winter Glow',ic:'monitor',pr:2200000,w:1});
+LIM.push(
+ {id:'nyaurora_gpu',ny:1,n:'RTX 5090 Aurora Borealis Edition',en:'RTX 5090 Aurora Borealis Edition',ic:'gpu',pr:8900000,w:.35},
+ {id:'nycrystal_phone',ny:1,n:'iPhone 17 Pro Crystal Snow Edition',en:'iPhone 17 Pro Crystal Snow Edition',ic:'phone',pr:6800000,w:.45},
+ {id:'nywinter_console',ny:1,n:'PlayStation 5 Winter Crown Edition',en:'PlayStation 5 Winter Crown Edition',ic:'cons',pr:7600000,w:.4});
 const LS=[
  {e:'🧑‍🎤',n:'Коллекционер Игорь',v:1},{e:'🏛️',n:'Антиквариат-Тех',v:1},{e:'👨‍🦳',n:'Дядя Миша',v:0},{e:'👩‍🎨',n:'Ксюша Retro',v:0},
  {e:'🧙',n:'Хранитель Раритетов',v:1},{e:'🕶️',n:'Серёга Перекуп',v:0},{e:'🧑‍🚀',n:'Космо-Лот',v:1},{e:'🦊',n:'Лис Retro',v:0},
@@ -2956,7 +2960,7 @@ function facRemove(slot){const x=S.fac[slot];if(!x)return;S.stock[x.k][x.i]++;S.
 function facQ(){const all=[];PC_CATS.forEach(c=>c.it.forEach(x=>all.push(x[1])));all.sort((p,q)=>p-q);
   const pct=x=>{const v=CAT[x.k].it[x.i][1];let n=0;for(const z of all)if(z<=v)n++;return n/all.length};
   return S.fac.reduce((a,x)=>a+pct(x),0)/3}
-function facPickLim(q){const L=(window.PCG_LIM||[]).slice().sort((a,b)=>a.pr-b.pr),n=L.length;
+function facPickLim(q){/* Новогодняя фабрика выдаёт только предметы новогодней коллекции */const L=(window.PCG_LIM||[]).filter(it=>it&&it.ny).slice().sort((a,b)=>a.pr-b.pr),n=L.length;
   const ws=L.map((it,r)=>(it.w||1)*Math.exp(-Math.pow(((r/(n-1))-q)/.2,2)/2)+.01);let x=Math.random()*ws.reduce((a,b)=>a+b,0);
   for(let i=0;i<n;i++){x-=ws[i];if(x<=0)return L[i]}return L[n-1]}
 function facGo(){
@@ -2980,10 +2984,10 @@ function facGo(){
       try{
         const en=LANG==='en',rarity=(RARN&&RARN.L)?RARN.L[en?1:0]:(en?'Limited':'Лимитка');
         const itemName=typeof limName==='function'?limName(it):(it.n||'Limited item');
-        resultBox.innerHTML=`<div class="nyrb rev"><div class="nyrglow" style="--c:var(--tL)"></div><div class="nyrit tL">${ic(it.ic||'periph','L')}</div><div class="nyrn">${esc(itemName)}</div><span class="nyrar" style="--c:var(--tL)">${rarity}</span><div class="nyrk">⭐ ${TT('Лимитированный предмет · добавлен в коллекцию Авито, выставить можно только на витрине','Limited item · added to your Avito collection, showcase only')}</div><div class="nyra"><button class="btn" data-n="nyok">${TT('Забрать','Take it')}</button></div></div>`;
+        resultBox.innerHTML=`<div class="nyrb rev"><div class="nyrglow" style="--c:var(--tL)"></div><div class="nyrit tL">${ic(it.ic||'periph','L')}</div><div class="nyrn">${esc(itemName)}</div><span class="nyrar" style="--c:var(--tL)">${rarity}</span><div class="nyrk">⭐ ${TT('Новогодняя лимитка · добавлена в Новогоднюю коллекцию','New Year limited item · added to your New Year collection')}</div><div class="nyra"><button class="btn" data-n="nyok">${TT('Забрать','Take it')}</button></div></div>`;
       }catch(err){
         console.error('Factory result render failed:',err);
-        resultBox.innerHTML=`<div class="nyrb rev"><div class="nyrg">⭐</div><div class="nyrn">${esc(it.n||'Лимитированный предмет')}</div><div class="nyrk">${TT('Предмет добавлен в коллекцию Авито','Item added to your Avito collection')}</div><div class="nyra"><button class="btn" data-n="nyok">${TT('Забрать','Take it')}</button></div></div>`;
+        resultBox.innerHTML=`<div class="nyrb rev"><div class="nyrg">⭐</div><div class="nyrn">${esc(it.n||'Лимитированный предмет')}</div><div class="nyrk">${TT('Предмет добавлен в Новогоднюю коллекцию','Item added to your New Year collection')}</div><div class="nyra"><button class="btn" data-n="nyok">${TT('Забрать','Take it')}</button></div></div>`;
       }
     }
     try{sfx(won?'win':'bad')}catch(e){}
