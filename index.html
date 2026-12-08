@@ -1325,31 +1325,29 @@ function renderCon(){if(S.mine)return renderMine();if(S.mode==='st')return stSho
 }
 /* ===================== ИНТЕРАКТИВНАЯ СБОРКА ПК ===================== */
 /* Детали ставятся на схему: тап по сокету/слоту → выбор со склада → анимация посадки → болты (зажать) → кабели → включение.
-   Риски: статика (долгая сборка), перекрутили болт, нет термопасты, болты не закручены, слабый БП. Сгоревшая деталь пропадает со склада. */
-var BS={parts:{},paste:false,cab:{},zero:0,busy:false,pow:null,nw:null};
+   Риски: ошибки совместимости, перекрученный/незатянутый крепёж и отсутствие термопасты. Вероятности поломок снижены. */
+var BS={parts:{},paste:false,cab:{},busy:false,pow:null,nw:null};
 var BS_H=null,BS_RT=0;
 const BS_SC={mb:[[36,34],[172,34],[36,238],[172,238]],cool:[[50,60],[114,60],[50,124],[114,124]],gpu:[[18,176],[18,208]],ssd:[[114,158]],psu:[[34,352],[214,352],[34,396],[214,396]]};
 const BS_CEN={case:[124,215],mb:[104,134],cpu:[82,92],cool:[82,92],ram:[152,95],gpu:[104,197],ssd:[72,158],psu:[124,373],fan:[217,95],monitor:[302,53],hdd:[217,198],wifi:[200,-6],rgb:[10,180],ups:[302,323]};
 const BS_DEP={mb:['case'],cpu:['mb'],cool:['cpu'],ram:['mb'],gpu:['mb'],ssd:['mb'],psu:['case'],fan:['case'],hdd:['case'],rgb:['case'],wifi:['mb'],ups:[],monitor:[],case:[]};
 const BS_CASC={case:['mb','psu','fan','hdd','rgb','cpu','cool','ram','gpu','ssd','wifi'],mb:['cpu','cool','ram','gpu','ssd','wifi'],cpu:['cool']};
-const BS_CHIP={mb:1,cpu:1,ram:1,gpu:1,ssd:1,wifi:1};
 const BS_ORDER=['case','mb','cpu','cool','ram','gpu','ssd','psu','fan','monitor'];
 const BS_CAB={atx:{p:'M204 338C214 280 200 200 179 140',r:[174,96,10,44],h:[168,90,26,56],n:'24-pin',c:'#f5c542'},
   cpu:{p:'M38 338C8 320 8 70 56 34',r:[58,30,32,9],h:[52,22,44,20],n:'CPU 8-pin',c:'#3bd3ff'},
   gpu:{p:'M140 338C140 300 156 290 156 250L156 172',r:[142,165,26,7],h:[138,158,36,20],n:'GPU 8-pin',c:'#ff718c'}};
 const bsVib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
-const bsEsd=()=>BS.zero?Math.min(100,(Date.now()-BS.zero)/1000*1.5):0;
-function bsReset(){BS={parts:{},paste:false,cab:{},zero:0,busy:false,pow:null,nw:null};BS_H=null}
+function bsReset(){BS={parts:{},paste:false,cab:{},busy:false,pow:null,nw:null};BS_H=null}
 function bsNeedScr(k){return (BS_SC[k]||[]).length}
 function bsSync(){
   Object.keys(BS.parts).forEach(k=>{if(S.slots[k]==null)delete BS.parts[k]});
   Object.keys(S.slots).forEach(k=>{if(S.slots[k]==null||!CAT[k])return;
-    if(!BS.parts[k]){BS.parts[k]={sc:(BS_SC[k]||[]).map(()=>0)};if(k==='cool')BS.paste=true}});
+    if(!BS.parts[k])BS.parts[k]={sc:(BS_SC[k]||[]).map(()=>0)}});
   if(S.slots.cpu==null)BS.paste=false;
   if(S.slots.psu==null||S.slots.mb==null)BS.cab={};
   if(S.slots.gpu==null)delete BS.cab.gpu;
   if(S.slots.cpu==null)delete BS.cab.cpu;
-  if(!Object.keys(S.slots).some(k=>S.slots[k]!=null))BS.zero=0}
+  if(!Object.keys(S.slots).some(k=>S.slots[k]!=null))BS.paste=false}
 function bsRemove(k){[k].concat(BS_CASC[k]||[]).forEach(x=>{delete S.slots[x];delete BS.parts[x]});bsSync()}
 function bsPhys(k,i){const T=toT(CATS.map(c=>S.slots[c.k]));T[k]=i;return compat(T).filter(x=>(x.a===k||x.b===k)&&x.a!=='psu')[0]||null}
 function bsRefresh(){const el=document.getElementById('bscard');if(!el||S.mode!=='pc'||S.mine)return;bsSync();el.outerHTML=bsHTML()}
@@ -1365,6 +1363,7 @@ function bsPick(k){
   if(BS.busy)return;
   const has=S.slots[k]!=null,dep=(BS_DEP[k]||[]).find(d=>S.slots[d]==null);
   if(dep&&!has)return bsDeny(k,TT('Сначала установите: ','Install first: ')+CAT[dep].n.toLowerCase());
+  if(k==='cool'&&!BS.paste&&!has)return bsDeny(k,TT('Сначала нанесите термопасту на процессор','Apply thermal paste to the CPU first'));
   const items=[];
   ORD(S.stock[k].length,i=>CAT[k].it[i][1]).forEach(i=>{const n=S.stock[k][i];if(n<=0)return;const ph=bsPhys(k,i),on=S.slots[k]===i;
     items.push({c:'t'+i,h:`${ic(k,i)}<span class="g">${nm(k,i)}<small style="display:block;color:var(--mut)">${spec(k,i)}</small></span>${ph?'<span style="color:var(--red);font-weight:700">⛔ '+TT('не подходит','won’t fit')+'</span>':on?'<span style="color:var(--grn);font-weight:700">✓</span>':''}<span>×${n}</span>`,fn:()=>bsPlace(k,i)})});
@@ -1376,21 +1375,9 @@ function bsPick(k){
 function bsPlace(k,i){
   if(BS.busy||S.slots[k]===i)return;
   const ph=bsPhys(k,i);if(ph)return bsDeny(k,ph.t);
-  if(!BS.zero)BS.zero=Date.now();
-  const e=bsEsd();
-  if(BS_CHIP[k]&&e>55&&Math.random()<(e-55)/45*.85)return bsFry(k,i);
   S.slots[k]=i;BS.parts[k]={sc:(BS_SC[k]||[]).map(()=>0)};
   if(k==='cpu')BS.paste=false;
   bsSync();BS.nw=k;sfx('bsClick');bsVib(15);save();bsRefresh()}
-function bsFry(k,i){
-  const name=nm(k,i);S.stock[k][i]--;if(S.slots[k]===i)bsRemove(k);
-  BS.busy=true;sfx('bsZap');bsVib([80,40,80]);save();renderCon();bsFx(k,'zap');
-  toast('⚡ '+TT('Статика пробила деталь: ','Static killed the part: ')+name,1);
-  setTimeout(()=>{BS.busy=false},900)}
-function bsBurn(k,why){
-  const i=S.slots[k];if(i==null)return '';const name=nm(k,i);S.stock[k][i]--;bsRemove(k);return name}
-function bsGround(){
-  if(BS.busy||!BS.zero)return;BS.zero=Date.now();sfx('bsTight');bsVib(20);toast('🤚 '+TT('Статика снята','Static discharged'));bsRefresh();bsFx('case','ok')}
 function bsPaste(){
   if(BS.busy||S.slots.cpu==null||S.slots.cool!=null||BS.paste)return;
   BS.paste=true;BS.nw='paste';sfx('bsClick');bsVib(15);bsRefresh()}
@@ -1414,7 +1401,7 @@ function bsScrewTick(t){
 function bsStrip(h){
   BS_H=null;const k=h.k,pt=BS.parts[k];sfx('bad');bsVib([60,40,60]);
   if(pt)pt.sc[h.ix]=-1;
-  if((k==='mb'||k==='gpu'||k==='ssd')&&Math.random()<.6){
+  if((k==='mb'||k==='gpu'||k==='ssd')&&Math.random()<.08){
     const name=bsBurn(k);BS.busy=true;save();renderCon();bsFx(k,'burn');sfx('bsBurn');
     toast('💥 '+TT('Перекрутили болт, текстолит треснул: ','Over-tightened, the PCB cracked: ')+name,1);setTimeout(()=>{BS.busy=false},1200);return}
   toast(TT('Перекрутили! Резьба сорвана, болт не держит','Over-tightened! The thread is stripped'),1);bsRefresh()}
@@ -1433,9 +1420,9 @@ function bsPower(){
     if(miss.length){BS.pow='fail';bsRefresh();toast(TT('Не включается: подключите питание ','No power: connect ')+miss.map(c=>BS_CAB[c].n).join(', '),1);
       setTimeout(()=>{BS.busy=false;BS.pow=null;bsRefresh()},1100);return}
     const loose=k=>(BS.parts[k]?BS.parts[k].sc:[]).filter(v=>v<1).length,R=[];
-    if(iss.some(x=>x.a==='psu'))R.push(['psu',1]);
-    let pc=BS.paste?0:.9;const lc=loose('cool');if(lc)pc=1-(1-pc)*(1-Math.min(1,.25*lc));if(pc>0)R.push(['cpu',pc]);
-    const lm=loose('mb');if(lm)R.push(['mb',Math.min(1,.2*lm)]);
+    if(iss.some(x=>x.a==='psu'))R.push(['psu',.12]);
+    let pc=BS.paste?0:.12;const lc=loose('cool');if(lc)pc=1-(1-pc)*(1-Math.min(.25,.06*lc));if(pc>0)R.push(['cpu',pc]);
+    const lm=loose('mb');if(lm)R.push(['mb',Math.min(.15,.04*lm)]);
     const hit=R.filter(r=>Math.random()<r[1]).map(r=>r[0]);
     if(hit.length){
       const names=hit.map(k=>bsBurn(k)).filter(Boolean);BS.pow='fail';save();renderCon();hit.forEach(k=>bsFx(k,'burn'));sfx('bsBurn');bsVib([120,60,120,60,200]);
@@ -1446,10 +1433,6 @@ function bsPower(){
       const sl=CATS.map(c=>S.slots[c.k]??-1);
       CATS.forEach((c,i)=>{if(sl[i]>=0)S.stock[c.k][sl[i]]--});
       S.pcs.push({id:S.nid++,t:sl});S.slots={};bsReset();toast('Компьютер собран!');renderCon();save()},1500)},1500)}
-/* статика: живая полоска */
-setInterval(()=>{try{const el=document.querySelector('[data-bsesd]');if(!el)return;const v=bsEsd();
-  el.firstElementChild.nextElementSibling.firstElementChild.style.width=v+'%';el.lastElementChild.textContent=Math.round(v)+'%';
-  el.classList.toggle('hot',v>55);el.classList.toggle('mid',v>30&&v<=55)}catch(e){}},300);
 SFX.bsClick=()=>at(t=>{nz(t,.05,.09,2200,900,3);TN(160,t,.08,'square',.04);TN(320,t+.03,.05,'triangle',.03)});
 SFX.bsRatchet=()=>at(t=>{nz(t,.02,.05,3800,2200,4);TN(1000+Math.random()*250,t,.02,'square',.012)});
 SFX.bsTight=()=>at(t=>{TN(660,t,.05,'triangle',.05);TN(990,t+.05,.1,'triangle',.05)});
@@ -1506,19 +1489,19 @@ function bsScene(nw){
   /* нажимаемые зоны: сзади вперёд */
   s+=hit('case',6,6,236,418);
   s+=hit('mb',20,24,168,220);
-  s+=hit('ram',128,36,40,120);
-  s+=hit('ssd',30,146,86,24);
-  s+=hit('cpu',54,64,56,56);
+  s+=hit('ram',120,30,58,132);
+  s+=hit('ssd',24,138,104,42);
+  if(has('cpu')&&!BS.paste&&!has('cool'))s+=`<rect class="bsh bspastezone" data-bs="paste" x="48" y="58" width="68" height="68" rx="8"/>`;else s+=hit('cpu',48,58,68,68);
   if(has('cool'))s+=`<circle class="bsh" data-bs="pick:cool" cx="82" cy="92" r="38"/>`;else if(has('cpu'))s+=`<circle class="bshr" data-bs="pick:cool" cx="82" cy="92" r="42" fill="none" stroke="transparent" stroke-width="16"/>`;
-  s+=hit('gpu',24,168,160,58);
-  s+=hit('fan',196,40,44,118);
-  if(has('hdd'))s+=hit('hdd',196,168,42,60);
+  s+=hit('gpu',18,160,174,76);
+  s+=hit('fan',188,32,60,136);
+  if(has('hdd'))s+=hit('hdd',188,160,60,76);
   s+=hit('psu',20,338,208,70);
   s+=hit('monitor',248,14,108,100);
-  if(has('psu')&&has('mb'))Object.keys(BS_CAB).forEach(id=>{if(id==='gpu'&&!has('gpu'))return;if(id==='cpu'&&!has('cpu'))return;if(BS.cab[id])return;const h=BS_CAB[id].h;s+=`<rect class="bsh cab" data-bs="cab:${id}" x="${h[0]}" y="${h[1]}" width="${h[2]}" height="${h[3]}" rx="5"/>`});
+  if(has('psu')&&has('mb'))Object.keys(BS_CAB).forEach(id=>{if(id==='gpu'&&!has('gpu'))return;if(id==='cpu'&&!has('cpu'))return;if(BS.cab[id])return;const h=BS_CAB[id].h;s+=`<rect class="bsh cab" data-bs="cab:${id}" x="${h[0]}" y="${h[1]}" width="${h[2]+18}" height="${h[3]+18}" rx="8"/>`});
   /* болты поверх всего */
   ['mb','cool','gpu','ssd','psu'].forEach(k=>{if(!has(k)||!BS.parts[k])return;s+=BS_SC[k].map((p,ix)=>{const v=BS.parts[k].sc[ix],bad=v<0,tight=v>=1,pr=bad?0:Math.max(0,v);
-    return `<g class="bss${bad?' x':tight?' t':pr>0?' l':''}" data-scr="${k}:${ix}" transform="translate(${p[0]} ${p[1]})"><circle class="bsw" r="13"/><circle class="bsr0" r="9"/><circle class="bsr" r="9" pathLength="100" stroke-dasharray="${pr*100} 100" transform="rotate(-90)"/><g class="bsrot" style="transform:rotate(${pr*540}deg)"><circle class="bshd" r="5.6"/><path class="bssl" d="M-3.4 0H3.4M0 -3.4V3.4"/></g></g>`}).join('')});
+    return `<g class="bss${bad?' x':tight?' t':pr>0?' l':''}" data-scr="${k}:${ix}" transform="translate(${p[0]} ${p[1]})"><circle class="bsw" r="18"/><circle class="bsr0" r="9"/><circle class="bsr" r="9" pathLength="100" stroke-dasharray="${pr*100} 100" transform="rotate(-90)"/><g class="bsrot" style="transform:rotate(${pr*540}deg)"><circle class="bshd" r="5.6"/><path class="bssl" d="M-3.4 0H3.4M0 -3.4V3.4"/></g></g>`}).join('')});
   return `<svg class="bsvg" viewBox="0 -18 360 446" role="img" aria-label="${TT('Сборка ПК','PC build')}">${s}</svg>`}
 function bsHTML(){
   const nw=BS.nw;BS.nw=null;
@@ -1527,38 +1510,32 @@ function bsHTML(){
   const next=BS_ORDER.find(k=>S.slots[k]==null);
   const hint=BS.busy?(BS.pow==='boot'?TT('Запуск… POST','Booting… POST'):TT('Подождите…','Please wait…')):next?TT('Далее: ','Next: ')+CAT[next].n.toLowerCase():!['atx','cpu','gpu'].every(c=>BS.cab[c])?TT('Подключите кабели питания к плате и видеокарте','Plug the power cables into the board and GPU'):TT('Всё собрано. Проверьте болты и включайте!','All set. Check the screws and power on!');
   const sl=CATS.map(c=>S.slots[c.k]??-1),opt=PC_CATS.filter(c=>c.opt);
-  const e=bsEsd();
   return `<div class="card bsc" id="bscard">
-  <div class="bstop"><div class="bsprog"><div class="pbar"><i style="width:${done/req.length*100}%"></i></div><small>${TT('Установлено','Installed')} ${done} ${TT('из','of')} ${req.length}</small></div>
-  <div class="bsesd${e>55?' hot':e>30?' mid':''}" data-bsesd title="${TT('Статическое электричество копится, пока вы возитесь. Выше 55% можно убить плату, процессор, память, видеокарту и SSD. Заземлитесь!','Static builds up while you work. Above 55% you can kill the board, CPU, RAM, GPU or SSD. Ground yourself!')}"><b>⚡</b><div class="bsbar"><i style="width:${e}%"></i></div><span>${Math.round(e)}%</span></div></div>
+  <div class="bstop"><div class="bsprog"><div class="pbar"><i style="width:${done/req.length*100}%"></i></div><small>${TT('Установлено','Installed')} ${done} ${TT('из','of')} ${req.length}</small></div></div>
   <div class="bsstage">${bsScene(nw)}</div>
   <div class="bshint">${hint}</div>
-  <div class="bstools"><button class="btn alt sm" data-bs="paste" ${S.slots.cpu!=null&&S.slots.cool==null&&!BS.paste&&!BS.busy?'':'disabled'}>🧴 ${TT('Термопаста','Thermal paste')}${BS.paste?' ✓':''}</button><button class="btn alt sm" data-bs="ground" ${BS.zero&&!BS.busy?'':'disabled'}>🤚 ${TT('Заземлиться','Ground')}</button></div>
-  ${iss.map(x=>`<div class="warn">⚠ ${x.t}${TT('. При включении блок питания сгорит','. The PSU will burn out on power-up')}</div>`).join('')}
+  <div class="bstools"><span class="pastehint">${BS.paste?('🧴 '+TT('Термопаста нанесена','Thermal paste applied')):S.slots.cpu!=null&&S.slots.cool==null?('🧴 '+TT('Нажмите на процессор, чтобы нанести термопасту','Tap the CPU to apply thermal paste')):TT('Термопаста наносится прямо на процессор','Thermal paste is applied directly to the CPU')}</span></div>
+  ${iss.map(x=>`<div class="warn">⚠ ${x.t}${TT('. При включении есть небольшой риск поломки блока питания','. There is a small risk of PSU failure on power-up')}</div>`).join('')}
   <div class="slots bsopt">${opt.map(c=>{const s=S.slots[c.k];return `<button class="slot ${s!=null?'f t'+s:''}" data-bs="pick:${c.k}">${ic(c.k,s??0)}<div><small>${c.n}</small><b>${s!=null?nm(c.k,s):TT('Добавить','Add')}</b></div></button>`}).join('')}</div>
   <div class="build"><small>${ready?CLS[pcCls(sl)]+' '+TT('ПК · оценка ','PC · value ')+m(pcVal(sl))+(bal(sl)?'<br>'+TT('Баланс деталей: +15%','Balanced parts: +15%'):'<br>'+TT('Класс деталей сильно разный: без бонуса','Parts differ a lot: no bonus')):TT('Соберите все основные детали. Дополнительное — по желанию, оно повышает цену.','Install all main parts. Extras are optional and raise the value.')}</small><button class="btn" data-bs="power" ${ready?'':'disabled'}>⚡ ${TT('Включить','Power on')}</button></div>
   <details class="bshow" data-d="bshow" ${OP.has('bshow')?'open':''}><summary>ℹ️ ${TT('Как собирать и что может сгореть','How to build and what can burn')}</summary><ul>
   <li>${TT('Нажмите на слот на схеме и выберите деталь со склада. Деталь, которая не влезает, схема не примет.','Tap a slot on the diagram and pick a part from stock. Parts that don’t fit are refused.')}</li>
   <li>🔩 ${TT('Болты нужно зажать пальцем: кольцо заполнится и болт станет зелёным. Отпустили рано — болт шатается. Держите дольше — сорвёте резьбу и можете треснуть плату.','Hold a screw: the ring fills and it turns green. Release early and it stays loose. Hold too long and you strip it, maybe cracking the board.')}</li>
-  <li>🧴 ${TT('Термопасту наносят на процессор до установки кулера. Без неё процессор сгорит при запуске.','Apply thermal paste to the CPU before mounting the cooler. Without it the CPU burns at boot.')}</li>
+  <li>🧴 ${TT('Нажмите прямо на процессор, чтобы нанести термопасту. После этого можно устанавливать кулер.','Tap directly on the CPU to apply thermal paste. Then you can install the cooler.')}</li>
   <li>🔌 ${TT('Подключите три кабеля питания от блока: 24-pin, CPU и видеокарта.','Plug three power cables from the PSU: 24-pin, CPU and GPU.')}</li>
-  <li>⚡ ${TT('Чем дольше сборка, тем больше статики. Выше 55% можно убить плату, процессор, память, видеокарту и SSD. Кнопка «Заземлиться» сбрасывает заряд.','The longer you take, the more static builds up. Above 55% you can kill the board, CPU, RAM, GPU or SSD. “Ground” resets it.')}</li>
   <li>🔥 ${TT('Слабый блок питания и незатянутые болты платы или кулера тоже ведут к поломке. Сгоревшая деталь пропадает со склада.','A weak PSU and loose board or cooler screws also cause failures. A burned part is gone from your stock.')}</li></ul></details></div>`}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-bs]');if(!t)return;const a=t.dataset.bs.split(':'),c=a[0];
-  if(c==='pick')bsPick(a[1]);else if(c==='cab')bsCable(a[1]);else if(c==='paste')bsPaste();else if(c==='ground')bsGround();else if(c==='power')bsPower()});
+  if(c==='pick')bsPick(a[1]);else if(c==='cab')bsCable(a[1]);else if(c==='paste')bsPaste();else if(c==='power')bsPower()});
 document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('[data-scr]');if(!t)return;e.preventDefault();bsScrewDown(t,e)});
 window.addEventListener('pointerup',bsScrewUp);window.addEventListener('pointercancel',bsScrewUp);window.addEventListener('blur',bsScrewUp);
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.bsvg'))e.preventDefault()});
 document.head.insertAdjacentHTML('beforeend',`<style id="bs-css">
 .bsc{padding:12px}
 .bstop{display:flex;gap:10px;align-items:center;margin-bottom:8px}.bsprog{flex:1;min-width:0}.bsprog .pbar{margin:0 0 3px}.bsprog small{color:var(--mut);font-size:11px}
-.bsesd{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--grn);flex:none;width:44%}.bsesd b{font-size:14px}.bsesd span{width:30px;text-align:right}
-.bsbar{flex:1;height:8px;border-radius:9px;background:var(--bg2);overflow:hidden;border:1px solid var(--line)}.bsbar i{display:block;height:100%;width:0;background:currentColor;border-radius:9px;transition:width .3s linear}
-.bsesd.mid{color:var(--gold2)}.bsesd.hot{color:var(--red);animation:pls .7s ease-in-out infinite}
 .bsstage{background:linear-gradient(180deg,var(--bg2),var(--bg));border:1px solid var(--line);border-radius:14px;padding:6px 4px 2px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .bsvg{width:100%;max-width:400px;display:block;margin:0 auto;overflow:visible}
 .bsc.bsshake{animation:bsshk .5s}@keyframes bsshk{20%{transform:translate(-5px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-4px,1px)}80%{transform:translate(3px,-1px)}}
-.bsh,.bshr{fill:transparent;cursor:pointer}.bshr{pointer-events:stroke}.bsh.cab{fill:#ffffff01}
+.bsh,.bshr{fill:transparent;cursor:pointer;pointer-events:all;touch-action:manipulation}.bshr{pointer-events:stroke}.bsh.cab{fill:#ffffff08}.bspastezone{fill:#e4e7f0;fill-opacity:.035;stroke:#e4e7f0;stroke-opacity:.18;stroke-width:1.5;stroke-dasharray:3 3}.pastehint{display:block;width:100%;text-align:center;color:var(--mut);font-size:11px;padding:3px 0}
 .bso{fill:none;stroke:currentColor;stroke-width:1.6;stroke-dasharray:4 3}
 .bst{font:500 10px Onest,sans-serif;fill:var(--mut);text-anchor:middle;pointer-events:none}
 .bsp.s0{opacity:.32}.bsp.s1{animation:pls 1.6s ease-in-out infinite}
@@ -3158,10 +3135,10 @@ function santaOk(t){const g=t[GI_GPU],r=t[GI_RAM];if(!(g>=0)||!(r>=0))return fal
 function santaCard(o){const L=elig(o),rem=Math.max(0,o.exp-Date.now());
   return `<div class="card offer santa" data-offer="${o.id}"><span class="av">🎅</span><div class="t"><b>${TT('Дед Мороз','Santa Claus')}</b><span class="x">${TT('редкий гость','rare guest')}</span><i>«${TT('Хо-хо-хо! Мне нужен мощный компьютер для новогодних чудес.','Ho-ho-ho! I need a powerful computer for New Year magic.')}»</i><div class="chips"><span class="chip">🖥️ ПК:</span><span class="chip t4">${ic('gpu',4,1)}RTX 5090</span><span class="chip t3">${ic('ram',3,1)}${TT('32 ГБ ОЗУ и больше','32 GB RAM or more')}</span></div><div class="chips" style="margin-top:6px"><span class="chip sfc">💰 ${fmt(o.pay)}</span><span class="chip sfc">❄️ ${o.sf}</span></div></div><button class="btn" data-sell="${o.id}" ${L.length?'':'disabled'}>${L.length?TT('Выбрать','Choose')+' ('+L.length+')':TT('Нет','None')}</button><div class="bar" style="animation-duration:${Math.round(rem/100)/10}s"></div></div>`}
 function nySf(){const e=$('#sfn');if(e)e.textContent=fmt(S.sf||0)}
-function nyTick(){nySf();nyDropRefresh();const now=Date.now();if(!S.nyN){S.nyN=now+45000+rnd(45000);return false}
+function nyTick(){nySf();nyDropRefresh();const now=Date.now();if(!S.nyN){S.nyN=now+180000+rnd(120000);return false}
   if(S.offers.some(o=>o.santa)||now<S.nyN||document.hidden)return false;
   const id=S.nid++;S.offers.unshift({id,b:SANTA_BI,w:'pc',req:{},m:1,exp:now+SANTA_TTL,santa:1,pay:SANTA_PAY,sf:SANTA_SF});
-  S.nyN=now+(9+rnd(8))*60000;save();
+  S.nyN=now+(30+rnd(16))*60000;save();
   ntf({k:'lim',e:'🎅',t:TT('Дед Мороз пришёл!','Santa has arrived!'),x:TT('Ищет ПК с RTX 5090 и 32 ГБ ОЗУ','Looking for a PC with RTX 5090 and 32 GB RAM'),sub:TT('Награда: 200 000 PC COIN и 3 ❄️ · ждёт 4 минуты','Reward: 200,000 PC COIN and 3 ❄️ · waits 4 minutes'),ttl:8000,
     go:()=>{ntfCloseAll();S.mine=false;S.mode='pc';tab='sell';setMode();setTimeout(()=>ntfHL(document.querySelector('[data-offer="'+id+'"]')),400)}});
   sfx('level');return true}
